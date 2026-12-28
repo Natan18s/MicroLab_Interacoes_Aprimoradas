@@ -51,6 +51,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .brand{font-weight:800;letter-spacing:-.02em;font-size:1.2rem}
 .brand span{background:linear-gradient(90deg,var(--indigo),var(--pink));
   -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-version{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .42rem;
+  border:1px solid rgba(46,230,168,.35);border-radius:999px;background:rgba(46,230,168,.10);
+  color:var(--pink);font-size:.58rem;font-weight:800;line-height:1.4;letter-spacing:.08em;
+  vertical-align:.18em}
 
 /* ═══ SMART HEADER ═══ */
 .smart-header{position:fixed;top:0;left:0;right:0;z-index:90;padding:1rem 1.75rem;
@@ -1628,7 +1632,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div aria-hidden="true" class="top-bar" id="topBar"></div>
 <div aria-hidden="true" class="cursor-trail" id="cursorTrail"></div>
 <header class="smart-header" id="smartHeader">
-<div class="brand">Micro<span>Lab</span></div>
+<div class="brand">Micro<span>Lab</span><span class="brand-version" aria-label="Versão 9">v9</span></div>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação" class="nav-toggle" id="navToggle" type="button">
 <span></span><span></span><span></span>
 </button>
