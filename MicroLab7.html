@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050c0e">
-<meta name="description" content="MicroLab: laboratório interativo de microinterações, padrões de interface e animações modernas para web.">
-<title>MicroLab — Microinterações & Scroll Moderno</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#050c0e" name="theme-color"/>
+<meta content="MicroLab: laboratório interativo de microinterações, padrões de interface e animações modernas para web." name="description"/>
+<title>MicroLab — Microinterações &amp; Scroll Moderno</title>
 <style>
 :root{
   /* ═══ PALETA: verde + azul (teal/emerald/sky) ═══ */
@@ -102,6 +102,21 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .demo-body{display:flex;flex-direction:column;gap:1rem;align-items:center;flex:1;
   justify-content:center;text-align:center}
 .demo-note{font-size:.82rem;color:var(--dim);line-height:1.5;text-align:center;max-width:34ch}
+
+/* ═══ IDENTIFICAÇÃO DOS CARDS — capítulo, termo e resumo ═══ */
+.demo-meta{width:100%;display:flex;flex-direction:column;align-items:center;gap:.38rem;
+  text-align:center;padding-bottom:.9rem;border-bottom:1px solid rgba(30,64,72,.72)}
+.demo-location{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  color:var(--indigo);font-size:.62rem;font-weight:800;letter-spacing:.12em;
+  line-height:1.4;text-transform:uppercase}
+.demo-location::before{content:'';width:6px;height:6px;flex:0 0 6px;border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo),var(--pink))}
+.demo-meta .demo-label{display:block;color:var(--text);font-size:clamp(.9rem,1.5vw,1.02rem);
+  font-weight:800;letter-spacing:-.015em;line-height:1.3;text-transform:none}
+.demo-meta .demo-label::before{display:none}
+.demo-description{max-width:44ch;color:var(--dim);font-size:.76rem;font-weight:450;
+  line-height:1.45;text-align:center}
+
 .demo-wide{grid-column:span 2}
 @media(max-width:760px){.demo-wide{grid-column:span 1}}
 
@@ -143,16 +158,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 
 /* 04 morphing submit */
 .morph-btn{min-width:180px;justify-content:center;height:44px}
-.morph-btn .label{transition:opacity .2s}
-.morph-btn.loading .label{opacity:0}
+.morph-btn .label{transition:opacity .18s ease,visibility 0s linear .18s}
+.morph-btn.loading .label,.morph-btn.done .label{opacity:0;visibility:hidden}
 .morph-btn .spinner,.morph-btn .check{position:absolute;inset:0;display:grid;place-items:center;
-  opacity:0;transition:opacity .2s}
-.morph-btn.loading .spinner{opacity:1}
+  opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.morph-btn.loading .spinner,.morph-btn.done .check{opacity:1;visibility:visible;transition-delay:0s}
 .morph-btn .spinner::after{content:'';width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);
   border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.morph-btn.done{background:var(--green)}
-.morph-btn.done .check{opacity:1}
+.morph-btn.done{background:var(--green);border-color:var(--green);color:#04241a}
 .morph-btn .check svg{width:22px;height:22px;stroke:#fff;stroke-width:3;fill:none;
   stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;
   transition:stroke-dashoffset .35s .08s}
@@ -211,6 +225,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .arrow-btn:hover svg,.arrow-btn:focus-visible svg{transform:translateX(5px)}
 
 /* 16 split button */
+.split-wrap{position:relative;display:inline-block;z-index:5}
 .split{display:inline-flex;border-radius:12px;overflow:hidden;
   border:1px solid var(--border);background:var(--surface-2)}
 .split .main{background:linear-gradient(135deg,var(--indigo),var(--pink));
@@ -220,11 +235,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   color:#04231f;padding:.8rem .7rem;cursor:pointer;font-size:.7rem;
   transition:background .2s}
 .split .caret:hover{background:rgba(255,255,255,.12)}
-.split-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-6px);
+.split-menu{position:absolute;top:calc(100% + 8px);left:0;transform:translateY(-6px);
   background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem;
-  min-width:180px;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;
-  transition:all .2s var(--ease);z-index:20}
-.split-menu.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  min-width:220px;width:max-content;max-width:min(280px,80vw);box-shadow:0 16px 40px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .2s;z-index:40}
+.split-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
 .split-menu button{width:100%;text-align:left;background:none;border:none;color:var(--text);
   padding:.55rem .8rem;border-radius:8px;font:inherit;font-size:.85rem;cursor:pointer}
 .split-menu button:hover{background:var(--surface-2)}
@@ -496,23 +511,26 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   border-top-left-radius:20px;border-top-right-radius:20px;
   border:1px solid var(--border);border-bottom:none;padding:1.25rem;
   transform:translateY(calc(100% - 70px));transition:transform .4s var(--ease);
-  box-shadow:0 -8px 30px rgba(0,0,0,.4);text-align:left}
+  box-shadow:0 -8px 30px rgba(0,0,0,.4);text-align:left;will-change:transform}
 .sheet.open{transform:translateY(0)}
-.sheet-handle{width:44px;height:5px;border-radius:3px;background:var(--dim);
-  margin:0 auto .75rem}
+.sheet.dragging{transition:none;user-select:none}
+.sheet-handle{display:block;width:48px;height:7px;border:0;border-radius:999px;background:var(--dim);
+  margin:0 auto .85rem;padding:0;cursor:grab;touch-action:none;box-shadow:0 0 0 6px rgba(139,178,182,.08)}
+.sheet-handle:active{cursor:grabbing;background:var(--cyan)}
 .sheet h4{margin:0 0 .5rem;font-size:.95rem}
 .sheet p{font-size:.82rem;color:var(--dim);margin:0}
 
 /* 79 spotlight */
-.spotlight{position:relative;border-radius:16px;padding:1.75rem;background:var(--surface);
+.spotlight{position:relative;isolation:isolate;border-radius:16px;padding:1.75rem;background:var(--surface);
   border:1px solid var(--border);overflow:hidden;width:100%;min-height:140px;
   display:grid;place-items:center;text-align:center}
-.spotlight::before{content:'';position:absolute;inset:-1px;border-radius:16px;padding:1px;
-  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--indigo),transparent 40%);
+.spotlight::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(31,162,255,1),rgba(46,230,168,.42) 34%,transparent 72%);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
-  opacity:0;transition:opacity .3s}
-.spotlight:hover::before{opacity:1}
+  opacity:0;transition:opacity .22s ease;z-index:0}
+.spotlight > *{position:relative;z-index:1}
+.spotlight:is(:hover,:focus-within,.is-active)::before{opacity:1}
 
 
 /* ═══ 134 · BLEND MODE CURSOR ═══ */
@@ -602,12 +620,21 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .ba .ba-tag.right{right:12px}
 
 /* 83 carousel */
-.carousel{display:flex;gap:1rem;overflow-x:auto;padding:.25rem;scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;scrollbar-width:none;width:100%}
+.carousel-shell{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:.5rem;width:100%}
+.carousel{display:flex;gap:1rem;overflow-x:auto;padding:.5rem .25rem;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;scrollbar-width:none;width:100%;padding-right:calc(100% - min(75%,280px) - .25rem);overscroll-behavior-x:contain;touch-action:pan-x}
 .carousel::-webkit-scrollbar{display:none}
-.carousel .slide{flex:0 0 min(75%,280px);scroll-snap-align:center;height:170px;
+.carousel .slide{flex:0 0 min(75%,280px);scroll-snap-align:start;scroll-snap-stop:always;height:170px;
   border-radius:14px;display:grid;place-items:center;font-weight:800;color:#04231f;
-  font-size:2.25rem;background:linear-gradient(135deg,var(--indigo),var(--pink))}
+  font-size:2.25rem;background:linear-gradient(135deg,var(--indigo),var(--pink));
+  box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .25s var(--ease)}
+.carousel .slide:hover{transform:translateY(-3px)}
+.carousel-control{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;
+  background:var(--surface-2);color:var(--text);font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
+.carousel-control:hover:not(:disabled){background:var(--indigo);border-color:var(--indigo);color:#04231f;transform:scale(1.06)}
+.carousel-control:disabled{opacity:.3;cursor:not-allowed}
+.carousel-status{grid-column:1/-1;text-align:center;color:var(--dim);font-size:.75rem;font-variant-numeric:tabular-nums;margin-top:.25rem}
 
 /* 94 grayscale hover */
 .gray-hover{width:100%;height:200px;border-radius:14px;overflow:hidden;position:relative}
@@ -647,28 +674,33 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .accordion .panel-inner{overflow:hidden}
 .accordion .panel-content{padding:0 1.35rem 1.15rem;color:var(--dim);font-size:.88rem;line-height:1.6}
 
-/* 99 staggered reveal */
+/* 99 staggered reveal — acionado por IntersectionObserver */
 .stagger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;width:100%}
 .stagger-item{aspect-ratio:1;border-radius:12px;
   background:linear-gradient(135deg,var(--indigo),var(--pink));
   display:grid;place-items:center;font-weight:800;color:#04231f;
-  animation:staggerIn linear both;animation-timeline:view();
-  animation-range:entry 0% entry 100%}
-.stagger-item:nth-child(2){animation-range:entry 5% entry 105%;background:linear-gradient(135deg,var(--pink),var(--cyan))}
-.stagger-item:nth-child(3){animation-range:entry 10% entry 110%;background:linear-gradient(135deg,var(--cyan),var(--indigo))}
-.stagger-item:nth-child(4){animation-range:entry 15% entry 115%;background:linear-gradient(135deg,var(--indigo),var(--amber))}
-.stagger-item:nth-child(5){animation-range:entry 20% entry 120%;background:linear-gradient(135deg,var(--amber),var(--pink))}
-.stagger-item:nth-child(6){animation-range:entry 25% entry 125%;background:linear-gradient(135deg,var(--pink),var(--indigo))}
-@keyframes staggerIn{from{opacity:0;transform:translateY(30px) scale(.9)}
-  to{opacity:1;transform:translateY(0) scale(1)}}
-@supports not (animation-timeline:view()){.stagger-item{opacity:1;transform:none}}
+  opacity:1;transform:none;transition:opacity .65s ease,transform .75s var(--ease)}
+.stagger-item:nth-child(2){background:linear-gradient(135deg,var(--pink),var(--cyan))}
+.stagger-item:nth-child(3){background:linear-gradient(135deg,var(--cyan),var(--indigo))}
+.stagger-item:nth-child(4){background:linear-gradient(135deg,var(--indigo),var(--amber))}
+.stagger-item:nth-child(5){background:linear-gradient(135deg,var(--amber),var(--pink))}
+.stagger-item:nth-child(6){background:linear-gradient(135deg,var(--pink),var(--indigo))}
+.js-scroll-reveal .stagger-grid:not(.is-visible) .stagger-item{opacity:0;transform:translateY(34px) scale(.88)}
+.stagger-grid.is-visible .stagger-item:nth-child(2){transition-delay:.09s}
+.stagger-grid.is-visible .stagger-item:nth-child(3){transition-delay:.18s}
+.stagger-grid.is-visible .stagger-item:nth-child(4){transition-delay:.27s}
+.stagger-grid.is-visible .stagger-item:nth-child(5){transition-delay:.36s}
+.stagger-grid.is-visible .stagger-item:nth-child(6){transition-delay:.45s}
 
-/* 100 mask reveal */
+/* 100 mask reveal — cada palavra entra em sequência */
 .mask-reveal{overflow:hidden;font-weight:800;letter-spacing:-.03em;line-height:1.15;text-align:center}
-.mask-reveal span{display:inline-block;transform:translateY(100%);
-  animation:maskUp linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-@keyframes maskUp{to{transform:translateY(0)}}
-@supports not (animation-timeline:view()){.mask-reveal span{transform:none}}
+.mask-reveal span{display:inline-block;transform:translateY(0);opacity:1;
+  transition:transform .8s var(--ease),opacity .6s ease}
+.js-scroll-reveal .mask-reveal:not(.is-visible) span{transform:translateY(112%);opacity:0}
+.mask-reveal.is-visible span:nth-child(2){transition-delay:.1s}
+.mask-reveal.is-visible span:nth-child(3){transition-delay:.2s}
+.mask-reveal.is-visible span:nth-child(4){transition-delay:.3s}
+.mask-reveal.is-visible span:nth-child(5){transition-delay:.4s}
 
 /* 101 zoom */
 .zoom-card{width:100%;height:180px;border-radius:14px;overflow:hidden;position:relative}
@@ -687,10 +719,18 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .bento .tall{grid-row:span 2}
 @media(max-width:640px){.bento{grid-template-columns:repeat(2,1fr)}}
 
-/* 103 glass */
-.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-radius:16px;padding:1.75rem;width:100%}
+/* 103 glass — somente o painel interno é translúcido */
+.glass-stage{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:190px;
+  display:grid;place-items:center;padding:1.5rem;border-radius:16px;
+  background:linear-gradient(125deg,#168acb,#16b98d 55%,#155b86)}
+.glass-stage::before,.glass-stage::after{content:'';position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+.glass-stage::before{width:190px;height:190px;left:7%;top:-65px;background:rgba(255,255,255,.28)}
+.glass-stage::after{width:220px;height:220px;right:5%;bottom:-110px;background:rgba(4,35,50,.3)}
+.glass{background:rgba(8,20,24,.48);border:1px solid rgba(255,255,255,.42);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+  border-radius:16px;padding:1.5rem;width:min(100%,380px);color:#fff;
+  box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.glass strong,.glass p,.glass div{color:inherit}
 
 /* 105 expandable card */
 .expand-card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
@@ -721,16 +761,23 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   transform-origin:right;transition:transform .35s var(--ease)}
 .underline:hover::after{transform:scaleX(1);transform-origin:left}
 
-/* 113 blob */
+/* 113 blob — morph + deslocamento com variação de forma bem perceptível */
 .blob-section{position:relative;overflow:hidden;padding:4rem 2rem;border-radius:18px;
-  background:var(--bg-2);min-height:220px;display:grid;place-items:center;text-align:center;width:100%}
+  background:linear-gradient(135deg,#07151d,#0b2027 55%,#07171b);min-height:260px;
+  display:grid;place-items:center;text-align:center;width:100%;isolation:isolate}
 .blob{position:absolute;border-radius:42% 58% 63% 37% / 42% 45% 55% 58%;
-  filter:blur(45px);opacity:.55;animation:blobMorph 14s ease-in-out infinite;pointer-events:none}
-.blob.b1{width:320px;height:320px;background:var(--indigo);top:-100px;left:-80px}
-.blob.b2{width:260px;height:260px;background:var(--pink);bottom:-70px;right:-60px;animation-delay:-7s}
+  filter:blur(13px);opacity:.8;mix-blend-mode:screen;animation:blobMorph 8s ease-in-out infinite;
+  pointer-events:none;will-change:transform,border-radius}
+.blob.b1{width:305px;height:255px;background:linear-gradient(145deg,#8bd7ff 0%,#38aaff 48%,#087bd0 100%);
+  top:-65px;left:-48px}
+.blob.b2{width:285px;height:245px;background:linear-gradient(145deg,#9bffe0 0%,#45e9ba 52%,#10a980 100%);
+  bottom:-82px;right:-32px;animation-delay:-4s;animation-duration:9s}
+.blob.b3{width:205px;height:195px;background:linear-gradient(145deg,#9cf7ff 0%,#42e4ef 58%,#0db6ca 100%);
+  left:39%;top:18%;animation-delay:-2s;animation-duration:7s;opacity:.72}
 @keyframes blobMorph{
-  0%,100%{border-radius:42% 58% 63% 37% / 42% 45% 55% 58%;transform:rotate(0) scale(1)}
-  50%{border-radius:63% 37% 42% 58% / 55% 58% 42% 45%;transform:rotate(180deg) scale(1.08)}}
+  0%,100%{border-radius:42% 58% 63% 37% / 42% 45% 55% 58%;transform:translate3d(0,0,0) rotate(0) scale(.92)}
+  35%{border-radius:67% 33% 38% 62% / 58% 35% 65% 42%;transform:translate3d(42px,-24px,0) rotate(95deg) scale(1.16)}
+  68%{border-radius:32% 68% 58% 42% / 38% 65% 35% 62%;transform:translate3d(-28px,32px,0) rotate(220deg) scale(1.04)}}
 
 /* 114 masonry */
 .masonry{columns:2;column-gap:1rem;width:100%}
@@ -879,14 +926,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .steps-ind .step-dot.done{background:linear-gradient(90deg,var(--indigo),var(--pink))}
 .steps-ind .step-dot.current{background:var(--indigo)}
 
-/* 141 svg path */
-.path-draw{width:100%;height:130px}
-.path-draw path{fill:none;stroke:var(--indigo);stroke-width:2.5;stroke-linecap:round;
-  stroke-dasharray:1000;stroke-dashoffset:1000;
-  animation:drawPath linear both;animation-timeline:view();
-  animation-range:entry 0% entry 100%}
-@keyframes drawPath{to{stroke-dashoffset:0}}
-@supports not (animation-timeline:view()){.path-draw path{stroke-dashoffset:0}}
+/* 141 svg path — comprimento real medido em JavaScript */
+.path-draw{width:100%;height:150px;overflow:visible}
+.path-draw path{fill:none;stroke:var(--indigo);stroke-width:4;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:var(--path-length,1000);stroke-dashoffset:0;
+  filter:drop-shadow(0 0 5px rgba(31,162,255,.42));transition:stroke-dashoffset 1.9s cubic-bezier(.2,.8,.2,1)}
+.js-scroll-reveal .path-draw:not(.is-visible) path{stroke-dashoffset:var(--path-length,1000)}
+.path-draw.is-visible path{stroke-dashoffset:0}
 
 /* 145 wizard */
 .wizard{width:100%;background:var(--surface-2);border-radius:14px;padding:1.5rem;
@@ -1061,13 +1107,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   padding:2rem;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
 .drawer.open{transform:translateX(0)}
 
-/* 183 chart */
-.chart{width:100%;height:200px}
-.chart .bar{fill:url(#barGrad);transform-origin:bottom;transform:scaleY(0);
-  animation:barGrow linear both;animation-timeline:view();
-  animation-range:entry 0% entry 100%}
-@keyframes barGrow{to{transform:scaleY(1)}}
-@supports not (animation-timeline:view()){.chart .bar{transform:scaleY(1)}}
+/* 183 chart — entrada escalonada ao entrar na viewport */
+.chart{width:100%;height:200px;overflow:visible}
+.chart .bar{fill:url(#barGrad);transform-box:fill-box;transform-origin:center bottom;
+  transform:scaleY(1);transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.js-scroll-reveal .chart:not(.is-visible) .bar{transform:scaleY(0)}
+.chart.is-visible .bar:nth-of-type(2){transition-delay:.1s}
+.chart.is-visible .bar:nth-of-type(3){transition-delay:.2s}
+.chart.is-visible .bar:nth-of-type(4){transition-delay:.3s}
+.chart.is-visible .bar:nth-of-type(5){transition-delay:.4s}
 
 /* 187 sparklines */
 .sparkline{width:100%;height:48px;display:block}
@@ -1435,7 +1483,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .quickview-product-info p{font-size:.88rem;color:var(--dim);margin-bottom:1rem}
 .quickview-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
 .quickview-meta span{font-size:.7rem;color:var(--dim);padding:.3rem .55rem;border:1px solid var(--border);border-radius:999px}
-body.modal-open{overflow:hidden}
+body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
+.dialog-backdrop,.drawer-backdrop,.quickview-backdrop,.fs-menu,.cmd-backdrop{overscroll-behavior:contain;touch-action:pan-y}
+.dialog-backdrop,.drawer-backdrop,.quickview-backdrop{touch-action:pan-y}
 #quickView{cursor:pointer}
 #quickView:focus-visible{outline-offset:4px}
 #shipBtn:disabled{opacity:.6;cursor:default}
@@ -1464,6 +1514,12 @@ body.modal-open{overflow:hidden}
 }
 @media(max-width:480px){
   .container{padding:0 1rem}
+  .carousel-shell{grid-template-columns:32px minmax(0,1fr) 32px;gap:.25rem}
+  .carousel-control{width:32px;height:32px}
+  .carousel{padding-right:18%}
+  .carousel .slide{flex-basis:82%;height:145px}
+  .glass-stage{padding:1rem;min-height:175px}
+  .glass{padding:1.15rem}
   .chapter{margin:5rem 0 1.5rem;padding-top:2rem}
   .chapter p.lead{font-size:.95rem;margin-bottom:2rem}
   .demo{padding:1.35rem 1rem;min-height:300px}
@@ -1478,1247 +1534,1288 @@ body.modal-open{overflow:hidden}
   .quick-dock,.quickview-backdrop,.quickview-modal,.toast-progress{animation:none!important;transition:none!important}
   .cursor-trail{display:none!important}
   .marquee-track,.blob,.waveform span{animation:none!important}
+  .mask-reveal span,.stagger-item,.path-draw path,.chart .bar{opacity:1!important;transform:none!important;transition:none!important;stroke-dashoffset:0!important}
 }
 
 </style>
 </head>
 <body>
-
 <a class="skip-link" href="#botoes">Pular para o conteúdo</a>
-<div class="read-progress" aria-hidden="true"></div>
-<div class="top-bar" id="topBar" aria-hidden="true"></div>
-<div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
-
+<div aria-hidden="true" class="read-progress"></div>
+<div aria-hidden="true" class="top-bar" id="topBar"></div>
+<div aria-hidden="true" class="cursor-trail" id="cursorTrail"></div>
 <header class="smart-header" id="smartHeader">
-  <div class="brand">Micro<span>Lab</span></div>
-  <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir navegação" aria-controls="mainNav" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <nav class="nav" id="mainNav" aria-label="Navegação principal">
-    <a href="#botoes">Botões</a>
-    <a href="#navegacao">Navegação</a>
-    <a href="#feedback">Feedback</a>
-    <a href="#visual">Visual</a>
-    <a href="#layout">Layout</a>
-    <a href="#scroll">Scroll</a>
-    <a href="#forms">Forms</a>
-    <a href="#dados">Dados</a>
-    <a href="#ecommerce">E-comm</a>
-  </nav>
-</header>
-
-<nav class="dock quick-dock" id="quickDock" aria-label="Atalhos rápidos">
-  <button class="dock-item" type="button" data-target="#top" aria-label="Início" title="Início">⌂</button>
-  <button class="dock-item" type="button" data-target="#navegacao" aria-label="Navegação" title="Navegação">☷</button>
-  <button class="dock-item" type="button" data-target="#forms" aria-label="Formulários" title="Formulários">⌨</button>
-  <button class="dock-item" type="button" data-target="#dados" aria-label="Dados" title="Dados">▥</button>
-  <button class="dock-item" type="button" data-target="#ecommerce" aria-label="E-commerce" title="E-commerce">▣</button>
+<div class="brand">Micro<span>Lab</span></div>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação" class="nav-toggle" id="navToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Navegação principal" class="nav" id="mainNav">
+<a href="#botoes">Botões</a>
+<a href="#navegacao">Navegação</a>
+<a href="#feedback">Feedback</a>
+<a href="#visual">Visual</a>
+<a href="#layout">Layout</a>
+<a href="#scroll">Scroll</a>
+<a href="#forms">Forms</a>
+<a href="#dados">Dados</a>
+<a href="#ecommerce">E-comm</a>
 </nav>
-
+</header>
+<nav aria-label="Atalhos rápidos" class="dock quick-dock" id="quickDock">
+<button aria-label="Início" class="dock-item" data-target="#top" title="Início" type="button">⌂</button>
+<button aria-label="Navegação" class="dock-item" data-target="#navegacao" title="Navegação" type="button">☷</button>
+<button aria-label="Formulários" class="dock-item" data-target="#forms" title="Formulários" type="button">⌨</button>
+<button aria-label="Dados" class="dock-item" data-target="#dados" title="Dados" type="button">▥</button>
+<button aria-label="E-commerce" class="dock-item" data-target="#ecommerce" title="E-commerce" type="button">▣</button>
+</nav>
 <!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero" id="top">
-  <div class="hero-layer hero-bg"></div>
-  <div class="hero-layer hero-fg">
-    <div class="container" style="text-align:center;display:grid;place-items:center;min-height:100vh">
-      <div>
-        <div class="kicker" style="text-align:center">Laboratório interativo</div>
-        <h1>Microinterações<br>&amp; Scroll Moderno</h1>
-        <p class="sub">Uma vitrine viva com CSS moderno, scroll-driven animations, parallax, sticky, horizontal scroll e os principais padrões de UI que os usuários amam.</p>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-cue">Role para explorar</div>
+<div class="hero-layer hero-bg"></div>
+<div class="hero-layer hero-fg">
+<div class="container" style="text-align:center;display:grid;place-items:center;min-height:100vh">
+<div>
+<div class="kicker" style="text-align:center">Laboratório interativo</div>
+<h1>Microinterações<br/>&amp; Scroll Moderno</h1>
+<p class="sub">Uma vitrine viva com CSS moderno, scroll-driven animations, parallax, sticky, horizontal scroll e os principais padrões de UI que os usuários amam.</p>
+</div>
+</div>
+</div>
+<div class="scroll-cue">Role para explorar</div>
 </section>
-
 <main class="container">
+<!-- ═══════════════ BOTÕES ═══════════════ -->
+<section class="chapter" id="botoes">
+<div class="kicker">Capítulo 01</div>
+<h2>Botões e Ações</h2>
+<p class="lead">Feedback tátil, confirmação, celebração e morphing — cada interação reforça a intenção do usuário.</p>
+<div class="demo-grid">
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">01 · Elastic Toggle</div><p class="demo-description">Alterna um controle com deformação elástica no botão e no trilho.</p></div>
+<div class="demo-body">
+<button aria-checked="false" aria-label="Ativar" class="elastic-toggle" id="elasticToggle" role="switch" type="button"></button>
 
-  <!-- ═══════════════ BOTÕES ═══════════════ -->
-  <section class="chapter" id="botoes">
-    <div class="kicker">Capítulo 01</div>
-    <h2>Botões e Ações</h2>
-    <p class="lead">Feedback tátil, confirmação, celebração e morphing — cada interação reforça a intenção do usuário.</p>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">02 · Hold-to-Confirm</div><p class="demo-description">Exige manter o botão pressionado por um tempo antes de confirmar.</p></div>
+<div class="demo-body">
+<button class="btn hold-btn" id="holdBtn">Segure para excluir</button>
 
-    <div class="demo-grid">
-      <div class="demo">
-        <div class="demo-label">01 · Elastic Toggle</div>
-        <div class="demo-body">
-          <button class="elastic-toggle" id="elasticToggle" type="button" role="switch" aria-checked="false" aria-label="Ativar"></button>
-          <span class="demo-note">O interruptor estica antes de trocar de estado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">02 · Hold-to-Confirm</div>
-        <div class="demo-body">
-          <button class="btn hold-btn" id="holdBtn">Segure para excluir</button>
-          <span class="demo-note">Preenche gradualmente enquanto pressionado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">03 · Magnetic Button</div>
-        <div class="demo-body">
-          <button class="btn primary magnetic" id="magneticBtn">Passe o mouse</button>
-          <span class="demo-note">Atraído sutilmente pelo cursor.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">04 · Morphing Submit</div>
-        <div class="demo-body">
-          <button class="btn primary morph-btn" id="morphBtn">
-            <span class="label">Enviar</span>
-            <span class="spinner"></span>
-            <span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
-          </button>
-          <span class="demo-note">Botão → loading → sucesso.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">05 · Material Ripple</div>
-        <div class="demo-body">
-          <button class="btn" id="rippleBtn">Clique em qualquer lugar</button>
-          <span class="demo-note">Onda circular a partir do ponto exato.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">06 · Micro-Celebration</div>
-        <div class="demo-body">
-          <button class="btn primary" id="confettiBtn">Concluir tarefa</button>
-          <span class="demo-note">Partículas leves ao concluir.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">07 · Morphing Copy</div>
-        <div class="demo-body">
-          <button class="btn copy-btn" id="copyBtn">
-            <span class="copy-badge">Copiado!</span>
-            <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04241a" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
-          </button>
-          <span class="demo-note">Ícone vira check + badge.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">10 · Card Flip</div>
-        <div class="demo-body">
-          <div class="flip-card" id="flipCard">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div style="font-size:1.3rem;font-weight:800">Pro</div>
-                <div style="font-size:.85rem;opacity:.85;margin-top:.25rem">Clique para ver mais</div>
-              </div>
-              <div class="flip-face flip-back">
-                <div style="font-weight:800;margin-bottom:.5rem">Recursos</div>
-                <div style="font-size:.85rem;color:var(--dim)">Analytics, colaboração, suporte 24/7 e armazenamento ilimitado.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">12 · Icon Stroke Animation</div>
-        <div class="demo-body" style="align-items:center">
-          <svg class="icon-stroke" viewBox="0 0 24 24">
-            <path d="M12 2L15 9l7 1-5 5 1.5 7L12 18.5 5.5 22 7 15l-5-5 7-1z"/>
-          </svg>
-          <span class="demo-note">Traços desenham no hover.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">15 · Arrow Nudge CTA</div>
-        <div class="demo-body">
-          <button class="btn arrow-btn">Saiba mais
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <span class="demo-note">Seta desliza no hover.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">16 · Split Button</div>
-        <div class="demo-body" style="position:relative">
-          <div class="split">
-            <button class="main">Salvar</button>
-            <button class="caret" id="splitCaret">▼</button>
-          </div>
-          <div class="split-menu" id="splitMenu">
-            <button>Salvar como rascunho</button>
-            <button>Salvar e publicar</button>
-            <button>Salvar cópia</button>
-          </div>
-          <span class="demo-note">Ação principal + variações.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">17 · Shimmer Button</div>
-        <div class="demo-body">
-          <button class="btn primary shimmer">Plano Premium</button>
-          <span class="demo-note">Reflexo cruza periodicamente.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">18 · Animated Gradient Border</div>
-        <div class="demo-body">
-          <button class="btn gradient-border">Recurso de IA</button>
-          <span class="demo-note">Cores circulam pela borda (via @property).</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">19 · Text Roll Hover</div>
-        <div class="demo-body">
-          <button class="btn roll-btn">
-            <span class="roll-wrap"><span>Ver projeto</span><span>Ver projeto</span></span>
-          </button>
-          <span class="demo-note">Rótulo sobe e é substituído.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">20 · Directional Fill</div>
-        <div class="demo-body">
-          <button class="btn dir-fill">Explorar</button>
-          <span class="demo-note">Cor entra pela lateral.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">21 · Cooldown Button</div>
-        <div class="demo-body">
-          <button class="btn cool-btn" id="coolBtn">Reenviar código</button>
-          <span class="demo-note">Desativado com contagem regressiva.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">23 · Keyboard Shortcut</div>
-        <div class="demo-body">
-          <button class="btn primary">Salvar <span class="kbd">⌘S</span></button>
-          <span class="demo-note">Atalho visível ao lado da ação.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">25 · Radial Menu (FAB)</div>
-        <div class="demo-body" style="align-items:center;justify-content:center">
-          <div class="fab-wrap" id="fabWrap">
-            <button class="fab-item" style="--tx:-90px;--ty:0px" title="Compartilhar">↗</button>
-            <button class="fab-item" style="--tx:-64px;--ty:-64px" title="Favoritar">★</button>
-            <button class="fab-item" style="--tx:0px;--ty:-90px" title="Adicionar">＋</button>
-            <button class="fab-item" style="--tx:64px;--ty:-64px" title="Config">⚙</button>
-            <button class="fab-item" style="--tx:90px;--ty:0px" title="Editar">✎</button>
-            <button class="fab" id="fab">＋</button>
-          </div>
-          <span class="demo-note">Menu radial expande a partir do botão.</span>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">14 · Undo Countdown</div>
-        <div class="demo-body" style="width:100%;align-items:center">
-          <button class="btn" id="deleteBtn">Excluir item</button>
-          <div style="min-height:52px;display:flex;align-items:center;justify-content:center" id="undoDemo"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">03 · Magnetic Button</div><p class="demo-description">Move o botão suavemente em direção à posição do cursor.</p></div>
+<div class="demo-body">
+<button class="btn primary magnetic" id="magneticBtn">Passe o mouse</button>
 
-  <!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
-  <section class="chapter" id="navegacao">
-    <div class="kicker">Capítulo 02</div>
-    <h2>Navegação e Menus</h2>
-    <p class="lead">Transições fluidas entre estados, contextos e páginas.</p>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">04 · Morphing Submit</div><p class="demo-description">Transforma o botão em carregamento e depois em confirmação.</p></div>
+<div class="demo-body">
+<button aria-label="Enviar" class="btn primary morph-btn" id="morphBtn" type="button">
+<span class="label">Enviar</span>
+<span class="spinner"></span>
+<span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg></span>
+</button>
 
-    <div class="demo-grid">
-      <div class="demo demo-wide">
-        <div class="demo-label">24 · Sliding Tab Indicator</div>
-        <div class="demo-body">
-          <div class="tabs" id="tabs">
-            <div class="tab-pill" id="tabPill"></div>
-            <button class="active">Visão geral</button>
-            <button>Atividade</button>
-            <button>Configurações</button>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">26 · Expanding Search Bar</div>
-        <div class="demo-body">
-          <div class="search-expand" id="searchExpand">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" placeholder="Buscar...">
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">37 · Breadcrumb Morphing</div>
-        <div class="demo-body">
-          <div class="breadcrumb" id="breadcrumb">
-            <span class="crumb">Início</span>
-            <span class="sep">/</span>
-            <span class="crumb">Produtos</span>
-            <span class="sep">/</span>
-            <span class="crumb active">Detalhes</span>
-          </div>
-          <button class="btn sm" id="bcBtn">Navegar →</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">42 · Smart Tooltip</div>
-        <div class="demo-body">
-          <div class="tooltip-wrap">
-            <button class="btn">?</button>
-            <div class="tooltip">Dica contextual aqui</div>
-          </div>
-          <span class="demo-note">Aparece no hover com atraso controlado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">39 · Command Palette</div>
-        <div class="demo-body">
-          <button class="btn" id="cmdBtn">Abrir paleta <span class="kbd">⌘K</span></button>
-          <span class="demo-note">Busca instantânea e navegação por teclado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">44 · Fullscreen Menu</div>
-        <div class="demo-body">
-          <button class="btn" id="openFsMenu">Abrir menu</button>
-          <span class="demo-note">O menu cobre a tela inteira com links grandes.</span>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">31 · Circular Reveal</div>
-        <div class="circular-reveal" id="circularReveal">
-          <div class="layer-front">Clique em qualquer lugar</div>
-          <div class="layer-back">Nova tela revelada</div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">38 · Animated Sidebar Collapse</div>
-        <div class="demo-body" style="width:100%;position:relative">
-          <div class="sidebar-demo">
-            <div class="side" id="sideDemo">
-              <div class="item"><span class="ico">🏠</span><span class="lbl">Dashboard</span></div>
-              <div class="item"><span class="ico">📊</span><span class="lbl">Relatórios</span></div>
-              <div class="item"><span class="ico">👥</span><span class="lbl">Usuários</span></div>
-              <div class="item"><span class="ico">⚙️</span><span class="lbl">Configurações</span></div>
-            </div>
-            <div class="content">O conteúdo se ajusta enquanto os textos desaparecem e os ícones ficam.</div>
-            <button class="sidebar-toggle" id="sideToggle">≡</button>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">48 · Closable Tabs</div>
-        <div class="demo-body" style="width:100%">
-          <div class="ctabs" id="ctabs">
-            <button class="ctab active">index.html <span class="x" data-close>×</span></button>
-            <button class="ctab">styles.css <span class="x" data-close>×</span></button>
-            <button class="ctab">app.js <span class="x" data-close>×</span></button>
-            <button class="ctab">README.md <span class="x" data-close>×</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">49 · Animated Pagination</div>
-        <div class="demo-body" style="align-items:center">
-          <div class="pagination" id="pagination">
-            <button data-page="prev">←</button>
-            <button class="active" data-page="1">1</button>
-            <button data-page="2">2</button>
-            <button data-page="3">3</button>
-            <button data-page="4">4</button>
-            <button data-page="5">5</button>
-            <button data-page="next">→</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">05 · Material Ripple</div><p class="demo-description">Cria uma onda circular a partir do ponto do clique ou toque.</p></div>
+<div class="demo-body">
+<button class="btn" id="rippleBtn">Clique em qualquer lugar</button>
 
-  <!-- ═══════════════ FEEDBACK ═══════════════ -->
-  <section class="chapter" id="feedback">
-    <div class="kicker">Capítulo 03</div>
-    <h2>Feedback e Carregamento</h2>
-    <p class="lead">Estados de carregamento, validação e notificação que comunicam sem interromper.</p>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">06 · Micro-Celebration</div><p class="demo-description">Exibe partículas e movimento breve para celebrar uma ação concluída.</p></div>
+<div class="demo-body">
+<button class="btn primary" id="confettiBtn">Concluir tarefa</button>
 
-    <div class="demo-grid">
-      <div class="demo">
-        <div class="demo-label">51 · Skeleton Screen</div>
-        <div class="skeleton-card">
-          <div class="skeleton skeleton-avatar"></div>
-          <div class="skeleton-lines">
-            <div class="skeleton" style="width:60%"></div>
-            <div class="skeleton" style="width:90%"></div>
-            <div class="skeleton" style="width:40%"></div>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">53 · Rolling Counter</div>
-        <div class="demo-body" style="align-items:center">
-          <div class="rolling" id="rollingCounter">0</div>
-          <button class="btn sm" id="rollBtn">+1.284</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">55 · Error Shake</div>
-        <div class="demo-body" style="width:100%">
-          <input class="input" id="shakeInput" value="errado">
-          <button class="btn sm" id="shakeBtn">Validar ("certo")</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">56 · Floating Label</div>
-        <div class="demo-body" style="width:100%">
-          <div class="field">
-            <input type="email" placeholder=" " id="floatInput">
-            <label for="floatInput">Seu e-mail</label>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">57 · Typing Indicator</div>
-        <div class="typing"><span></span><span></span><span></span></div>
-        <span class="demo-note">Três pontos animados.</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">58 · Live Data Pulse</div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:.75rem">
-          <span class="pulse-dot"></span>
-          <span style="font-size:.9rem;font-weight:600">Atualizando em tempo real</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">59 · Animated Divider</div>
-        <div class="adv-divider"></div>
-        <span class="demo-note">Revela-se pela rolagem.</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">63 · Circular Progress Ring</div>
-        <div class="demo-body" style="align-items:center">
-          <svg class="ring" viewBox="0 0 80 80">
-            <defs>
-              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#1fa2ff"/>
-                <stop offset="100%" stop-color="#2ee6a8"/>
-              </linearGradient>
-            </defs>
-            <circle class="track" cx="40" cy="40" r="36"/>
-            <circle class="fill" cx="40" cy="40" r="36" id="ringFill"/>
-          </svg>
-          <button class="btn sm" id="ringBtn">Animar 72%</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">64 · Top Loading Bar</div>
-        <div class="demo-body">
-          <button class="btn sm" id="topBarBtn">Simular carregamento</button>
-          <span class="demo-note">Linha no topo durante navegação SPA.</span>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">65 · Blur-Up Image</div>
-        <div class="blur-img" id="blurImg">
-          <img src="https://picsum.photos/seed/blur/800/400" alt="Demo">
-        </div>
-        <button class="btn sm" id="blurBtn" style="align-self:center">Recarregar</button>
-      </div>
-      <div class="demo">
-        <div class="demo-label">66 · Rotating Loading Messages</div>
-        <div class="rotating-msg">
-          <span class="spinner"></span>
-          <span class="msg" id="rotatingMsg">Processando...</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">61 · Empty State</div>
-        <div class="empty-state">
-          <div class="empty-illustration">📭</div>
-          <h4>Nenhum item ainda</h4>
-          <p>Comece criando seu primeiro projeto.</p>
-          <button class="btn primary sm">Criar projeto</button>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">07 · Morphing Copy</div><p class="demo-description">Troca o ícone de copiar por um sinal visual de sucesso.</p></div>
+<div class="demo-body">
+<button class="btn copy-btn" id="copyBtn">
+<span class="copy-badge">Copiado!</span>
+<svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<svg class="icon-check" fill="none" height="16" stroke="#04241a" stroke-width="2.5" viewBox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>
+</button>
 
-  <!-- ═══════════════ VISUAL ═══════════════ -->
-  <section class="chapter" id="visual">
-    <div class="kicker">Capítulo 04</div>
-    <h2>Interações Visuais e Gestos</h2>
-    <p class="lead">Superfícies que respondem ao cursor, toque e intenção.</p>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">10 · Card Flip</div><p class="demo-description">Vira o cartão em 3D para revelar o conteúdo do verso.</p></div>
+<div class="demo-body">
+<div class="flip-card" id="flipCard">
+<div class="flip-inner">
+<div class="flip-face flip-front">
+<div style="font-size:1.3rem;font-weight:800">Pro</div>
+<div style="font-size:.85rem;opacity:.85;margin-top:.25rem">Clique para ver mais</div>
+</div>
+<div class="flip-face flip-back">
+<div style="font-weight:800;margin-bottom:.5rem">Recursos</div>
+<div style="font-size:.85rem;color:var(--dim)">Analytics, colaboração, suporte 24/7 e armazenamento ilimitado.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">12 · Icon Stroke Animation</div><p class="demo-description">Anima o traçado SVG como se o ícone estivesse sendo desenhado.</p></div>
+<div class="demo-body" style="align-items:center">
+<svg class="icon-stroke" viewBox="0 0 24 24">
+<path d="M12 2L15 9l7 1-5 5 1.5 7L12 18.5 5.5 22 7 15l-5-5 7-1z"></path>
+</svg>
 
-    <div class="demo-grid">
-      <div class="demo">
-        <div class="demo-label">74 · Liquid Fill Heart</div>
-        <div class="demo-body">
-          <div class="liquid-heart" id="heart">
-            <div class="fill-layer"></div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <span class="demo-note">Clique para curtir.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">75 · 3D Tilt Card</div>
-        <div class="demo-body" style="width:100%">
-          <div class="tilt" id="tiltCard">
-            <div class="tilt-inner">
-              <div style="font-weight:800;margin-bottom:.5rem;font-size:1.1rem">Plano Pro</div>
-              <div style="font-size:1.75rem;font-weight:900;color:var(--indigo)">R$ 49</div>
-              <div style="font-size:.8rem;color:var(--dim);margin-top:.35rem">Passe o mouse</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">76 · Swipe to Action</div>
-        <div class="demo-body" style="width:100%">
-          <div class="swipe-item">
-            <div class="swipe-actions">
-              <button>Excluir</button>
-            </div>
-            <div class="swipe-content" data-swipe>
-              <span>📧</span>
-              <span style="font-size:.88rem;font-weight:600">Arraste para a esquerda</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">78 · Draggable Bottom Sheet</div>
-        <div class="demo-body" style="width:100%">
-          <div class="sheet-demo">
-            <div class="sheet" id="sheet">
-              <div class="sheet-handle"></div>
-              <h4>Filtros</h4>
-              <p>Arraste para cima ou clique abaixo para abrir.</p>
-            </div>
-          </div>
-          <button class="btn sm" id="sheetBtn">Toggle sheet</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">79 · Spotlight Border</div>
-        <div class="demo-body" style="width:100%">
-          <div class="spotlight" id="spotlightCard">
-            <div>
-              <div style="font-weight:800;margin-bottom:.35rem">Bento Grid</div>
-              <div style="font-size:.85rem;color:var(--dim)">Brilho segue o cursor pela borda.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">134 · Blend Mode Cursor</div>
-        <div class="demo-body" style="width:100%">
-          <div class="blend-stage" id="blendStage" aria-label="Demonstração de cursor com mix-blend-mode difference">
-            <div class="blend-content">
-              <span class="blend-kicker">Interação por contraste</span>
-              <h3 class="blend-title">Move the<span>Cursor.</span></h3>
-              <p class="blend-description">O cursor branco usa <code>mix-blend-mode: difference</code> para inverter as cores sob sua área e manter o contraste enquanto se movimenta.</p>
-            </div>
-            <div class="blend-hint" aria-hidden="true"><span>↗</span>
-              <span>Explore</span>
-            </div>
-            <span class="blend-cursor" aria-hidden="true"></span>
-          </div>
-          <span class="demo-note">Mova o mouse sobre a área colorida. Em telas touch, o conteúdo permanece visível sem cursor personalizado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">81 · Layered Card Stack</div>
-        <div class="demo-body" style="width:100%">
-          <div class="stack" id="stack">
-            <div class="stack-card">01</div>
-            <div class="stack-card">02</div>
-            <div class="stack-card">03</div>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">82 · Before &amp; After Slider</div>
-        <div class="ba" id="beforeAfter">
-          <img src="https://picsum.photos/seed/mountain-view/900/500?grayscale&blur=3" alt="Antes (sem cor e desfocado)">
-          <img class="after" src="https://picsum.photos/seed/mountain-view/900/500" alt="Depois (colorido e nítido)">
-          <span class="ba-tag left">Antes</span>
-          <span class="ba-tag right">Depois</span>
-          <div class="handle"></div>
-        </div>
-        <span class="demo-note">Arraste o divisor para comparar: a imagem cinza/desfocada dá lugar à versão colorida.</span>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">83 · Snap Carousel</div>
-        <div class="carousel">
-          <div class="slide">01</div>
-          <div class="slide" style="background:linear-gradient(135deg,#2ee6a8,#22d3ee)">02</div>
-          <div class="slide" style="background:linear-gradient(135deg,#22d3ee,#1fa2ff)">03</div>
-          <div class="slide" style="background:linear-gradient(135deg,#1fa2ff,#ffd166)">04</div>
-          <div class="slide" style="background:linear-gradient(135deg,#ffd166,#2ee6a8)">05</div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">94 · Grayscale to Color</div>
-        <div class="gray-hover">
-          <img src="https://picsum.photos/seed/gray/400/300" alt="Gray">
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">95 · Focus Dim</div>
-        <div class="dim-list">
-          <div class="dim-item">Projeto Alpha</div>
-          <div class="dim-item">Projeto Beta</div>
-          <div class="dim-item">Projeto Gamma</div>
-          <div class="dim-item">Projeto Delta</div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">97 · FLIP Layout Reorder</div>
-        <div class="demo-body" style="width:100%">
-          <div class="flip-list" id="flipList">
-            <div class="flip-item" data-val="42"><span>Maçã</span><span class="val">42</span></div>
-            <div class="flip-item" data-val="18"><span>Banana</span><span class="val">18</span></div>
-            <div class="flip-item" data-val="87"><span>Laranja</span><span class="val">87</span></div>
-            <div class="flip-item" data-val="63"><span>Uva</span><span class="val">63</span></div>
-            <div class="flip-item" data-val="29"><span>Pera</span><span class="val">29</span></div>
-          </div>
-          <button class="btn sm" id="flipBtn">Ordenar por valor</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">98 · Smooth Accordion</div>
-        <div class="accordion" id="accordion">
-          <div class="item">
-            <button class="trigger">O que é microinteração? <span class="chev">▼</span></button>
-            <div class="panel"><div class="panel-inner"><div class="panel-content">Feedback sutil que comunica estado ou ação.</div></div></div>
-          </div>
-          <div class="item">
-            <button class="trigger">Por que CSS? <span class="chev">▼</span></button>
-            <div class="panel"><div class="panel-inner"><div class="panel-content">Transform e opacity rodam na thread de composição.</div></div></div>
-          </div>
-          <div class="item">
-            <button class="trigger">O que é scroll-driven? <span class="chev">▼</span></button>
-            <div class="panel"><div class="panel-inner"><div class="panel-content">Vincular animação ao progresso da rolagem com animation-timeline.</div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">101 · Image Hover Zoom</div>
-        <div class="zoom-card">
-          <img src="https://picsum.photos/seed/zoom/500/400" alt="Zoom">
-        </div>
-      </div>
-      <div class="demo" style="background:linear-gradient(135deg,#1fa2ff,#2ee6a8);position:relative">
-        <div class="glass" style="position:relative;z-index:1">
-          <div style="font-weight:800;margin-bottom:.35rem">Glassmorphism</div>
-          <div style="font-size:.85rem;opacity:.9">Painel translúcido com blur de fundo</div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">110 · Infinite Marquee</div>
-        <div class="marquee">
-          <div class="marquee-track">
-            <span class="marquee-item">★ Design</span><span class="marquee-item">✦ Motion</span><span class="marquee-item">◆ Scroll</span><span class="marquee-item">● UI</span><span class="marquee-item">▲ UX</span><span class="marquee-item">■ CSS</span>
-            <span class="marquee-item">★ Design</span><span class="marquee-item">✦ Motion</span><span class="marquee-item">◆ Scroll</span><span class="marquee-item">● UI</span><span class="marquee-item">▲ UX</span><span class="marquee-item">■ CSS</span>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">112 · Animated Underline</div>
-        <div style="font-size:1.2rem">
-          <a href="#scroll" class="underline">Saiba mais sobre motion</a>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">121 · Animated Gradient Text</div>
-        <div class="gradient-text">Design que pulsa</div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">122 · Typewriter</div>
-        <div class="typewriter" style="font-size:1.05rem">Design que respira</div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">123 · Rotating Words</div>
-        <div style="font-size:1.85rem;font-weight:800;line-height:1.2">
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">15 · Arrow Nudge CTA</div><p class="demo-description">Desloca a seta para indicar direção e reforçar a chamada para ação.</p></div>
+<div class="demo-body">
+<button class="btn arrow-btn">Saiba mais
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">16 · Split Button</div><p class="demo-description">Combina uma ação principal com opções adicionais em um menu.</p></div>
+<div class="demo-body">
+<div class="split-wrap">
+<div class="split">
+<button class="main" type="button">Salvar</button>
+<button aria-controls="splitMenu" aria-expanded="false" aria-haspopup="menu" aria-label="Abrir opções de salvamento" class="caret" id="splitCaret" type="button">▼</button>
+</div>
+<div aria-label="Opções de salvamento" class="split-menu" id="splitMenu" role="menu">
+<button role="menuitem" type="button">Salvar como rascunho</button>
+<button role="menuitem" type="button">Salvar e publicar</button>
+<button role="menuitem" type="button">Salvar cópia</button>
+</div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">17 · Shimmer Button</div><p class="demo-description">Percorre a superfície do botão com um reflexo animado.</p></div>
+<div class="demo-body">
+<button class="btn primary shimmer">Plano Premium</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">18 · Animated Gradient Border</div><p class="demo-description">Anima um gradiente ao redor da borda para destacar o elemento.</p></div>
+<div class="demo-body">
+<button class="btn gradient-border">Recurso de IA</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">19 · Text Roll Hover</div><p class="demo-description">Substitui o rótulo por outro texto com movimento vertical no hover.</p></div>
+<div class="demo-body">
+<button class="btn roll-btn">
+<span class="roll-wrap"><span>Ver projeto</span><span>Ver projeto</span></span>
+</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">20 · Directional Fill</div><p class="demo-description">Preenche o botão com cor a partir de uma direção definida.</p></div>
+<div class="demo-body">
+<button class="btn dir-fill">Explorar</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">21 · Cooldown Button</div><p class="demo-description">Bloqueia temporariamente a ação e mostra quando ela será liberada.</p></div>
+<div class="demo-body">
+<button class="btn cool-btn" id="coolBtn">Reenviar código</button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">23 · Keyboard Shortcut</div><p class="demo-description">Apresenta um atalho de teclado para executar uma ação rapidamente.</p></div>
+<div class="demo-body">
+<button class="btn primary">Salvar <span class="kbd">⌘S</span></button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">25 · Radial Menu (FAB)</div><p class="demo-description">Expande ações secundárias ao redor de um botão flutuante.</p></div>
+<div class="demo-body" style="align-items:center;justify-content:center">
+<div class="fab-wrap" id="fabWrap">
+<button class="fab-item" style="--tx:-90px;--ty:0px" title="Compartilhar">↗</button>
+<button class="fab-item" style="--tx:-64px;--ty:-64px" title="Favoritar">★</button>
+<button class="fab-item" style="--tx:0px;--ty:-90px" title="Adicionar">＋</button>
+<button class="fab-item" style="--tx:64px;--ty:-64px" title="Config">⚙</button>
+<button class="fab-item" style="--tx:90px;--ty:0px" title="Editar">✎</button>
+<button class="fab" id="fab">＋</button>
+</div>
+
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">14 · Undo Countdown</div><p class="demo-description">Oferece um intervalo para desfazer uma ação antes de efetivá-la.</p></div>
+<div class="demo-body" style="width:100%;align-items:center">
+<button class="btn" id="deleteBtn">Excluir item</button>
+<div id="undoDemo" style="min-height:52px;display:flex;align-items:center;justify-content:center"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
+<section class="chapter" id="navegacao">
+<div class="kicker">Capítulo 02</div>
+<h2>Navegação e Menus</h2>
+<p class="lead">Transições fluidas entre estados, contextos e páginas.</p>
+<div class="demo-grid">
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">24 · Sliding Tab Indicator</div><p class="demo-description">Desliza o indicador visual para acompanhar a aba selecionada.</p></div>
+<div class="demo-body">
+<div class="tabs" id="tabs">
+<div class="tab-pill" id="tabPill"></div>
+<button class="active">Visão geral</button>
+<button>Atividade</button>
+<button>Configurações</button>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">26 · Expanding Search Bar</div><p class="demo-description">Expande o campo de busca quando o usuário o ativa.</p></div>
+<div class="demo-body">
+<div class="search-expand" id="searchExpand">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+<input placeholder="Buscar..." type="text"/>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">37 · Breadcrumb Morphing</div><p class="demo-description">Mostra a hierarquia de navegação e destaca a página atual.</p></div>
+<div class="demo-body">
+<div class="breadcrumb" id="breadcrumb">
+<span class="crumb">Início</span>
+<span class="sep">/</span>
+<span class="crumb">Produtos</span>
+<span class="sep">/</span>
+<span class="crumb active">Detalhes</span>
+</div>
+<button class="btn sm" id="bcBtn">Navegar →</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">42 · Smart Tooltip</div><p class="demo-description">Exibe uma dica contextual após um pequeno atraso.</p></div>
+<div class="demo-body">
+<div class="tooltip-wrap">
+<button class="btn">?</button>
+<div class="tooltip">Dica contextual aqui</div>
+</div>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">39 · Command Palette</div><p class="demo-description">Abre uma busca de comandos com navegação por teclado.</p></div>
+<div class="demo-body">
+<button class="btn" id="cmdBtn">Abrir paleta <span class="kbd">⌘K</span></button>
+
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">44 · Fullscreen Menu</div><p class="demo-description">Apresenta os links de navegação em uma sobreposição de tela cheia.</p></div>
+<div class="demo-body">
+<button class="btn" id="openFsMenu">Abrir menu</button>
+
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">31 · Circular Reveal</div><p class="demo-description">Revela o conteúdo por meio de uma máscara circular animada.</p></div>
+<div class="circular-reveal" id="circularReveal">
+<div class="layer-front">Clique em qualquer lugar</div>
+<div class="layer-back">Nova tela revelada</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">38 · Animated Sidebar Collapse</div><p class="demo-description">Recolhe ou expande a barra lateral com transição de largura e rótulos.</p></div>
+<div class="demo-body" style="width:100%;position:relative">
+<div class="sidebar-demo">
+<div class="side" id="sideDemo">
+<div class="item"><span class="ico">🏠</span><span class="lbl">Dashboard</span></div>
+<div class="item"><span class="ico">📊</span><span class="lbl">Relatórios</span></div>
+<div class="item"><span class="ico">👥</span><span class="lbl">Usuários</span></div>
+<div class="item"><span class="ico">⚙️</span><span class="lbl">Configurações</span></div>
+</div>
+<div class="content">O conteúdo se ajusta enquanto os textos desaparecem e os ícones ficam.</div>
+<button class="sidebar-toggle" id="sideToggle">≡</button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">48 · Closable Tabs</div><p class="demo-description">Permite alternar entre abas e fechar cada uma individualmente.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="ctabs" id="ctabs">
+<button class="ctab active">index.html <span class="x" data-close="">×</span></button>
+<button class="ctab">styles.css <span class="x" data-close="">×</span></button>
+<button class="ctab">app.js <span class="x" data-close="">×</span></button>
+<button class="ctab">README.md <span class="x" data-close="">×</span></button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">49 · Animated Pagination</div><p class="demo-description">Navega entre páginas e anima o indicador da página ativa.</p></div>
+<div class="demo-body" style="align-items:center">
+<div class="pagination" id="pagination">
+<button data-page="prev">←</button>
+<button class="active" data-page="1">1</button>
+<button data-page="2">2</button>
+<button data-page="3">3</button>
+<button data-page="4">4</button>
+<button data-page="5">5</button>
+<button data-page="next">→</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ FEEDBACK ═══════════════ -->
+<section class="chapter" id="feedback">
+<div class="kicker">Capítulo 03</div>
+<h2>Feedback e Carregamento</h2>
+<p class="lead">Estados de carregamento, validação e notificação que comunicam sem interromper.</p>
+<div class="demo-grid">
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">51 · Skeleton Screen</div><p class="demo-description">Mostra placeholders animados enquanto o conteúdo está sendo carregado.</p></div>
+<div class="skeleton-card">
+<div class="skeleton skeleton-avatar"></div>
+<div class="skeleton-lines">
+<div class="skeleton" style="width:60%"></div>
+<div class="skeleton" style="width:90%"></div>
+<div class="skeleton" style="width:40%"></div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">53 · Rolling Counter</div><p class="demo-description">Anima a entrada dos dígitos para destacar alterações numéricas.</p></div>
+<div class="demo-body" style="align-items:center">
+<div class="rolling" id="rollingCounter">0</div>
+<button class="btn sm" id="rollBtn">+1.284</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">55 · Error Shake</div><p class="demo-description">Aplica uma vibração curta para indicar erro em um campo ou ação.</p></div>
+<div class="demo-body" style="width:100%">
+<input class="input" id="shakeInput" value="errado"/>
+<button class="btn sm" id="shakeBtn">Validar ("certo")</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">56 · Floating Label</div><p class="demo-description">Move o rótulo para cima quando o campo recebe foco ou conteúdo.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="field">
+<input id="floatInput" placeholder=" " type="email"/>
+<label for="floatInput">Seu e-mail</label>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">57 · Typing Indicator</div><p class="demo-description">Usa pontos animados para indicar que uma resposta está sendo preparada.</p></div>
+<div class="typing"><span></span><span></span><span></span></div>
+
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">58 · Live Data Pulse</div><p class="demo-description">Usa um pulso visual para sinalizar dados ativos ou recém-atualizados.</p></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:.75rem">
+<span class="pulse-dot"></span>
+<span style="font-size:.9rem;font-weight:600">Atualizando em tempo real</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">59 · Animated Divider</div><p class="demo-description">Revela a linha divisória conforme ela entra na área visível.</p></div>
+<div class="adv-divider"></div>
+
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">63 · Circular Progress Ring</div><p class="demo-description">Representa o percentual concluído por meio de um anel circular.</p></div>
+<div class="demo-body" style="align-items:center">
+<svg class="ring" viewBox="0 0 80 80">
+<defs>
+<lineargradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1fa2ff"></stop>
+<stop offset="100%" stop-color="#2ee6a8"></stop>
+</lineargradient>
+</defs>
+<circle class="track" cx="40" cy="40" r="36"></circle>
+<circle class="fill" cx="40" cy="40" id="ringFill" r="36"></circle>
+</svg>
+<button class="btn sm" id="ringBtn">Animar 72%</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">64 · Top Loading Bar</div><p class="demo-description">Exibe uma barra de progresso no topo durante o carregamento ou navegação.</p></div>
+<div class="demo-body">
+<button class="btn sm" id="topBarBtn">Simular carregamento</button>
+
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">65 · Blur-Up Image</div><p class="demo-description">Carrega a imagem desfocada e remove o desfoque quando ela está pronta.</p></div>
+<div class="blur-img" id="blurImg">
+<img alt="Demo" src="https://picsum.photos/seed/blur/800/400"/>
+</div>
+<button class="btn sm" id="blurBtn" style="align-self:center">Recarregar</button>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">66 · Rotating Loading Messages</div><p class="demo-description">Alterna mensagens para comunicar o andamento de uma operação.</p></div>
+<div class="rotating-msg">
+<span class="spinner"></span>
+<span class="msg" id="rotatingMsg">Processando...</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">61 · Empty State</div><p class="demo-description">Orienta o usuário quando ainda não há conteúdo para mostrar.</p></div>
+<div class="empty-state">
+<div class="empty-illustration">📭</div>
+<h4>Nenhum item ainda</h4>
+<p>Comece criando seu primeiro projeto.</p>
+<button class="btn primary sm">Criar projeto</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ VISUAL ═══════════════ -->
+<section class="chapter" id="visual">
+<div class="kicker">Capítulo 04</div>
+<h2>Interações Visuais e Gestos</h2>
+<p class="lead">Superfícies que respondem ao cursor, toque e intenção.</p>
+<div class="demo-grid">
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">74 · Liquid Fill Heart</div><p class="demo-description">Preenche o ícone de coração com uma animação líquida ao favoritar.</p></div>
+<div class="demo-body">
+<div class="liquid-heart" id="heart">
+<div class="fill-layer"></div>
+<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+</div>
+<span class="demo-note">Clique para curtir.</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">75 · 3D Tilt Card</div><p class="demo-description">Inclina o cartão em perspectiva conforme a posição do cursor.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="tilt" id="tiltCard">
+<div class="tilt-inner">
+<div style="font-weight:800;margin-bottom:.5rem;font-size:1.1rem">Plano Pro</div>
+<div style="font-size:1.75rem;font-weight:900;color:var(--indigo)">R$ 49</div>
+<div style="font-size:.8rem;color:var(--dim);margin-top:.35rem">Passe o mouse</div>
+</div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">76 · Swipe to Action</div><p class="demo-description">Revela ações adicionais quando o item é arrastado lateralmente.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="swipe-item">
+<div class="swipe-actions">
+<button>Excluir</button>
+</div>
+<div class="swipe-content" data-swipe="">
+<span>📧</span>
+<span style="font-size:.88rem;font-weight:600">Arraste para a esquerda</span>
+</div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">78 · Draggable Bottom Sheet</div><p class="demo-description">Painel inferior que abre ou fecha com gesto de arrastar.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="sheet-demo">
+<div class="sheet" id="sheet">
+<button aria-expanded="false" aria-label="Arraste ou pressione para abrir os filtros" class="sheet-handle" id="sheetHandle" type="button"></button>
+<h4>Filtros</h4>
+<p>Arraste o puxador para cima para abrir e para baixo para fechar.</p>
+</div>
+</div>
+<button aria-controls="sheet" aria-expanded="false" class="btn sm" id="sheetBtn" type="button">Abrir filtros</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">79 · Spotlight Border</div><p class="demo-description">Realça a borda com uma iluminação que acompanha o cursor.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="spotlight" id="spotlightCard">
+<div>
+<div style="font-weight:800;margin-bottom:.35rem">Bento Grid</div>
+<div style="font-size:.85rem;color:var(--dim)">Brilho segue o cursor pela borda.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">134 · Blend Mode Cursor</div><p class="demo-description">Usa mesclagem de cores para inverter o conteúdo sob o cursor e criar contraste.</p></div>
+<div class="demo-body" style="width:100%">
+<div aria-label="Demonstração de cursor com mix-blend-mode difference" class="blend-stage" id="blendStage">
+<div class="blend-content">
+<span class="blend-kicker">Interação por contraste</span>
+<h3 class="blend-title">Move the<span>Cursor.</span></h3>
+<p class="blend-description">O cursor branco usa <code>mix-blend-mode: difference</code> para inverter as cores sob sua área e manter o contraste enquanto se movimenta.</p>
+</div>
+<div aria-hidden="true" class="blend-hint"><span>↗</span>
+<span>Explore</span>
+</div>
+<span aria-hidden="true" class="blend-cursor"></span>
+</div>
+<span class="demo-note">Mova o mouse sobre a área colorida. Em telas touch, o conteúdo permanece visível sem cursor personalizado.</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">81 · Layered Card Stack</div><p class="demo-description">Organiza cartões em camadas para criar profundidade e movimento 3D.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="stack" id="stack">
+<div class="stack-card">01</div>
+<div class="stack-card">02</div>
+<div class="stack-card">03</div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">82 · Before &amp; After Slider</div><p class="demo-description">Compara duas versões de uma imagem movendo um divisor horizontal.</p></div>
+<div class="ba" id="beforeAfter">
+<img alt="Antes (sem cor e desfocado)" src="https://picsum.photos/seed/mountain-view/900/500?grayscale&amp;blur=3"/>
+<img alt="Depois (colorido e nítido)" class="after" src="https://picsum.photos/seed/mountain-view/900/500"/>
+<span class="ba-tag left">Antes</span>
+<span class="ba-tag right">Depois</span>
+<div class="handle"></div>
+</div>
+<span class="demo-note">Arraste o divisor para comparar: a imagem cinza/desfocada dá lugar à versão colorida.</span>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">83 · Snap Carousel</div><p class="demo-description">Organiza slides em uma faixa horizontal que encaixa cada item na rolagem.</p></div>
+<div class="carousel-shell" data-carousel-shell>
+<button aria-label="Slide anterior" class="carousel-control" data-carousel-prev disabled type="button">‹</button>
+<div aria-label="Carrossel de cinco slides" class="carousel" id="snapCarousel" tabindex="0">
+<div class="slide">01</div>
+<div class="slide" style="background:linear-gradient(135deg,#2ee6a8,#22d3ee)">02</div>
+<div class="slide" style="background:linear-gradient(135deg,#22d3ee,#1fa2ff)">03</div>
+<div class="slide" style="background:linear-gradient(135deg,#1fa2ff,#ffd166)">04</div>
+<div class="slide" style="background:linear-gradient(135deg,#ffd166,#2ee6a8)">05</div>
+</div>
+<button aria-label="Próximo slide" class="carousel-control" data-carousel-next type="button">›</button>
+<div aria-live="polite" class="carousel-status" id="carouselStatus">Slide 1 de 5 · Arraste ou use as setas</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">94 · Grayscale to Color</div><p class="demo-description">Revela as cores da imagem gradualmente quando o usuário passa o cursor.</p></div>
+<div class="gray-hover">
+<img alt="Gray" src="https://picsum.photos/seed/gray/400/300"/>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">95 · Focus Dim</div><p class="demo-description">Reduz o destaque dos itens secundários e enfatiza o item sob foco.</p></div>
+<div class="dim-list">
+<div class="dim-item">Projeto Alpha</div>
+<div class="dim-item">Projeto Beta</div>
+<div class="dim-item">Projeto Gamma</div>
+<div class="dim-item">Projeto Delta</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">97 · FLIP Layout Reorder</div><p class="demo-description">Anima a reordenação de elementos preservando a continuidade visual.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="flip-list" id="flipList">
+<div class="flip-item" data-val="42"><span>Maçã</span><span class="val">42</span></div>
+<div class="flip-item" data-val="18"><span>Banana</span><span class="val">18</span></div>
+<div class="flip-item" data-val="87"><span>Laranja</span><span class="val">87</span></div>
+<div class="flip-item" data-val="63"><span>Uva</span><span class="val">63</span></div>
+<div class="flip-item" data-val="29"><span>Pera</span><span class="val">29</span></div>
+</div>
+<button class="btn sm" id="flipBtn">Ordenar por valor</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">98 · Smooth Accordion</div><p class="demo-description">Expande e recolhe painéis com transição suave de altura.</p></div>
+<div class="accordion" id="accordion">
+<div class="item">
+<button class="trigger">O que é microinteração? <span class="chev">▼</span></button>
+<div class="panel"><div class="panel-inner"><div class="panel-content">Feedback sutil que comunica estado ou ação.</div></div></div>
+</div>
+<div class="item">
+<button class="trigger">Por que CSS? <span class="chev">▼</span></button>
+<div class="panel"><div class="panel-inner"><div class="panel-content">Transform e opacity rodam na thread de composição.</div></div></div>
+</div>
+<div class="item">
+<button class="trigger">O que é scroll-driven? <span class="chev">▼</span></button>
+<div class="panel"><div class="panel-inner"><div class="panel-content">Vincular animação ao progresso da rolagem com animation-timeline.</div></div></div>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">101 · Image Hover Zoom</div><p class="demo-description">Amplia a imagem suavemente quando o cursor passa sobre ela.</p></div>
+<div class="zoom-card">
+<img alt="Zoom" src="https://picsum.photos/seed/zoom/500/400"/>
+</div>
+</div>
+<div class="demo"><div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">103 · Glassmorphism</div><p class="demo-description">Cria uma superfície translúcida com desfoque do fundo e borda sutil.</p></div>
+<div class="glass-stage">
+<div class="glass">
+<div style="font-weight:800;margin-bottom:.35rem">Glassmorphism</div>
+<div style="font-size:.85rem;opacity:.95">Somente este painel é translúcido: o fundo colorido aparece desfocado através do vidro.</div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">110 · Infinite Marquee</div><p class="demo-description">Move uma sequência de conteúdo continuamente em uma faixa horizontal.</p></div>
+<div class="marquee">
+<div class="marquee-track">
+<span class="marquee-item">★ Design</span><span class="marquee-item">✦ Motion</span><span class="marquee-item">◆ Scroll</span><span class="marquee-item">● UI</span><span class="marquee-item">▲ UX</span><span class="marquee-item">■ CSS</span>
+<span class="marquee-item">★ Design</span><span class="marquee-item">✦ Motion</span><span class="marquee-item">◆ Scroll</span><span class="marquee-item">● UI</span><span class="marquee-item">▲ UX</span><span class="marquee-item">■ CSS</span>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">112 · Animated Underline</div><p class="demo-description">Desenha um sublinhado animado para destacar links e títulos.</p></div>
+<div style="font-size:1.2rem">
+<a class="underline" href="#scroll">Saiba mais sobre motion</a>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">121 · Animated Gradient Text</div><p class="demo-description">Aplica um gradiente em movimento ao preenchimento do texto.</p></div>
+<div class="gradient-text">Design que pulsa</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">122 · Typewriter</div><p class="demo-description">Revela o texto caractere por caractere, simulando uma digitação.</p></div>
+<div class="typewriter" style="font-size:1.05rem">Design que respira</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">123 · Rotating Words</div><p class="demo-description">Alterna palavras em uma mesma área para variar a mensagem em destaque.</p></div>
+<div style="font-size:1.85rem;font-weight:800;line-height:1.2">
           Feito para <span class="rotating-word"><span>designers</span><span>devs</span><span>produtos</span><span>marcas</span></span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">124 · Text Scramble</div>
-        <div class="scramble" id="scramble">HOVER ME</div>
-        <span class="demo-note">Letras se organizam no hover.</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">126 · Text Highlighter</div>
-        <div style="font-size:1rem;line-height:1.75">
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">124 · Text Scramble</div><p class="demo-description">Embaralha caracteres temporariamente até formar o texto correto.</p></div>
+<div class="scramble" id="scramble">HOVER ME</div>
+
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">126 · Text Highlighter</div><p class="demo-description">Expande uma faixa colorida atrás do texto para marcar uma informação.</p></div>
+<div style="font-size:1rem;line-height:1.75">
           Um <span class="highlight" id="highlighter">marca-texto</span> que preenche no hover.
         </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">128 · Avatar Stack</div>
-        <div class="avatars">
-          <div class="av" style="background:linear-gradient(135deg,#1fa2ff,#2ee6a8)">JS</div>
-          <div class="av" style="background:linear-gradient(135deg,#2ee6a8,#22d3ee)">MA</div>
-          <div class="av" style="background:linear-gradient(135deg,#22d3ee,#1fa2ff)">PL</div>
-          <div class="av" style="background:linear-gradient(135deg,#1fa2ff,#ffd166)">RC</div>
-          <div class="av more">+12</div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">129 · Tree View</div>
-        <div class="tree" id="tree">
-          <div class="node open"><span class="arrow">▶</span>📁 src</div>
-          <div class="children"><div class="children-inner">
-            <div class="node"><span class="arrow">▶</span>📁 components</div>
-            <div class="children"><div class="children-inner">
-              <div class="leaf">📄 Button.tsx</div>
-              <div class="leaf">📄 Card.tsx</div>
-            </div></div>
-            <div class="node"><span class="arrow">▶</span>📁 utils</div>
-            <div class="children"><div class="children-inner">
-              <div class="leaf">📄 format.ts</div>
-            </div></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">130 · Density Toggle</div>
-        <div class="density-table" id="densityTable">
-          <div class="row"><span>Item A</span><span>R$ 120</span></div>
-          <div class="row"><span>Item B</span><span>R$ 340</span></div>
-          <div class="row"><span>Item C</span><span>R$ 89</span></div>
-          <div class="row"><span>Item D</span><span>R$ 210</span></div>
-        </div>
-        <button class="btn sm" id="densityBtn">Alternar densidade</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ LAYOUT ═══════════════ -->
-  <section class="chapter" id="layout">
-    <div class="kicker">Capítulo 05</div>
-    <h2>Layout, Listas e Tipografia</h2>
-    <p class="lead">Estruturas que respiram, texto que se revela e grids que encantam.</p>
-
-    <div class="demo-grid">
-      <div class="demo demo-wide">
-        <div class="demo-label">100 · Masked Text Reveal (scroll-trigger)</div>
-        <h3 class="mask-reveal" style="font-size:2.5rem">
-          <span>Design</span> <span>que</span> <span>acontece</span> <span>ao</span> <span>rolar</span>
-        </h3>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">99 · Staggered Reveal (scroll-trigger)</div>
-        <div class="stagger-grid">
-          <div class="stagger-item">01</div>
-          <div class="stagger-item">02</div>
-          <div class="stagger-item">03</div>
-          <div class="stagger-item">04</div>
-          <div class="stagger-item">05</div>
-          <div class="stagger-item">06</div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">102 · Bento Grid</div>
-        <div class="bento">
-          <div class="wide">Dashboard</div>
-          <div>Analytics</div>
-          <div class="tall">Equipe</div>
-          <div>Alertas</div>
-          <div>Relatórios</div>
-          <div class="wide">Integrações</div>
-          <div>Backup</div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">105 · Expandable Card</div>
-        <div class="expand-card" id="expandCard">
-          <div class="head">Detalhes do pedido <span class="chev">▼</span></div>
-          <div class="body"><div class="body-inner"><div class="body-content">
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">128 · Avatar Stack</div><p class="demo-description">Sobrepõe avatares para representar um grupo de pessoas de forma compacta.</p></div>
+<div class="avatars">
+<div class="av" style="background:linear-gradient(135deg,#1fa2ff,#2ee6a8)">JS</div>
+<div class="av" style="background:linear-gradient(135deg,#2ee6a8,#22d3ee)">MA</div>
+<div class="av" style="background:linear-gradient(135deg,#22d3ee,#1fa2ff)">PL</div>
+<div class="av" style="background:linear-gradient(135deg,#1fa2ff,#ffd166)">RC</div>
+<div class="av more">+12</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">129 · Tree View</div><p class="demo-description">Apresenta dados hierárquicos em nós que podem ser expandidos ou recolhidos.</p></div>
+<div class="tree" id="tree">
+<div class="node open"><span class="arrow">▶</span>📁 src</div>
+<div class="children"><div class="children-inner">
+<div class="node"><span class="arrow">▶</span>📁 components</div>
+<div class="children"><div class="children-inner">
+<div class="leaf">📄 Button.tsx</div>
+<div class="leaf">📄 Card.tsx</div>
+</div></div>
+<div class="node"><span class="arrow">▶</span>📁 utils</div>
+<div class="children"><div class="children-inner">
+<div class="leaf">📄 format.ts</div>
+</div></div>
+</div></div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">130 · Density Toggle</div><p class="demo-description">Alterna o espaçamento de uma lista entre os modos confortável e compacto.</p></div>
+<div class="density-table" id="densityTable">
+<div class="row"><span>Item A</span><span>R$ 120</span></div>
+<div class="row"><span>Item B</span><span>R$ 340</span></div>
+<div class="row"><span>Item C</span><span>R$ 89</span></div>
+<div class="row"><span>Item D</span><span>R$ 210</span></div>
+</div>
+<button class="btn sm" id="densityBtn">Alternar densidade</button>
+</div>
+</div>
+</section>
+<!-- ═══════════════ LAYOUT ═══════════════ -->
+<section class="chapter" id="layout">
+<div class="kicker">Capítulo 05</div>
+<h2>Layout, Listas e Tipografia</h2>
+<p class="lead">Estruturas que respiram, texto que se revela e grids que encantam.</p>
+<div class="demo-grid">
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">100 · Masked Text Reveal (scroll-trigger)</div><p class="demo-description">Revela o texto por uma máscara conforme a seção entra na tela.</p></div>
+<h3 class="mask-reveal" style="font-size:2.5rem">
+<span>Design</span> <span>que</span> <span>acontece</span> <span>ao</span> <span>rolar</span>
+</h3>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">99 · Staggered Reveal (scroll-trigger)</div><p class="demo-description">Revela elementos em sequência, com pequenos intervalos entre eles.</p></div>
+<div class="stagger-grid">
+<div class="stagger-item">01</div>
+<div class="stagger-item">02</div>
+<div class="stagger-item">03</div>
+<div class="stagger-item">04</div>
+<div class="stagger-item">05</div>
+<div class="stagger-item">06</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">102 · Bento Grid</div><p class="demo-description">Organiza conteúdo em blocos modulares com diferentes tamanhos e proporções.</p></div>
+<div class="bento">
+<div class="wide">Dashboard</div>
+<div>Analytics</div>
+<div class="tall">Equipe</div>
+<div>Alertas</div>
+<div>Relatórios</div>
+<div class="wide">Integrações</div>
+<div>Backup</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">105 · Expandable Card</div><p class="demo-description">Expande um cartão para apresentar detalhes sem sair do contexto.</p></div>
+<div class="expand-card" id="expandCard">
+<div class="head">Detalhes do pedido <span class="chev">▼</span></div>
+<div class="body"><div class="body-inner"><div class="body-content">
             Enviado em 12/03 · Transportadora Expressa · Rastreio #BR-92831.
           </div></div></div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">113 · Animated Blobs</div>
-        <div class="blob-section">
-          <div class="blob b1"></div>
-          <div class="blob b2"></div>
-          <div style="position:relative;z-index:1;font-weight:800;font-size:1.2rem">Fundo vivo</div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">114 · Masonry Layout</div>
-        <div class="masonry">
-          <div>A</div>
-          <div>B</div>
-          <div>C</div>
-          <div>D</div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">118 · Timeline</div>
-        <div class="timeline">
-          <div class="tl-item"><div class="date">Março 2024</div><h4>Lançamento</h4><p>Primeira versão pública do produto.</p></div>
-          <div class="tl-item"><div class="date">Junho 2024</div><h4>Expansão</h4><p>Novos mercados e integrações.</p></div>
-          <div class="tl-item"><div class="date">Outubro 2024</div><h4>Escala</h4><p>Infraestrutura distribuída.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SCROLL ═══════════════ -->
-  <section class="chapter" id="scroll">
-    <div class="kicker">Capítulo 06</div>
-    <h2>Scroll &amp; Storytelling</h2>
-    <p class="lead">Animações conduzidas pela rolagem — parallax, sticky, scroll horizontal e reveals.</p>
-
-    <div class="storytelling" id="story">
-      <div class="visual" id="storyVisual">01</div>
-      <div class="steps">
-        <div class="step" data-step="01"><div><h3>01 · Começo</h3><p>O conteúdo acompanha a rolagem e o painel fixo muda de cor conforme a narrativa avança.</p></div></div>
-        <div class="step" data-step="02"><div><h3>02 · Meio</h3><p>Sticky dentro de grid funciona quando o elemento tem <code>align-self:start</code>.</p></div></div>
-        <div class="step" data-step="03"><div><h3>03 · Fim</h3><p>A animação termina suave, com transição de cor e número.</p></div></div>
-      </div>
-    </div>
-
-    <div class="hscroll-wrap" id="hscrollWrap">
-      <div class="hscroll-sticky">
-        <div class="hscroll-track">
-          <div class="hscroll-card"><span>01</span></div>
-          <div class="hscroll-card"><span>02</span></div>
-          <div class="hscroll-card"><span>03</span></div>
-          <div class="hscroll-card"><span>04</span></div>
-          <div class="hscroll-card"><span>05</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="demo demo-wide">
-      <div class="demo-label">136 · Scroll Snap</div>
-      <div class="snap-container">
-        <div class="snap-section">Seção 01</div>
-        <div class="snap-section">Seção 02</div>
-        <div class="snap-section">Seção 03</div>
-        <div class="snap-section">Seção 04</div>
-      </div>
-    </div>
-
-    <div class="demo demo-wide">
-      <div class="demo-label">138 · Progress Steps</div>
-      <div class="steps-ind" id="stepsInd">
-        <div class="step-dot done"></div>
-        <div class="step-dot current"></div>
-        <div class="step-dot"></div>
-        <div class="step-dot"></div>
-      </div>
-      <span class="demo-note">Clique nos indicadores para avançar.</span>
-    </div>
-
-    <div class="demo demo-wide">
-      <div class="demo-label">141 · SVG Path Draw</div>
-      <svg class="path-draw" viewBox="0 0 400 130">
-        <path d="M10 110 C 70 20, 120 20, 180 70 S 300 120, 390 20"/>
-      </svg>
-    </div>
-  </section>
-
-  <!-- ═══════════════ FORMS ═══════════════ -->
-  <section class="chapter" id="forms">
-    <div class="kicker">Capítulo 07</div>
-    <h2>Formulários e Inputs</h2>
-    <p class="lead">Campos que guiam, validam e recompensam quem preenche.</p>
-
-    <div class="demo-grid">
-      <div class="demo demo-wide">
-        <div class="demo-label">145 · Wizard</div>
-        <div class="wizard" id="wizard">
-          <div class="w-steps"><div class="dot current"></div><div class="dot"></div><div class="dot"></div></div>
-          <div class="w-content" id="wContent"><h4>Passo 1 · Conta</h4><p>Informe seus dados básicos.</p></div>
-          <div class="w-nav">
-            <button class="btn sm" id="wPrev">Voltar</button>
-            <button class="btn sm primary" id="wNext">Avançar</button>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">147 · OTP Input</div>
-        <div class="otp" id="otp">
-          <input maxlength="1" inputmode="numeric">
-          <input maxlength="1" inputmode="numeric">
-          <input maxlength="1" inputmode="numeric">
-          <input maxlength="1" inputmode="numeric">
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">148 · Currency Input</div>
-        <div class="currency-input">
-          <span class="prefix">R$</span>
-          <input class="input" id="currencyInput" value="1.234,56" inputmode="numeric">
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">149 · Live Validation</div>
-        <div class="validate-field" id="validateField">
-          <input class="input" id="validateInput" placeholder="email@exemplo.com">
-          <span class="status">✓</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">152 · Password Strength</div>
-        <div class="demo-body" style="width:100%">
-          <div class="password-field">
-            <input class="input" id="passwordDemo" type="password" autocomplete="new-password" placeholder="Crie uma senha" aria-describedby="passwordFeedback">
-            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">◉</button>
-          </div>
-          <div class="password-meter" aria-hidden="true"><span id="passwordBar"></span></div>
-          <div class="password-feedback" id="passwordFeedback" role="status" aria-live="polite">Digite uma senha para avaliar a segurança.</div>
-          <div class="password-rules" id="passwordRules">
-            <span data-rule="length">8 caracteres</span>
-            <span data-rule="upper">Letra maiúscula</span>
-            <span data-rule="number">Número</span>
-            <span data-rule="symbol">Símbolo</span>
-          </div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">150 · Autocomplete</div>
-        <div class="autocomplete" id="autocomplete">
-          <input class="input" id="autoInput" placeholder="Digite 'des'" role="combobox" aria-autocomplete="list" aria-controls="autoList" aria-expanded="false">
-          <div class="autocomplete-list" id="autoList" role="listbox">
-            <button type="button" role="option" aria-selected="false">Design System</button>
-            <button type="button" role="option" aria-selected="false">Design Tokens</button>
-            <button type="button" role="option" aria-selected="false">Design Ops</button>
-            <button type="button" role="option" aria-selected="false">Desenvolvimento</button>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">151 · Drag &amp; Drop</div>
-        <div class="dropzone" id="dropzone" role="region" aria-label="Área de seleção de arquivos">
-          <input class="sr-only" type="file" id="filePicker" tabindex="-1" multiple>
-          <div class="dz-icon">⬆</div>
-          <div class="dz-text" id="dzText">Arraste arquivos aqui ou clique para selecionar</div>
-          <button class="btn sm dz-select-btn" type="button">Selecionar arquivos</button>
-          <div class="dz-files" id="dzFiles" role="list" aria-live="polite"></div>
-          <span class="demo-note">Seleção local para demonstração; nenhum arquivo é enviado.</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">153 · Auto-resize Textarea</div>
-        <textarea class="input auto-textarea" id="autoTextarea" rows="2" placeholder="Digite..."></textarea>
-      </div>
-      <div class="demo">
-        <div class="demo-label">155 · Character Counter</div>
-        <textarea class="input auto-textarea" id="charInput" maxlength="140" rows="2" placeholder="Máx. 140"></textarea>
-        <span class="char-counter" id="charCounter">0/140</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">156 · Filter Chips</div>
-        <div class="chips" id="chipGroup">
-          <button class="chip on">Design</button>
-          <button class="chip">Motion</button>
-          <button class="chip">Código</button>
-          <button class="chip">Acessível</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">157 · Tag Input</div>
-        <div class="tag-input" id="tagInput">
-          <span class="tag">css <button>×</button></span>
-          <input placeholder="Adicionar tag...">
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">158 · Range Slider</div>
-        <input type="range" class="range" id="rangeInput" min="0" max="100" value="50">
-        <span class="demo-note" id="rangeValue">50%</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">159 · Star Rating</div>
-        <div class="stars" id="stars">
-          <span class="star" data-v="1">★</span>
-          <span class="star" data-v="2">★</span>
-          <span class="star" data-v="3">★</span>
-          <span class="star" data-v="4">★</span>
-          <span class="star" data-v="5">★</span>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">160 · Credit Card</div>
-        <div class="credit-card" id="creditCard">
-          <div class="cc-inner">
-            <div class="cc-face cc-front">
-              <div class="cc-number">•••• •••• •••• 4242</div>
-              <div class="cc-row">
-                <div><div class="cc-label">Titular</div>ANA SILVA</div>
-                <div><div class="cc-label">Validade</div>12/29</div>
-              </div>
-            </div>
-            <div class="cc-face cc-back">
-              <div class="cc-magnetic"></div>
-              <div class="cc-row">
-                <div><div class="cc-label">CVV</div></div>
-                <div class="cc-cvv">•••</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <span class="demo-note">Clique para virar o cartão.</span>
-      </div>
-      <div class="demo">
-        <div class="demo-label">169 · Radio Cards</div>
-        <div class="radio-cards" id="radioCards">
-          <div class="radio-card selected"><span>Plano Starter</span><span class="rcheck"></span></div>
-          <div class="radio-card"><span>Plano Pro</span><span class="rcheck"></span></div>
-          <div class="radio-card"><span>Plano Enterprise</span><span class="rcheck"></span></div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">171 · Stepper</div>
-        <div class="stepper" id="stepper">
-          <button data-step="-1">−</button>
-          <span class="val" id="stepperVal">1</span>
-          <button data-step="1">+</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">175 · Dialog</div>
-        <button class="btn" id="openDialog">Abrir dialog</button>
-      </div>
-      <div class="demo">
-        <div class="demo-label">176 · Drawer</div>
-        <button class="btn" id="openDrawer">Abrir drawer</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ DADOS ═══════════════ -->
-  <section class="chapter" id="dados">
-    <div class="kicker">Capítulo 08</div>
-    <h2>Dados e Gamificação</h2>
-    <p class="lead">Gráficos, tabelas e recompensas que tornam o progresso visível.</p>
-
-    <div class="demo-grid">
-      <div class="demo demo-wide">
-        <div class="demo-label">183 · Bar Chart (scroll-trigger)</div>
-        <svg class="chart" viewBox="0 0 320 200">
-          <defs>
-            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1fa2ff"/>
-              <stop offset="100%" stop-color="#2ee6a8"/>
-            </linearGradient>
-          </defs>
-          <rect class="bar" x="20" y="80" width="40" height="110" rx="6"/>
-          <rect class="bar" x="80" y="50" width="40" height="140" rx="6"/>
-          <rect class="bar" x="140" y="100" width="40" height="90" rx="6"/>
-          <rect class="bar" x="200" y="30" width="40" height="160" rx="6"/>
-          <rect class="bar" x="260" y="70" width="40" height="120" rx="6"/>
-        </svg>
-      </div>
-      <div class="demo">
-        <div class="demo-label">187 · Sparkline</div>
-        <svg class="sparkline" viewBox="0 0 200 48" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2ee6a8"/>
-              <stop offset="100%" stop-color="#1fa2ff"/>
-            </linearGradient>
-          </defs>
-          <path class="area" d="M0 36 L25 28 L50 32 L75 18 L100 24 L125 10 L150 16 L175 6 L200 12 L200 48 L0 48 Z"/>
-          <path d="M0 36 L25 28 L50 32 L75 18 L100 24 L125 10 L150 16 L175 6 L200 12"/>
-        </svg>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">191 · Sortable Table</div>
-        <div class="sortable-table" id="sortTable">
-          <div class="s-head">
-            <button data-key="0">Produto <span class="arr">▲</span></button>
-            <button data-key="1">Vendas <span class="arr">▲</span></button>
-            <button data-key="2">Receita <span class="arr">▲</span></button>
-          </div>
-          <div class="s-row"><div>Plano Pro</div><div>1.240</div><div>R$ 60.760</div></div>
-          <div class="s-row"><div>Plano Starter</div><div>3.890</div><div>R$ 116.700</div></div>
-          <div class="s-row"><div>Plano Enterprise</div><div>410</div><div>R$ 82.000</div></div>
-          <div class="s-row"><div>Add-on Analytics</div><div>980</div><div>R$ 19.600</div></div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">205 · Checklist</div>
-        <div class="checklist" id="checklist">
-          <div class="check-item done" role="button" tabindex="0" aria-pressed="true"><span class="box"></span><span class="label">Criar conta</span></div>
-          <div class="check-item" role="button" tabindex="0" aria-pressed="false"><span class="box"></span><span class="label">Confirmar e-mail</span></div>
-          <div class="check-item" role="button" tabindex="0" aria-pressed="false"><span class="box"></span><span class="label">Convidar equipe</span></div>
-        </div>
-        <div class="check-progress">
-          <div class="check-progress-head"><span>Progresso</span><strong id="checkProgressText">1 de 3 concluídas</strong></div>
-          <div class="check-progress-track" role="progressbar" aria-label="Progresso da checklist" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" id="checkProgress"><span id="checkProgressFill"></span></div>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">208 · Streak</div>
-        <div class="streak" id="streak">
-          <div class="day on"></div><div class="day on"></div><div class="day on"></div>
-          <div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">209 · Achievements</div>
-        <div class="achievements">
-          <div class="ach unlocked">🏆<span class="tip">Primeiro login</span></div>
-          <div class="ach unlocked">🔥<span class="tip">7 dias seguidos</span></div>
-          <div class="ach">⭐<span class="tip">50 tarefas</span></div>
-          <div class="ach">🚀<span class="tip">Projeto publicado</span></div>
-          <div class="ach">💎<span class="tip">Nível 10</span></div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">220 · Privacy Mode</div>
-        <div class="privacy-content" id="privacyContent">
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">113 · Animated Blobs</div><p class="demo-description">Anima formas orgânicas que mudam de contorno e posição ao longo do tempo.</p></div>
+<div class="blob-section">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div style="position:relative;z-index:1;font-weight:800;font-size:1.2rem;text-shadow:0 2px 18px rgba(0,0,0,.65)">Fundo vivo</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">114 · Masonry Layout</div><p class="demo-description">Distribui cartões em colunas de alturas variadas, como um mosaico.</p></div>
+<div class="masonry">
+<div>A</div>
+<div>B</div>
+<div>C</div>
+<div>D</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">118 · Timeline</div><p class="demo-description">Organiza eventos em uma sequência visual e cronológica.</p></div>
+<div class="timeline">
+<div class="tl-item"><div class="date">Março 2024</div><h4>Lançamento</h4><p>Primeira versão pública do produto.</p></div>
+<div class="tl-item"><div class="date">Junho 2024</div><h4>Expansão</h4><p>Novos mercados e integrações.</p></div>
+<div class="tl-item"><div class="date">Outubro 2024</div><h4>Escala</h4><p>Infraestrutura distribuída.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ SCROLL ═══════════════ -->
+<section class="chapter" id="scroll">
+<div class="kicker">Capítulo 06</div>
+<h2>Scroll &amp; Storytelling</h2>
+<p class="lead">Animações conduzidas pela rolagem — parallax, sticky, scroll horizontal e reveals.</p>
+<div class="storytelling" id="story">
+<div class="visual" id="storyVisual">01</div>
+<div class="steps">
+<div class="step" data-step="01"><div><h3>01 · Começo</h3><p>O conteúdo acompanha a rolagem e o painel fixo muda de cor conforme a narrativa avança.</p></div></div>
+<div class="step" data-step="02"><div><h3>02 · Meio</h3><p>Sticky dentro de grid funciona quando o elemento tem <code>align-self:start</code>.</p></div></div>
+<div class="step" data-step="03"><div><h3>03 · Fim</h3><p>A animação termina suave, com transição de cor e número.</p></div></div>
+</div>
+</div>
+<div class="hscroll-wrap" id="hscrollWrap">
+<div class="hscroll-sticky">
+<div class="hscroll-track">
+<div class="hscroll-card"><span>01</span></div>
+<div class="hscroll-card"><span>02</span></div>
+<div class="hscroll-card"><span>03</span></div>
+<div class="hscroll-card"><span>04</span></div>
+<div class="hscroll-card"><span>05</span></div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">136 · Scroll Snap</div><p class="demo-description">Faz a rolagem encaixar em seções ou pontos predefinidos.</p></div>
+<div class="snap-container">
+<div class="snap-section">Seção 01</div>
+<div class="snap-section">Seção 02</div>
+<div class="snap-section">Seção 03</div>
+<div class="snap-section">Seção 04</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">138 · Progress Steps</div><p class="demo-description">Mostra as etapas de um processo e destaca o avanço atual.</p></div>
+<div class="steps-ind" id="stepsInd">
+<div class="step-dot done"></div>
+<div class="step-dot current"></div>
+<div class="step-dot"></div>
+<div class="step-dot"></div>
+</div>
+<span class="demo-note">Clique nos indicadores para avançar.</span>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">141 · SVG Path Draw</div><p class="demo-description">Anima o traçado de um caminho vetorial SVG como se fosse desenhado.</p></div>
+<svg class="path-draw" viewBox="0 0 400 130">
+<path d="M10 110 C 70 20, 120 20, 180 70 S 300 120, 390 20"></path>
+</svg>
+</div>
+</section>
+<!-- ═══════════════ FORMS ═══════════════ -->
+<section class="chapter" id="forms">
+<div class="kicker">Capítulo 07</div>
+<h2>Formulários e Inputs</h2>
+<p class="lead">Campos que guiam, validam e recompensam quem preenche.</p>
+<div class="demo-grid">
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">145 · Wizard</div><p class="demo-description">Divide um formulário ou processo longo em etapas sequenciais.</p></div>
+<div class="wizard" id="wizard">
+<div class="w-steps"><div class="dot current"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="w-content" id="wContent"><h4>Passo 1 · Conta</h4><p>Informe seus dados básicos.</p></div>
+<div class="w-nav">
+<button class="btn sm" id="wPrev">Voltar</button>
+<button class="btn sm primary" id="wNext">Avançar</button>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">147 · OTP Input</div><p class="demo-description">Distribui um código de uso único em campos com avanço automático.</p></div>
+<div class="otp" id="otp">
+<input inputmode="numeric" maxlength="1"/>
+<input inputmode="numeric" maxlength="1"/>
+<input inputmode="numeric" maxlength="1"/>
+<input inputmode="numeric" maxlength="1"/>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">148 · Currency Input</div><p class="demo-description">Formata a digitação como valor monetário, mantendo a leitura consistente.</p></div>
+<div class="currency-input">
+<span class="prefix">R$</span>
+<input class="input" id="currencyInput" inputmode="numeric" value="1.234,56"/>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">149 · Live Validation</div><p class="demo-description">Valida os dados durante a digitação e apresenta feedback imediato.</p></div>
+<div class="validate-field" id="validateField">
+<input class="input" id="validateInput" placeholder="email@exemplo.com"/>
+<span class="status">✓</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">152 · Password Strength</div><p class="demo-description">Avalia a robustez da senha e mostra os critérios atendidos.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="password-field">
+<input aria-describedby="passwordFeedback" autocomplete="new-password" class="input" id="passwordDemo" placeholder="Crie uma senha" type="password"/>
+<button aria-label="Mostrar senha" aria-pressed="false" class="password-toggle" id="passwordToggle" type="button">◉</button>
+</div>
+<div aria-hidden="true" class="password-meter"><span id="passwordBar"></span></div>
+<div aria-live="polite" class="password-feedback" id="passwordFeedback" role="status">Digite uma senha para avaliar a segurança.</div>
+<div class="password-rules" id="passwordRules">
+<span data-rule="length">8 caracteres</span>
+<span data-rule="upper">Letra maiúscula</span>
+<span data-rule="number">Número</span>
+<span data-rule="symbol">Símbolo</span>
+</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">150 · Autocomplete</div><p class="demo-description">Sugere opções conforme o usuário digita e permite selecionar uma delas.</p></div>
+<div class="autocomplete" id="autocomplete">
+<input aria-autocomplete="list" aria-controls="autoList" aria-expanded="false" class="input" id="autoInput" placeholder="Digite 'des'" role="combobox"/>
+<div class="autocomplete-list" id="autoList" role="listbox">
+<button aria-selected="false" role="option" type="button">Design System</button>
+<button aria-selected="false" role="option" type="button">Design Tokens</button>
+<button aria-selected="false" role="option" type="button">Design Ops</button>
+<button aria-selected="false" role="option" type="button">Desenvolvimento</button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">151 · Drag &amp; Drop</div><p class="demo-description">Permite selecionar arquivos ou arrastá-los para uma área de entrada.</p></div>
+<div aria-label="Área de seleção de arquivos" class="dropzone" id="dropzone" role="region">
+<input class="sr-only" id="filePicker" multiple="" tabindex="-1" type="file"/>
+<div class="dz-icon">⬆</div>
+<div class="dz-text" id="dzText">Arraste arquivos aqui ou clique para selecionar</div>
+<button class="btn sm dz-select-btn" type="button">Selecionar arquivos</button>
+<div aria-live="polite" class="dz-files" id="dzFiles" role="list"></div>
+<span class="demo-note">Seleção local para demonstração; nenhum arquivo é enviado.</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">153 · Auto-resize Textarea</div><p class="demo-description">Aumenta a altura do campo de texto conforme o conteúdo cresce.</p></div>
+<textarea class="input auto-textarea" id="autoTextarea" placeholder="Digite..." rows="2"></textarea>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">155 · Character Counter</div><p class="demo-description">Conta os caracteres digitados e mostra o limite disponível.</p></div>
+<textarea class="input auto-textarea" id="charInput" maxlength="140" placeholder="Máx. 140" rows="2"></textarea>
+<span class="char-counter" id="charCounter">0/140</span>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">156 · Filter Chips</div><p class="demo-description">Apresenta filtros compactos que podem ser ativados ou removidos.</p></div>
+<div class="chips" id="chipGroup">
+<button class="chip on">Design</button>
+<button class="chip">Motion</button>
+<button class="chip">Código</button>
+<button class="chip">Acessível</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">157 · Tag Input</div><p class="demo-description">Permite adicionar e remover etiquetas dentro de um único campo.</p></div>
+<div class="tag-input" id="tagInput">
+<span class="tag">css <button>×</button></span>
+<input placeholder="Adicionar tag..."/>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">158 · Range Slider</div><p class="demo-description">Ajusta um valor dentro de um intervalo por meio de um controle deslizante.</p></div>
+<input class="range" id="rangeInput" max="100" min="0" type="range" value="50"/>
+<span class="demo-note" id="rangeValue">50%</span>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">159 · Star Rating</div><p class="demo-description">Permite registrar uma avaliação selecionando estrelas.</p></div>
+<div class="stars" id="stars">
+<span class="star" data-v="1">★</span>
+<span class="star" data-v="2">★</span>
+<span class="star" data-v="3">★</span>
+<span class="star" data-v="4">★</span>
+<span class="star" data-v="5">★</span>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">160 · Credit Card</div><p class="demo-description">Simula um cartão que gira em 3D para revelar frente e verso.</p></div>
+<div class="credit-card" id="creditCard">
+<div class="cc-inner">
+<div class="cc-face cc-front">
+<div class="cc-number">•••• •••• •••• 4242</div>
+<div class="cc-row">
+<div><div class="cc-label">Titular</div>ANA SILVA</div>
+<div><div class="cc-label">Validade</div>12/29</div>
+</div>
+</div>
+<div class="cc-face cc-back">
+<div class="cc-magnetic"></div>
+<div class="cc-row">
+<div><div class="cc-label">CVV</div></div>
+<div class="cc-cvv">•••</div>
+</div>
+</div>
+</div>
+</div>
+<span class="demo-note">Clique para virar o cartão.</span>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">169 · Radio Cards</div><p class="demo-description">Apresenta opções exclusivas em cartões selecionáveis.</p></div>
+<div class="radio-cards" id="radioCards">
+<div class="radio-card selected"><span>Plano Starter</span><span class="rcheck"></span></div>
+<div class="radio-card"><span>Plano Pro</span><span class="rcheck"></span></div>
+<div class="radio-card"><span>Plano Enterprise</span><span class="rcheck"></span></div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">171 · Stepper</div><p class="demo-description">Permite aumentar ou diminuir um valor em etapas usando controles dedicados.</p></div>
+<div class="stepper" id="stepper">
+<button data-step="-1">−</button>
+<span class="val" id="stepperVal">1</span>
+<button data-step="1">+</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">175 · Dialog</div><p class="demo-description">Abre uma janela modal para apresentar conteúdo ou solicitar confirmação.</p></div>
+<button class="btn" id="openDialog">Abrir dialog</button>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">176 · Drawer</div><p class="demo-description">Desliza um painel lateral para exibir detalhes e ações complementares.</p></div>
+<button class="btn" id="openDrawer">Abrir drawer</button>
+</div>
+</div>
+</section>
+<!-- ═══════════════ DADOS ═══════════════ -->
+<section class="chapter" id="dados">
+<div class="kicker">Capítulo 08</div>
+<h2>Dados e Gamificação</h2>
+<p class="lead">Gráficos, tabelas e recompensas que tornam o progresso visível.</p>
+<div class="demo-grid">
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">183 · Bar Chart (scroll-trigger)</div><p class="demo-description">Apresenta valores em barras que são animadas ao entrar na tela.</p></div>
+<svg class="chart" viewBox="0 0 320 200">
+<defs>
+<lineargradient id="barGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1fa2ff"></stop>
+<stop offset="100%" stop-color="#2ee6a8"></stop>
+</lineargradient>
+</defs>
+<rect class="bar" height="110" rx="6" width="40" x="20" y="80"></rect>
+<rect class="bar" height="140" rx="6" width="40" x="80" y="50"></rect>
+<rect class="bar" height="90" rx="6" width="40" x="140" y="100"></rect>
+<rect class="bar" height="160" rx="6" width="40" x="200" y="30"></rect>
+<rect class="bar" height="120" rx="6" width="40" x="260" y="70"></rect>
+</svg>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">187 · Sparkline</div><p class="demo-description">Resume a tendência de uma série de dados em um minigráfico de linha.</p></div>
+<svg class="sparkline" preserveAspectRatio="none" viewBox="0 0 200 48">
+<defs>
+<lineargradient id="sparkGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2ee6a8"></stop>
+<stop offset="100%" stop-color="#1fa2ff"></stop>
+</lineargradient>
+</defs>
+<path class="area" d="M0 36 L25 28 L50 32 L75 18 L100 24 L125 10 L150 16 L175 6 L200 12 L200 48 L0 48 Z"></path>
+<path d="M0 36 L25 28 L50 32 L75 18 L100 24 L125 10 L150 16 L175 6 L200 12"></path>
+</svg>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">191 · Sortable Table</div><p class="demo-description">Permite ordenar os registros de uma tabela por diferentes colunas.</p></div>
+<div class="sortable-table" id="sortTable">
+<div class="s-head">
+<button data-key="0">Produto <span class="arr">▲</span></button>
+<button data-key="1">Vendas <span class="arr">▲</span></button>
+<button data-key="2">Receita <span class="arr">▲</span></button>
+</div>
+<div class="s-row"><div>Plano Pro</div><div>1.240</div><div>R$ 60.760</div></div>
+<div class="s-row"><div>Plano Starter</div><div>3.890</div><div>R$ 116.700</div></div>
+<div class="s-row"><div>Plano Enterprise</div><div>410</div><div>R$ 82.000</div></div>
+<div class="s-row"><div>Add-on Analytics</div><div>980</div><div>R$ 19.600</div></div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">205 · Checklist</div><p class="demo-description">Exibe tarefas marcáveis e acompanha visualmente o progresso concluído.</p></div>
+<div class="checklist" id="checklist">
+<div aria-pressed="true" class="check-item done" role="button" tabindex="0"><span class="box"></span><span class="label">Criar conta</span></div>
+<div aria-pressed="false" class="check-item" role="button" tabindex="0"><span class="box"></span><span class="label">Confirmar e-mail</span></div>
+<div aria-pressed="false" class="check-item" role="button" tabindex="0"><span class="box"></span><span class="label">Convidar equipe</span></div>
+</div>
+<div class="check-progress">
+<div class="check-progress-head"><span>Progresso</span><strong id="checkProgressText">1 de 3 concluídas</strong></div>
+<div aria-label="Progresso da checklist" aria-valuemax="3" aria-valuemin="0" aria-valuenow="1" class="check-progress-track" id="checkProgress" role="progressbar"><span id="checkProgressFill"></span></div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">208 · Streak</div><p class="demo-description">Representa uma sequência de dias consecutivos de atividade.</p></div>
+<div class="streak" id="streak">
+<div class="day on"></div><div class="day on"></div><div class="day on"></div>
+<div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">209 · Achievements</div><p class="demo-description">Mostra conquistas e marcos alcançados pelo usuário.</p></div>
+<div class="achievements">
+<div class="ach unlocked">🏆<span class="tip">Primeiro login</span></div>
+<div class="ach unlocked">🔥<span class="tip">7 dias seguidos</span></div>
+<div class="ach">⭐<span class="tip">50 tarefas</span></div>
+<div class="ach">🚀<span class="tip">Projeto publicado</span></div>
+<div class="ach">💎<span class="tip">Nível 10</span></div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">220 · Privacy Mode</div><p class="demo-description">Oculta valores sensíveis até que o usuário desative a privacidade.</p></div>
+<div class="privacy-content" id="privacyContent">
           R$ 12.480,00 · Saldo disponível · Limite R$ 30.000,00
         </div>
-        <button class="btn sm" id="privacyBtn">Alternar privacidade</button>
-      </div>
-      <div class="demo">
-        <div class="demo-label">222 · Mini Player</div>
-        <div class="mini-player">
-          <div class="thumb">♪</div>
-          <div class="info">
-            <h4>Ambient Loop</h4>
-            <div class="prog"><div class="p"></div></div>
-          </div>
-          <button class="play" id="miniPlay" type="button" aria-label="Iniciar demonstração de reprodução" aria-pressed="false">▶</button>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">224 · Waveform</div>
-        <div class="waveform" id="waveform"></div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">Badge</div>
-        <div class="badge" id="badgeDemo">
-          <button class="btn">Notificações</button>
-          <span class="dot">3</span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">Status Pill</div>
-        <span class="status-pill"><span class="pulse-dot"></span> Online</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ ECOMMERCE ═══════════════ -->
-  <section class="chapter" id="ecommerce">
-    <div class="kicker">Capítulo 09</div>
-    <h2>E-commerce</h2>
-    <p class="lead">Microinterações de compra: carrinho, quick view, frete grátis e filtros.</p>
-
-    <div class="demo-grid">
-      <div class="demo">
-        <div class="demo-label">195 · Fly to Cart</div>
-        <div class="demo-body">
-          <div class="product-mini" id="productMini">P</div>
-          <button class="btn sm primary" id="flyBtn">Adicionar ao carrinho</button>
-          <div class="badge" id="cartBadge" role="status" aria-live="polite" aria-label="Carrinho com 0 itens"><button class="btn sm" type="button" aria-label="Carrinho de compras">🛒</button><span class="dot">0</span></div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">197 · Quick View</div>
-        <div class="quick-view" id="quickView" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="quickViewBackdrop" aria-label="Ver detalhes do Fone Sem Fio Pro">
-          <div class="qv-img">P</div>
-          <div class="qv-info">
-            <h4>Fone Sem Fio Pro</h4>
-            <div class="price">R$ 299,00</div>
-            <div class="desc">Cancelamento de ruído ativo e 30h de bateria.</div>
-          </div>
-        </div>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">199 · Free Shipping Bar</div>
-        <div class="ship-bar"><div class="fill" id="shipFill" style="width:40%" role="progressbar" aria-label="Progresso para frete grátis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></div></div>
-        <span class="demo-note" id="shipText" aria-live="polite">Faltam R$ 120 para frete grátis</span>
-        <button class="btn sm" id="shipBtn">+ R$ 40</button>
-      </div>
-      <div class="demo demo-wide">
-        <div class="demo-label">201 · Filter Chips</div>
-        <div class="filter-chips" id="filterChips">
-          <span class="filter-chip">Design <button data-remove>×</button></span>
-          <span class="filter-chip">Motion <button data-remove>×</button></span>
-          <span class="filter-chip">Front-end <button data-remove>×</button></span>
-        </div>
-      </div>
-      <div class="demo">
-        <div class="demo-label">Toast</div>
-        <button class="btn" id="toastBtn">Mostrar toast</button>
-      </div>
-    </div>
-  </section>
-
+<button class="btn sm" id="privacyBtn">Alternar privacidade</button>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">222 · Mini Player</div><p class="demo-description">Oferece controles compactos de reprodução dentro da interface.</p></div>
+<div class="mini-player">
+<div class="thumb">♪</div>
+<div class="info">
+<h4>Ambient Loop</h4>
+<div class="prog"><div class="p"></div></div>
+</div>
+<button aria-label="Iniciar demonstração de reprodução" aria-pressed="false" class="play" id="miniPlay" type="button">▶</button>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">224 · Waveform</div><p class="demo-description">Representa visualmente a intensidade do áudio ao longo do tempo.</p></div>
+<div class="waveform" id="waveform"></div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">225 · Badge Component</div><p class="demo-description">Usa um pequeno selo para destacar categoria, estado ou quantidade.</p></div>
+<div class="badge" id="badgeDemo">
+<button class="btn">Notificações</button>
+<span class="dot">3</span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">226 · Status Pill</div><p class="demo-description">Comunica um estado atual por meio de uma etiqueta arredondada.</p></div>
+<span class="status-pill"><span class="pulse-dot"></span> Online</span>
+</div>
+</div>
+</section>
+<!-- ═══════════════ ECOMMERCE ═══════════════ -->
+<section class="chapter" id="ecommerce">
+<div class="kicker">Capítulo 09</div>
+<h2>E-commerce</h2>
+<p class="lead">Microinterações de compra: carrinho, quick view, frete grátis e filtros.</p>
+<div class="demo-grid">
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">195 · Fly to Cart</div><p class="demo-description">Anima o produto em direção ao carrinho para confirmar sua inclusão.</p></div>
+<div class="demo-body">
+<div class="product-mini" id="productMini">P</div>
+<button class="btn sm primary" id="flyBtn">Adicionar ao carrinho</button>
+<div aria-label="Carrinho com 0 itens" aria-live="polite" class="badge" id="cartBadge" role="status"><button aria-label="Carrinho de compras" class="btn sm" type="button">🛒</button><span class="dot">0</span></div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">197 · Quick View</div><p class="demo-description">Mostra detalhes do produto em uma janela sem sair da listagem.</p></div>
+<div aria-controls="quickViewBackdrop" aria-haspopup="dialog" aria-label="Ver detalhes do Fone Sem Fio Pro" class="quick-view" id="quickView" role="button" tabindex="0">
+<div class="qv-img">P</div>
+<div class="qv-info">
+<h4>Fone Sem Fio Pro</h4>
+<div class="price">R$ 299,00</div>
+<div class="desc">Cancelamento de ruído ativo e 30h de bateria.</div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">199 · Free Shipping Bar</div><p class="demo-description">Indica o progresso de compra necessário para liberar o frete grátis.</p></div>
+<div class="ship-bar"><div aria-label="Progresso para frete grátis" aria-valuemax="100" aria-valuemin="0" aria-valuenow="40" class="fill" id="shipFill" role="progressbar" style="width:40%"></div></div>
+<span aria-live="polite" class="demo-note" id="shipText">Faltam R$ 120 para frete grátis</span>
+<button class="btn sm" id="shipBtn">+ R$ 40</button>
+</div>
+<div class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">201 · Filter Chips</div><p class="demo-description">Apresenta filtros compactos que podem ser ativados ou removidos.</p></div>
+<div class="filter-chips" id="filterChips">
+<span class="filter-chip">Design <button data-remove="">×</button></span>
+<span class="filter-chip">Motion <button data-remove="">×</button></span>
+<span class="filter-chip">Front-end <button data-remove="">×</button></span>
+</div>
+</div>
+<div class="demo">
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">227 · Toast Notification</div><p class="demo-description">Exibe uma notificação breve para confirmar ou informar uma ação.</p></div>
+<button class="btn" id="toastBtn">Mostrar toast</button>
+</div>
+</div>
+</section>
 </main>
-
 <!-- ═══════════════ OVERLAYS ═══════════════ -->
-<div class="toast-stack" id="toastStack" role="status" aria-live="polite" aria-atomic="false"></div>
-<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
-
-<div class="fs-menu" id="fsMenu" aria-hidden="true">
-  <button class="fs-close" id="fsClose">×</button>
-  <div class="links">
-    <a href="#botoes">Botões</a>
-    <a href="#visual">Visual</a>
-    <a href="#scroll">Scroll</a>
-    <a href="#ecommerce">E-commerce</a>
-  </div>
+<div aria-atomic="false" aria-live="polite" class="toast-stack" id="toastStack" role="status"></div>
+<button aria-label="Voltar ao topo" class="back-to-top" id="backToTop">↑</button>
+<div aria-hidden="true" class="fs-menu" id="fsMenu">
+<button class="fs-close" id="fsClose">×</button>
+<div class="links">
+<a href="#botoes">Botões</a>
+<a href="#visual">Visual</a>
+<a href="#scroll">Scroll</a>
+<a href="#ecommerce">E-commerce</a>
 </div>
-
-<div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
-  <div class="cmd" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
-    <input id="cmdInput" placeholder="Digite um comando..." autocomplete="off">
-    <div class="cmd-list" id="cmdList" role="listbox" aria-label="Comandos disponíveis">
-      <button type="button" role="option" aria-selected="false" data-target="#botoes">Ir para Botões <span class="kbd">G B</span></button>
-      <button type="button" role="option" aria-selected="false" data-target="#navegacao">Ir para Navegação <span class="kbd">G N</span></button>
-      <button type="button" role="option" aria-selected="false" data-target="#visual">Ir para Visual <span class="kbd">G V</span></button>
-      <button type="button" role="option" aria-selected="false" data-target="#scroll">Ir para Scroll <span class="kbd">G S</span></button>
-      <button type="button" role="option" aria-selected="false" data-target="#forms">Ir para Forms <span class="kbd">G F</span></button>
-      <button type="button" role="option" aria-selected="false" data-target="#ecommerce">Ir para E-commerce <span class="kbd">G E</span></button>
-    </div>
-  </div>
 </div>
-
-<div class="dialog-backdrop" id="dialogBackdrop" aria-hidden="true">
-  <div class="dialog" role="dialog" aria-modal="true">
-    <h3>Confirmar ação</h3>
-    <p>Deseja realmente continuar? Esta ação pode ser revertida depois.</p>
-    <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1.25rem">
-      <button class="btn sm" id="dialogCancel">Cancelar</button>
-      <button class="btn sm primary" id="dialogOk">Confirmar</button>
-    </div>
-  </div>
+<div aria-hidden="true" class="cmd-backdrop" id="cmdBackdrop">
+<div aria-label="Paleta de comandos" aria-modal="true" class="cmd" role="dialog">
+<input autocomplete="off" id="cmdInput" placeholder="Digite um comando..."/>
+<div aria-label="Comandos disponíveis" class="cmd-list" id="cmdList" role="listbox">
+<button aria-selected="false" data-target="#botoes" role="option" type="button">Ir para Botões <span class="kbd">G B</span></button>
+<button aria-selected="false" data-target="#navegacao" role="option" type="button">Ir para Navegação <span class="kbd">G N</span></button>
+<button aria-selected="false" data-target="#visual" role="option" type="button">Ir para Visual <span class="kbd">G V</span></button>
+<button aria-selected="false" data-target="#scroll" role="option" type="button">Ir para Scroll <span class="kbd">G S</span></button>
+<button aria-selected="false" data-target="#forms" role="option" type="button">Ir para Forms <span class="kbd">G F</span></button>
+<button aria-selected="false" data-target="#ecommerce" role="option" type="button">Ir para E-commerce <span class="kbd">G E</span></button>
 </div>
-
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Painel lateral" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-    <strong>Detalhes</strong>
-    <button class="btn sm" id="drawerClose" type="button">Fechar</button>
-  </div>
-  <p style="color:var(--dim);font-size:.88rem">Um drawer lateral desliza da borda direita com transição suave e backdrop escurecido.</p>
+</div>
+</div>
+<div aria-hidden="true" class="dialog-backdrop" id="dialogBackdrop">
+<div aria-hidden="false" aria-labelledby="dialogTitle" aria-modal="true" class="dialog" id="dialogModal" role="dialog" tabindex="-1">
+<h3 id="dialogTitle">Confirmar ação</h3>
+<p>Deseja realmente continuar? Esta ação pode ser revertida depois.</p>
+<div style="display:flex;gap:.5rem;justify-content:center;margin-top:1.25rem">
+<button class="btn sm" id="dialogCancel">Cancelar</button>
+<button class="btn sm primary" id="dialogOk">Confirmar</button>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside aria-hidden="true" aria-labelledby="drawerTitle" aria-modal="true" class="drawer" id="drawer" role="dialog" tabindex="-1">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+<strong id="drawerTitle">Detalhes</strong>
+<button class="btn sm" id="drawerClose" type="button">Fechar</button>
+</div>
+<p style="color:var(--dim);font-size:.88rem">Um drawer lateral desliza da borda direita com transição suave e backdrop escurecido.</p>
 </aside>
-
-<div class="quickview-backdrop" id="quickViewBackdrop" aria-hidden="true">
-  <section class="quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" tabindex="-1">
-    <button class="quickview-close" id="quickViewClose" type="button" aria-label="Fechar visualização rápida">×</button>
-    <div class="quickview-product-art" aria-hidden="true">P</div>
-    <div class="quickview-product-info">
-      <span class="kicker">Visualização rápida</span>
-      <h3 id="quickViewTitle">Fone Sem Fio Pro</h3>
-      <div class="quickview-price">R$ 299,00</div>
-      <p>Cancelamento de ruído ativo, conexão Bluetooth e até 30 horas de bateria. Produto demonstrativo para testar o fluxo de compra.</p>
-      <div class="quickview-meta"><span>Entrega simulada</span><span>Garantia de 12 meses</span></div>
-      <button class="btn primary" id="quickAddBtn" type="button">Adicionar ao carrinho</button>
-    </div>
-  </section>
+<div aria-hidden="true" class="quickview-backdrop" id="quickViewBackdrop">
+<section aria-labelledby="quickViewTitle" aria-modal="true" class="quickview-modal" id="quickViewModal" role="dialog" tabindex="-1">
+<button aria-label="Fechar visualização rápida" class="quickview-close" id="quickViewClose" type="button">×</button>
+<div aria-hidden="true" class="quickview-product-art">P</div>
+<div class="quickview-product-info">
+<span class="kicker">Visualização rápida</span>
+<h3 id="quickViewTitle">Fone Sem Fio Pro</h3>
+<div class="quickview-price">R$ 299,00</div>
+<p>Cancelamento de ruído ativo, conexão Bluetooth e até 30 horas de bateria. Produto demonstrativo para testar o fluxo de compra.</p>
+<div class="quickview-meta"><span>Entrega simulada</span><span>Garantia de 12 meses</span></div>
+<button class="btn primary" id="quickAddBtn" type="button">Adicionar ao carrinho</button>
 </div>
-
+</section>
+</div>
 <script>
 /* ══════════ HELPERS ══════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const on = (el, ev, fn, options) => el && el.addEventListener(ev, fn, options);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ══════════ BLOQUEIO GLOBAL DE ROLAGEM PARA OVERLAYS ══════════ */
+let pageScrollLocks = 0;
+let pageScrollY = 0;
+const lockPageScroll = () => {
+  if (pageScrollLocks === 0) {
+    pageScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.body.style.top = `-${pageScrollY}px`;
+    if (scrollbarWidth) document.body.style.paddingRight = `${scrollbarWidth}px`;
+    document.body.classList.add('modal-open');
+  }
+  pageScrollLocks += 1;
+};
+const unlockPageScroll = () => {
+  if (pageScrollLocks === 0) return;
+  pageScrollLocks -= 1;
+  if (pageScrollLocks === 0) {
+    document.body.classList.remove('modal-open');
+    document.body.style.removeProperty('top');
+    document.body.style.removeProperty('padding-right');
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, pageScrollY);
+    if (previousBehavior) root.style.scrollBehavior = previousBehavior;
+    else root.style.removeProperty('scroll-behavior');
+  }
+};
+const trapFocus = (container, event) => {
+  if (event.key !== 'Tab') return;
+  const focusables = $$('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])', container)
+    .filter(el => el.getAttribute('aria-hidden') !== 'true' && el.offsetParent !== null);
+  if (!focusables.length) { event.preventDefault(); container.focus(); return; }
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+    event.preventDefault(); first.focus();
+  }
+};
+
+/* ══════════ SCROLL-TRIGGER COM FALLBACK CONSISTENTE ══════════ */
+(() => {
+  const targets = $$('.mask-reveal, .stagger-grid, .path-draw, .chart');
+  if (!targets.length) return;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    $$('.path-draw path').forEach(path => {
+      try { path.style.setProperty('--path-length', path.getTotalLength()); } catch (_) {}
+    });
+    return;
+  }
+  document.documentElement.classList.add('js-scroll-reveal');
+  $$('.path-draw path').forEach(path => {
+    try { path.style.setProperty('--path-length', path.getTotalLength()); } catch (_) {}
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => observer.observe(el));
+})();
 
 /* ══════════ HEADER INTELIGENTE + NAVEGAÇÃO RESPONSIVA ══════════ */
 const header = $('#smartHeader'), backTop = $('#backToTop');
@@ -2889,11 +2986,20 @@ on($('#elasticToggle'), 'click', e => {
   const btn = $('#morphBtn');
   on(btn, 'click', () => {
     if (btn.classList.contains('loading') || btn.classList.contains('done')) return;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.setAttribute('aria-label', 'Enviando');
     btn.classList.add('loading');
-    setTimeout(() => {
+    window.setTimeout(() => {
       btn.classList.remove('loading');
       btn.classList.add('done');
-      setTimeout(() => btn.classList.remove('done'), 1700);
+      btn.setAttribute('aria-busy', 'false');
+      btn.setAttribute('aria-label', 'Envio concluído');
+      window.setTimeout(() => {
+        btn.classList.remove('done');
+        btn.disabled = false;
+        btn.setAttribute('aria-label', 'Enviar');
+      }, 1700);
     }, 1400);
   });
 })();
@@ -2961,9 +3067,23 @@ on($('#flipCard'), 'click', e => e.currentTarget.classList.toggle('flipped'));
 /* ══════════ 16 SPLIT BUTTON ══════════ */
 (() => {
   const caret = $('#splitCaret'), menu = $('#splitMenu');
-  on(caret, 'click', e => { e.stopPropagation(); menu.classList.toggle('open'); });
-  on(document, 'click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
-  $$('#splitMenu button').forEach(b => on(b, 'click', () => menu.classList.remove('open')));
+  if (!caret || !menu) return;
+  const setOpen = open => {
+    menu.classList.toggle('open', open);
+    caret.setAttribute('aria-expanded', String(open));
+    caret.setAttribute('aria-label', open ? 'Fechar opções de salvamento' : 'Abrir opções de salvamento');
+  };
+  on(caret, 'click', e => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+  on(document, 'click', e => { if (!e.target.closest('.split-wrap')) setOpen(false); });
+  on(document, 'keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); caret.focus(); }
+  });
+  $$('#splitMenu button').forEach(b => on(b, 'click', () => {
+    const message = b.textContent.trim();
+    setOpen(false);
+    caret.focus();
+    showToast(`${message}. Ação demonstrativa concluída.`, 'success');
+  }));
 })();
 
 /* ══════════ 21 COOLDOWN ══════════ */
@@ -3063,7 +3183,9 @@ on($('#flipCard'), 'click', e => e.currentTarget.classList.toggle('flipped'));
     });
   };
   const open = () => {
+    if (backdrop.classList.contains('open')) return;
     previousFocus = document.activeElement;
+    lockPageScroll();
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
     input.value = '';
@@ -3072,15 +3194,19 @@ on($('#flipCard'), 'click', e => e.currentTarget.classList.toggle('flipped'));
     input.focus();
   };
   const close = () => {
+    if (!backdrop.classList.contains('open')) return;
     backdrop.classList.remove('open');
     backdrop.setAttribute('aria-hidden', 'true');
+    unlockPageScroll();
     if (previousFocus?.focus) previousFocus.focus();
   };
   on($('#cmdBtn'), 'click', open);
   on(backdrop, 'click', e => { if (e.target === backdrop) close(); });
   on(document, 'keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
-    if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); return; }
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else trapFocus(backdrop, e);
   });
   on(input, 'input', () => {
     const q = input.value.trim().toLowerCase();
@@ -3107,16 +3233,25 @@ on($('#flipCard'), 'click', e => e.currentTarget.classList.toggle('flipped'));
 (() => {
   const menu = $('#fsMenu'), trigger = $('#openFsMenu'), closeBtn = $('#fsClose');
   const open = () => {
+    if (menu.classList.contains('open')) return;
+    lockPageScroll();
     menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
     closeBtn.focus();
   };
   const close = () => {
+    if (!menu.classList.contains('open')) return;
     menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true');
+    unlockPageScroll();
     trigger.focus();
   };
   on(trigger, 'click', open);
   on(closeBtn, 'click', close);
   $$('#fsMenu a').forEach(a => on(a, 'click', close));
+  on(document, 'keydown', e => {
+    if (!menu.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else trapFocus(menu, e);
+  });
 })();
 
 /* ══════════ 31 CIRCULAR REVEAL ══════════ */
@@ -3307,17 +3442,101 @@ on($('#heart'), 'click', e => e.currentTarget.classList.toggle('liked'));
   });
 })();
 
-/* ══════════ 78 BOTTOM SHEET ══════════ */
-on($('#sheetBtn'), 'click', () => $('#sheet').classList.toggle('open'));
+/* ══════════ 78 BOTTOM SHEET — TOQUE, MOUSE E BOTÃO ══════════ */
+(() => {
+  const sheet = $('#sheet'), handle = $('#sheetHandle'), toggle = $('#sheetBtn');
+  if (!sheet || !handle || !toggle) return;
+  const setOpen = open => {
+    sheet.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    handle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Fechar filtros' : 'Abrir filtros';
+    handle.setAttribute('aria-label', open ? 'Arraste ou pressione para fechar os filtros' : 'Arraste ou pressione para abrir os filtros');
+  };
+  on(toggle, 'click', () => setOpen(!sheet.classList.contains('open')));
+  let dragging = false, moved = false, startY = 0, startOffset = 0, currentOffset = 0;
+  on(handle, 'pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true; moved = false; startY = e.clientY;
+    const maxOffset = Math.max(0, sheet.offsetHeight - 70);
+    startOffset = sheet.classList.contains('open') ? 0 : maxOffset;
+    currentOffset = startOffset;
+    sheet.classList.add('dragging');
+    handle.setPointerCapture?.(e.pointerId);
+  });
+  on(handle, 'pointermove', e => {
+    if (!dragging) return;
+    const delta = e.clientY - startY;
+    if (Math.abs(delta) > 7) moved = true;
+    const maxOffset = Math.max(0, sheet.offsetHeight - 70);
+    currentOffset = Math.max(0, Math.min(maxOffset, startOffset + delta));
+    sheet.style.transform = `translateY(${currentOffset}px)`;
+  });
+  const finishDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    sheet.classList.remove('dragging');
+    if (moved) {
+      const maxOffset = Math.max(1, sheet.offsetHeight - 70);
+      setOpen(currentOffset < maxOffset * .48);
+      sheet.style.transform = '';
+    }
+  };
+  on(handle, 'pointerup', finishDrag);
+  on(handle, 'pointercancel', finishDrag);
+  on(handle, 'click', e => {
+    if (moved) { e.preventDefault(); moved = false; return; }
+    setOpen(!sheet.classList.contains('open'));
+  });
+})();
 
-/* ══════════ 79 SPOTLIGHT ══════════ */
+/* ══════════ 79 SPOTLIGHT — COORDENADAS REAIS DO PONTEIRO ══════════ */
 (() => {
   const card = $('#spotlightCard');
-  on(card, 'mousemove', e => {
+  if (!card) return;
+  const track = e => {
     const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    card.classList.add('is-active');
+  };
+  on(card, 'pointerenter', track);
+  on(card, 'pointermove', track);
+  on(card, 'pointerdown', track);
+  on(card, 'pointerleave', () => card.classList.remove('is-active'));
+  on(card, 'focusout', e => { if (!card.contains(e.relatedTarget)) card.classList.remove('is-active'); });
+})();
+
+/* ══════════ 83 SNAP CAROUSEL — SETAS, TECLADO E SWIPE ══════════ */
+(() => {
+  const carousel = $('#snapCarousel'), status = $('#carouselStatus');
+  const shell = $('[data-carousel-shell]');
+  if (!carousel || !shell) return;
+  const prev = $('[data-carousel-prev]', shell), next = $('[data-carousel-next]', shell);
+  const slides = $$('.slide', carousel);
+  const update = () => {
+    const first = slides[0];
+    const step = first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(carousel).columnGap || getComputedStyle(carousel).gap || 0) : 1;
+    const index = Math.min(slides.length - 1, Math.max(0, Math.round(carousel.scrollLeft / (step || 1))));
+    if (status) status.textContent = `Slide ${index + 1} de ${slides.length} · Arraste ou use as setas`;
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index >= slides.length - 1;
+  };
+  const move = direction => {
+    const first = slides[0];
+    const gap = parseFloat(getComputedStyle(carousel).gap) || 0;
+    const step = first ? first.getBoundingClientRect().width + gap : carousel.clientWidth * .8;
+    carousel.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  on(prev, 'click', () => move(-1));
+  on(next, 'click', () => move(1));
+  on(carousel, 'scroll', update, { passive: true });
+  on(carousel, 'keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
   });
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(carousel);
+  update();
 })();
 
 /* ══════════ 82 BEFORE / AFTER ══════════ */
@@ -3721,41 +3940,65 @@ $$('#radioCards .radio-card').forEach(card => on(card, 'click', () => {
   }));
 })();
 
-/* ══════════ 175 DIALOG ══════════ */
+/* ══════════ 175 DIALOG — MODAL COM BLOQUEIO DE FUNDO ══════════ */
 (() => {
-  const backdrop = $('#dialogBackdrop'), trigger = $('#openDialog'), cancel = $('#dialogCancel'), confirm = $('#dialogOk');
+  const backdrop = $('#dialogBackdrop'), dialog = $('#dialogModal'), trigger = $('#openDialog');
+  const cancel = $('#dialogCancel'), confirm = $('#dialogOk');
   let previousFocus = null;
   const open = () => {
+    if (backdrop.classList.contains('open')) return;
     previousFocus = document.activeElement;
+    lockPageScroll();
     backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false');
+    dialog.setAttribute('aria-hidden', 'false');
     cancel.focus();
   };
   const close = () => {
+    if (!backdrop.classList.contains('open')) return;
     backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true');
+    dialog.setAttribute('aria-hidden', 'true');
+    unlockPageScroll();
     if (previousFocus?.focus) previousFocus.focus();
   };
   on(trigger, 'click', open);
   on(cancel, 'click', close);
   on(confirm, 'click', () => { close(); showToast('Ação confirmada.', 'success'); });
   on(backdrop, 'click', e => { if (e.target === backdrop) close(); });
+  on(document, 'keydown', e => {
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else trapFocus(dialog, e);
+  });
 })();
 
-/* ══════════ 176 DRAWER ══════════ */
+/* ══════════ 176 DRAWER — PAINEL MODAL COM SCROLL INTERNO ══════════ */
 (() => {
   const drawer = $('#drawer'), backdrop = $('#drawerBackdrop'), trigger = $('#openDrawer');
   const closeBtn = $('#drawerClose');
+  let previousFocus = null;
   const open = () => {
-    drawer.dataset.previousFocus = 'openDrawer';
+    if (drawer.classList.contains('open')) return;
+    previousFocus = document.activeElement;
+    lockPageScroll();
     drawer.classList.add('open'); backdrop.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false'); closeBtn.focus();
+    drawer.setAttribute('aria-hidden', 'false'); backdrop.setAttribute('aria-hidden', 'false');
+    closeBtn.focus();
   };
   const close = () => {
+    if (!drawer.classList.contains('open')) return;
     drawer.classList.remove('open'); backdrop.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true'); trigger.focus();
+    drawer.setAttribute('aria-hidden', 'true'); backdrop.setAttribute('aria-hidden', 'true');
+    unlockPageScroll();
+    if (previousFocus?.focus) previousFocus.focus(); else trigger.focus();
   };
   on(trigger, 'click', open);
   on(closeBtn, 'click', close);
   on(backdrop, 'click', close);
+  on(document, 'keydown', e => {
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else trapFocus(drawer, e);
+  });
 })();
 
 /* ══════════ 191 SORTABLE TABLE ══════════ */
@@ -3917,14 +4160,16 @@ on($('#flyBtn'), 'click', () => addToCart(true));
   const modal = $('#quickViewModal'), closeBtn = $('#quickViewClose'), addBtn = $('#quickAddBtn');
   let previousFocus = null;
   const open = () => {
+    if (backdrop.classList.contains('open')) return;
     previousFocus = document.activeElement;
+    lockPageScroll();
     backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
     closeBtn.focus();
   };
   const close = () => {
+    if (!backdrop.classList.contains('open')) return;
     backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
+    unlockPageScroll();
     if (previousFocus?.focus) previousFocus.focus();
   };
   on(trigger, 'click', open);
@@ -4030,21 +4275,9 @@ function showToast(msg, type = '', duration = 2800) {
 }
 on($('#toastBtn'), 'click', () => showToast('Produto adicionado ao carrinho.', 'success'));
 
-/* ══════════ FECHAR COM ESC ══════════ */
+/* ══════════ FECHAR NAVEGAÇÃO MÓVEL COM ESC ══════════ */
 on(document, 'keydown', e => {
-  if (e.key !== 'Escape') return;
-  if ($('#fsMenu').classList.contains('open')) $('#openFsMenu').focus();
-  $('#fsMenu').classList.remove('open');
-  $('#fsMenu').setAttribute('aria-hidden', 'true');
-  $('#dialogBackdrop').classList.remove('open');
-  $('#dialogBackdrop').setAttribute('aria-hidden', 'true');
-  $('#drawer').classList.remove('open');
-  if ($('#drawer').getAttribute('aria-hidden') === 'false') $('#openDrawer').focus();
-  $('#drawer').setAttribute('aria-hidden', 'true');
-  $('#drawerBackdrop').classList.remove('open');
-  $('#cmdBackdrop').classList.remove('open');
-  $('#cmdBackdrop').setAttribute('aria-hidden', 'true');
-  if (mainNav.classList.contains('mobile-open')) closeMobileNav();
+  if (e.key === 'Escape' && mainNav.classList.contains('mobile-open')) closeMobileNav();
 });
 </script>
 </body>
