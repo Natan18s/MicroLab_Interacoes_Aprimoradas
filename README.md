@@ -1,4 +1,4 @@
-# MicroLab — Microinterações & Scroll Moderno <sup><strong>v10</strong></sup>
+# MicroLab — Microinterações & Scroll Moderno <sup><strong>v11</strong></sup>
 
 O MicroLab é um laboratório interativo de componentes e padrões de interface. Explore demonstrações que mostram como pequenas respostas visuais e animações podem tornar uma experiência web mais clara, expressiva e agradável.
 
@@ -18,7 +18,7 @@ As demonstrações estão organizadas em nove capítulos:
 8. **Dados e gamificação** — visualizações e feedback para dados e progresso.
 9. **E-commerce** — interações de compra, carrinho, filtros e visualização rápida.
 
-O índice técnico apresenta 110 termos, com busca e ordenação, e leva diretamente à demonstração relacionada. A página também inclui navegação entre capítulos, uma paleta de comandos e controles que respondem a mouse, teclado e toque. Em dispositivos móveis, o layout se adapta à largura da tela; as animações respeitam a preferência do sistema por movimento reduzido.
+O índice técnico apresenta **Total: 116 termos técnicos**, com busca e ordenação, e leva diretamente à demonstração relacionada. O total é calculado automaticamente a partir da quantidade de cards da página, começando com `Total:` e mostrando os termos encontrados. A página também inclui navegação entre capítulos, uma paleta de comandos e controles que respondem a mouse, teclado e toque. Em dispositivos móveis, o layout se adapta à largura da tela; as animações respeitam a preferência do sistema por movimento reduzido.
 
 ## Padrão dos cards e inclusão de novos termos
 
@@ -35,15 +35,32 @@ Numeração atual por capítulo:
 
 | Capítulo | Cards |
 | --- | --- |
-| 1. Botões e Ações | `1.1`–`1.19` |
+| 1. Botões e Ações | `1.1`–`1.21` |
 | 2. Navegação e Menus | `2.1`–`2.10` |
-| 3. Feedback e Carregamento | `3.1`–`3.12` |
-| 4. Interações Visuais e Gestos | `4.1`–`4.25` |
+| 3. Feedback e Carregamento | `3.1`–`3.13` |
+| 4. Interações Visuais e Gestos | `4.1`–`4.26` |
 | 5. Layout, Listas e Tipografia | `5.1`–`5.7` |
 | 6. Scroll & Storytelling | `6.1`–`6.3` |
-| 7. Formulários e Inputs | `7.1`–`7.18` |
+| 7. Formulários e Inputs | `7.1`–`7.20` |
 | 8. Dados e Gamificação | `8.1`–`8.11` |
 | 9. E-commerce | `9.1`–`9.5` |
+
+## Novos padrões técnicos
+
+Esta versão cobre os seguintes padrões:
+
+- **State Transitions** — `transition`, `cubic-bezier`, `transform` e `opacity`.
+- **Focus Ring / Focus-Visible** — `:focus-visible` e box-shadow glow.
+- **Floating Labels** — `transform: translateY() scale()`.
+- **Password Visibility Toggle** — alternância de `type="password"` para `type="text"`.
+- **Inline Validation** — feedback em tempo real com `onBlur` / `onInput`.
+- **Hover Lift / Elevation** — `transform: translateY(-1px)`.
+- **Active Press / Tactile Feedback** — `transform: scale(0.98)`.
+- **Loading State & Spinner** — `@keyframes spin`, bloqueio de envio e debounce.
+- **Staggered Reveal** — `opacity`, `translateY` e `animation-delay`.
+- **Shake Animation** — `@keyframes shake` para feedback de erro.
+- **Toast / Error Banner** — alerta dinâmico com `aria-live`.
+- **Reduced Motion** — `@media (prefers-reduced-motion: reduce)`.
 
 ## Como abrir
 
@@ -70,7 +87,8 @@ Após a publicação, o GitHub Pages fornecerá o endereço do site na própria 
 
 ## Histórico resumido das últimas versões
 
-- **v10** — Versão atual. Padroniza a numeração dos cards por capítulo e documenta como incluir novos termos no índice.
+- **v11** — Versão atual. Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.
+- **v10** — Padroniza a numeração dos cards por capítulo e documenta como incluir novos termos no índice.
 - **v9** — Adiciona o selo `v9` ao cabeçalho e mantém o README como referência do estado do projeto.
 - **v8** — Amplia o HTML principal com novos ajustes de interface, demonstrações e refinamentos visuais.
 - **v7** — Expande significativamente as interações, componentes e organização visual do MicroLab.
