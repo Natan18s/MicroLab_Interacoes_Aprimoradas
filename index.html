@@ -141,6 +141,25 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .demo-description{max-width:44ch;color:var(--dim);font-size:.76rem;font-weight:450;
   line-height:1.45;text-align:center}
 
+.state-transition-demo{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.state-transition-demo button{transition:transform .28s var(--ease),opacity .28s var(--ease),background .28s var(--ease),box-shadow .28s var(--ease)}
+.state-transition-demo button:hover{transform:translateY(-3px);opacity:.92;box-shadow:0 10px 24px rgba(31,162,255,.18)}
+.hover-lift-card{transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease)}
+.hover-lift-card:hover{transform:translateY(-1px);border-color:rgba(31,162,255,.55);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.focus-ring-demo,.floating-label-demo{width:min(280px,100%)}
+.focus-ring-demo input,.floating-label-demo input{width:100%;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.focus-ring-demo input:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;box-shadow:0 0 0 5px rgba(31,162,255,.16)}
+.floating-label-demo{position:relative;padding-top:.55rem}
+.floating-label-demo input{padding-top:1.15rem}
+.floating-label-demo label{position:absolute;left:1rem;top:1.25rem;color:var(--dim);pointer-events:none;transition:transform .2s var(--ease),color .2s;font-size:.82rem}
+.floating-label-demo input:focus+label,.floating-label-demo input:not(:placeholder-shown)+label{transform:translateY(-1.2rem) scale(.78);transform-origin:left;color:var(--indigo)}
+.shake-demo.shake{animation:shake .38s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.motion-status{display:flex;align-items:center;gap:.65rem;color:var(--dim);font-size:.82rem}
+.motion-status::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--pink);animation:motionPulse 1.2s ease-in-out infinite}
+@keyframes motionPulse{50%{opacity:.35;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){.motion-status::before{animation:none}}
+
 .demo-wide{grid-column:span 2}
 @media(max-width:760px){.demo-wide{grid-column:span 1}}
 
@@ -1632,7 +1651,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div aria-hidden="true" class="top-bar" id="topBar"></div>
 <div aria-hidden="true" class="cursor-trail" id="cursorTrail"></div>
 <header class="smart-header" id="smartHeader">
-<div class="brand">Micro<span>Lab</span><span class="brand-version" aria-label="Versão 10">v10</span></div>
+<div class="brand">Micro<span>Lab</span><span class="brand-version" aria-label="Versão 11">v11</span></div>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação" class="nav-toggle" id="navToggle" type="button">
 <span></span><span></span><span></span>
 </button>
@@ -1688,7 +1707,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <input aria-label="Buscar número ou termo técnico" autocomplete="off" class="term-search-input" id="termSearchInput" placeholder="Buscar número ou termo técnico…" tabindex="-1" type="search"/>
 <button aria-label="Fechar busca" class="term-search-close" id="termSearchClose" tabindex="-1" type="button">×</button>
 </div>
-</div><p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">110 termos técnicos</p><p class="term-index-hint">Os nomes são texto selecionável: arraste para marcar e use Ctrl+C (ou ⌘C) para copiar.</p><ol aria-label="Lista selecionável de termos técnicos; clique para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
+</div><p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">Total: 116 termos técnicos</p><p class="term-index-hint">Os nomes são texto selecionável: arraste para marcar e use Ctrl+C (ou ⌘C) para copiar.</p><ol aria-label="Lista selecionável de termos técnicos; clique para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
 </section>
 <!-- ═══════════════ BOTÕES ═══════════════ -->
 <section class="chapter" id="botoes">
@@ -1715,7 +1734,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="1.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.4 · Morphing Submit</div><p class="demo-description">Transforma o botão em carregamento e depois em confirmação.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.4 · Loading State &amp; Spinner</div><p class="demo-description">Bloqueia o envio, mostra um spinner e confirma a conclusão da ação.</p></div>
 <div class="demo-body">
 <button aria-label="Enviar" class="btn primary morph-btn" id="morphBtn" type="button">
 <span class="label">Enviar</span>
@@ -1725,7 +1744,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="1.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.5 · Material Ripple</div><p class="demo-description">Cria uma onda circular a partir do ponto do clique ou toque.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.5 · Active Press / Tactile Feedback</div><p class="demo-description">Reduz levemente o botão com transform: scale(0.98) ao pressionar.</p></div>
 <div class="demo-body">
 <button class="btn" id="rippleBtn">Clique em qualquer lugar</button>
 </div>
@@ -1852,6 +1871,17 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <button class="btn" id="deleteBtn">Excluir item</button>
 <div id="undoDemo" style="min-height:52px;display:flex;align-items:center;justify-content:center"></div>
 </div>
+</div>
+<div class="demo hover-lift-card" data-card-number="1.20">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.20 · State Transitions</div><p class="demo-description">Anima estados com transition, cubic-bezier, transform e opacity.</p></div>
+<div class="demo-body state-transition-demo">
+<button class="btn primary" type="button">Estado ativo</button>
+<button class="btn" type="button">Estado neutro</button>
+</div>
+</div>
+<div class="demo hover-lift-card" data-card-number="1.21">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.21 · Hover Lift / Elevation</div><p class="demo-description">Eleva o card no hover com transform: translateY(-1px).</p></div>
+<div class="demo-body"><button class="btn">Passe o mouse aqui</button></div>
 </div>
 </div>
 </section>
@@ -2062,6 +2092,12 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <h4>Nenhum item ainda</h4>
 <p>Comece criando seu primeiro projeto.</p>
 <button class="btn primary sm">Criar projeto</button>
+</div>
+</div>
+<div class="demo" data-card-number="3.13">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.13 · Shake Animation</div><p class="demo-description">Usa @keyframes shake para indicar um erro ou tentativa inválida.</p></div>
+<div class="demo-body">
+<button class="btn shake-demo" id="shakeDemoBtn" type="button">Simular erro</button>
 </div>
 </div>
 </div>
@@ -2320,6 +2356,10 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 <button class="btn sm" id="densityBtn">Alternar densidade</button>
 </div>
+<div class="demo" data-card-number="4.26">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.26 · Reduced Motion</div><p class="demo-description">Respeita prefers-reduced-motion e reduz animações e transições.</p></div>
+<div class="demo-body"><div class="motion-status">Animação adaptável ao sistema</div></div>
+</div>
 </div>
 </section>
 <!-- ═══════════════ LAYOUT ═══════════════ -->
@@ -2335,7 +2375,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </h3>
 </div>
 <div class="demo demo-wide" data-card-number="5.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.2 · Staggered Reveal (scroll-trigger)</div><p class="demo-description">Revela elementos em sequência, com pequenos intervalos entre eles.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.2 · Staggered Reveal</div><p class="demo-description">Combina opacity, translateY e animation-delay para revelar elementos em sequência.</p></div>
 <div class="stagger-grid">
 <div class="stagger-item">01</div>
 <div class="stagger-item">02</div>
@@ -2478,14 +2518,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="7.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.4 · Live Validation</div><p class="demo-description">Valida os dados durante a digitação e apresenta feedback imediato.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.4 · Inline Validation</div><p class="demo-description">Apresenta feedback em tempo real com eventos onBlur e onInput.</p></div>
 <div class="validate-field" id="validateField">
 <input class="input" id="validateInput" placeholder="email@exemplo.com"/>
 <span class="status">✓</span>
 </div>
 </div>
 <div class="demo" data-card-number="7.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.5 · Password Strength</div><p class="demo-description">Avalia a robustez da senha e mostra os critérios atendidos.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.5 · Password Visibility Toggle</div><p class="demo-description">Alterna o type da senha entre password e text para mostrar ou ocultar o valor.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="password-field">
 <input aria-describedby="passwordFeedback" autocomplete="new-password" class="input" id="passwordDemo" placeholder="Crie uma senha" type="password"/>
@@ -2609,6 +2649,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div class="demo" data-card-number="7.18">
 <div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.18 · Drawer</div><p class="demo-description">Desliza um painel lateral para exibir detalhes e ações complementares.</p></div>
 <button class="btn" id="openDrawer">Abrir drawer</button>
+</div>
+<div class="demo" data-card-number="7.19">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.19 · Focus Ring / Focus-Visible</div><p class="demo-description">Mostra um anel de foco acessível com :focus-visible e box-shadow glow.</p></div>
+<div class="demo-body"><div class="focus-ring-demo"><input aria-label="Campo com foco visível" placeholder="Clique ou use Tab"/></div></div>
+</div>
+<div class="demo" data-card-number="7.20">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.20 · Floating Labels</div><p class="demo-description">Eleva o rótulo com transform: translateY() scale() ao focar ou preencher.</p></div>
+<div class="demo-body"><div class="floating-label-demo"><input id="floatingInput" placeholder=" "/><label for="floatingInput">Nome completo</label></div></div>
 </div>
 </div>
 </section>
@@ -2765,7 +2813,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="9.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">9.5 · Toast Notification</div><p class="demo-description">Exibe uma notificação breve para confirmar ou informar uma ação.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 09 · E-commerce</div><div class="demo-label">9.5 · Toast / Error Banner</div><p class="demo-description">Exibe alertas dinâmicos com aria-live para sucesso ou erro.</p></div>
 <button class="btn" id="toastBtn">Mostrar toast</button>
 </div>
 </div>
@@ -2975,11 +3023,18 @@ const trapFocus = (container, event) => {
       }
       list.replaceChildren(fragment);
       if (count) count.textContent = query
-        ? `${sorted.length} de ${entries.length} termos encontrados`
-        : `${entries.length} termos técnicos · ${activeSort === 'alphabetical' ? 'ordem alfabética' : activeSort === 'number-desc' ? 'número decrescente' : 'número crescente'}`;
+        ? `Total: ${entries.length} · ${sorted.length} de ${entries.length} termos encontrados`
+        : `Total: ${entries.length} termos técnicos · ${activeSort === 'alphabetical' ? 'ordem alfabética' : activeSort === 'number-desc' ? 'número decrescente' : 'número crescente'}`;
       list.classList.remove('is-updating');
     });
   };
+
+  const shakeDemoBtn = $('#shakeDemoBtn');
+  if (shakeDemoBtn) on(shakeDemoBtn, 'click', () => {
+    shakeDemoBtn.classList.remove('shake');
+    void shakeDemoBtn.offsetWidth;
+    shakeDemoBtn.classList.add('shake');
+  });
 
   const setSort = sort => {
     activeSort = sort;
