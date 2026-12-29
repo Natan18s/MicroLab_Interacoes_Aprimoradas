@@ -87,7 +87,7 @@ Após a publicação, o GitHub Pages fornecerá o endereço do site na própria 
 
 ## Histórico resumido das últimas versões
 
-- **v11** — Versão atual. Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.
+- **v11** — Versão atual. Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.(abri uma branch v12  q era pra ser v11)
 - **v10** — Padroniza a numeração dos cards por capítulo e documenta como incluir novos termos no índice.
 - **v9** — Adiciona o selo `v9` ao cabeçalho e mantém o README como referência do estado do projeto.
 - **v8** — Amplia o HTML principal com novos ajustes de interface, demonstrações e refinamentos visuais.
