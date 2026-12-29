@@ -1,4 +1,4 @@
-# MicroLab — Microinterações & Scroll Moderno <sup><strong>v11</strong></sup>
+# MicroLab — Microinterações & Scroll Moderno <sup><strong>v12</strong></sup>
 
 
 O MicroLab é um laboratório interativo de componentes e padrões de interface. Explore demonstrações que mostram como pequenas respostas visuais e animações podem tornar uma experiência web mais clara, expressiva e agradável.
@@ -88,11 +88,10 @@ Após a publicação, o GitHub Pages fornecerá o endereço do site na própria 
 
 ## Histórico resumido das últimas versões
 
-- **v11** — Versão atual. Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.(abri uma branch v12  q era pra ser v11)
+- **v12** — Adiciona à navegação principal um link para acessar `login.html`.
+- **v11** — Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.
 - **v10** — Padroniza a numeração dos cards por capítulo e documenta como incluir novos termos no índice.
 - **v9** — Adiciona o selo `v9` ao cabeçalho e mantém o README como referência do estado do projeto.
 - **v8** — Amplia o HTML principal com novos ajustes de interface, demonstrações e refinamentos visuais.
-- **v7** — Expande significativamente as interações, componentes e organização visual do MicroLab.
-- **v6** — Padroniza o nome do arquivo da versão anterior para dar continuidade às próximas versões.
 
 Ao atualizar o projeto, a LLM deve revisar as alterações feitas, aumentar a versão no cabeçalho e neste README e atualizar esta lista para manter apenas as cinco versões mais recentes.
