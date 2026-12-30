@@ -1,6 +1,5 @@
 # MicroLab — Microinterações & Scroll Moderno <sup><strong>v12</strong></sup>
 
-
 O MicroLab é um laboratório interativo de componentes e padrões de interface. Explore demonstrações que mostram como pequenas respostas visuais e animações podem tornar uma experiência web mais clara, expressiva e agradável.
 
 O projeto é uma página estática e responsiva: o HTML, CSS e JavaScript estão reunidos em [`index.html`](index.html), sem dependências de frameworks ou processo de build.
