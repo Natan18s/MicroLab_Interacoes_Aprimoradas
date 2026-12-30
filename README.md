@@ -1,4 +1,4 @@
-# MicroLab — Microinterações & Scroll Moderno <sup><strong>v12</strong></sup>
+# MicroLab — Microinterações & Scroll Moderno <sup><strong>v14</strong></sup>
 
 O MicroLab é um laboratório interativo de componentes e padrões de interface. Explore demonstrações que mostram como pequenas respostas visuais e animações podem tornar uma experiência web mais clara, expressiva e agradável.
 
@@ -6,15 +6,15 @@ O projeto é uma página estática e responsiva: o HTML, CSS e JavaScript estão
 
 ## O que você encontra
 
-As demonstrações estão organizadas em nove capítulos:
+As demonstrações seguem a jornada de descoberta e uso de um produto:
 
-1. **Botões e ações** — toggles, confirmações, ripple, estados de envio, desfazer e menus de ação.
-2. **Navegação e menus** — abas, busca expansível, command palette, paginação e navegação lateral.
-3. **Feedback e carregamento** — skeletons, indicadores de digitação, validação, progresso e estados vazios.
-4. **Interações visuais e gestos** — cartões 3D, swipe, bottom sheet, carrossel, comparação de imagens e efeitos de foco.
-5. **Layout, listas e tipografia** — Bento Grid, masonry, árvore hierárquica e revelação de conteúdo.
-6. **Scroll e storytelling** — parallax, elementos sticky, rolagem horizontal e animações acionadas pela rolagem.
-7. **Formulários e inputs** — padrões de entrada, foco e interação com campos.
+1. **Primeira impressão e interações visuais** — movimento, gestos e detalhes responsivos que apresentam a experiência.
+2. **Acesso, cadastro e autenticação** — um atalho para o login completo e exemplos de formulários, entrada e validação.
+3. **Navegação e menus** — abas, busca expansível, command palette, paginação e navegação lateral.
+4. **Botões e ações** — toggles, confirmações, ripple, estados de envio, desfazer e menus de ação.
+5. **Feedback e carregamento** — skeletons, indicadores de digitação, validação, progresso e estados vazios.
+6. **Layout, listas e tipografia** — Bento Grid, masonry, árvore hierárquica e revelação de conteúdo.
+7. **Scroll e storytelling** — parallax, elementos sticky, rolagem horizontal e animações acionadas pela rolagem.
 8. **Dados e gamificação** — visualizações e feedback para dados e progresso.
 9. **E-commerce** — interações de compra, carrinho, filtros e visualização rápida.
 
@@ -27,21 +27,21 @@ Cada card apresenta, nesta ordem, a localização no site (capítulo e aba), o n
 Ao criar um card:
 
 1. Escolha o capítulo cujo título melhor corresponde à demonstração e adicione o card ao final da lista desse capítulo. Não insira cards no meio da lista, para preservar a numeração dos cards existentes.
-2. Conte os cards daquele capítulo e use o próximo número disponível no formato `capítulo.card` (por exemplo, `4.26` para o 26º card do capítulo 4).
-3. Preencha a localização com o capítulo correto, o título do termo no formato `4.26 · Nome do termo` e uma descrição curta. Mantenha esses dados dentro de `.demo-meta` no card.
+2. Conte os cards daquele capítulo e use o próximo número disponível no formato `capítulo.card` (por exemplo, `1.26` para o 26º card do capítulo 1).
+3. Preencha a localização com o capítulo correto, o título do termo no formato `1.26 · Nome do termo` e uma descrição curta. Mantenha esses dados dentro de `.demo-meta` no card.
 4. Use o mesmo número no atributo `data-card-number`. O índice, a busca, a ordenação e os links para os cards são montados automaticamente; não é necessário adicionar uma entrada manual ao índice.
 
 Numeração atual por capítulo:
 
 | Capítulo | Cards |
 | --- | --- |
-| 1. Botões e Ações | `1.1`–`1.21` |
-| 2. Navegação e Menus | `2.1`–`2.10` |
-| 3. Feedback e Carregamento | `3.1`–`3.13` |
-| 4. Interações Visuais e Gestos | `4.1`–`4.26` |
-| 5. Layout, Listas e Tipografia | `5.1`–`5.7` |
-| 6. Scroll & Storytelling | `6.1`–`6.3` |
-| 7. Formulários e Inputs | `7.1`–`7.20` |
+| 1. Primeira impressão e interações visuais | `1.1`–`1.26` |
+| 2. Acesso, cadastro e autenticação | `2.1`–`2.20` |
+| 3. Navegação e menus | `3.1`–`3.10` |
+| 4. Botões e ações | `4.1`–`4.21` |
+| 5. Feedback e carregamento | `5.1`–`5.13` |
+| 6. Layout, listas e tipografia | `6.1`–`6.7` |
+| 7. Scroll e storytelling | `7.1`–`7.3` |
 | 8. Dados e Gamificação | `8.1`–`8.11` |
 | 9. E-commerce | `9.1`–`9.5` |
 
@@ -87,10 +87,10 @@ Após a publicação, o GitHub Pages fornecerá o endereço do site na própria 
 
 ## Histórico resumido das últimas versões
 
+- **v14** — Reorganiza os capítulos na ordem de descoberta e uso de um site, inclui um card de acesso ao login completo e remove o resumo ilustrativo da tela de login.
+- **v13** — Adiciona navegação institucional no rodapé da página principal e da página de login, com links legais, Octocat, copyright de 2026 e opção de cookies.
 - **v12** — Adiciona à navegação principal um link para acessar `login.html`.
 - **v11** — Atualiza o índice para mostrar o total automático de cards e inclui os padrões recentes de estados, foco, formulários, feedback e movimento reduzido.
 - **v10** — Padroniza a numeração dos cards por capítulo e documenta como incluir novos termos no índice.
-- **v9** — Adiciona o selo `v9` ao cabeçalho e mantém o README como referência do estado do projeto.
-- **v8** — Amplia o HTML principal com novos ajustes de interface, demonstrações e refinamentos visuais.
 
 Ao atualizar o projeto, a LLM deve revisar as alterações feitas, aumentar a versão no cabeçalho e neste README e atualizar esta lista para manter apenas as cinco versões mais recentes.

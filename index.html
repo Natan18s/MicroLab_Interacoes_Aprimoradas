@@ -31,6 +31,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     radial-gradient(70rem 50rem at 12% -8%,rgba(31,162,255,.22),transparent 55%),
     radial-gradient(55rem 45rem at 95% 8%,rgba(46,230,168,.16),transparent 55%),
     radial-gradient(50rem 40rem at 50% 112%,rgba(255,209,102,.10),transparent 55%)}
+.footer-navigation{position:relative;z-index:2;margin-top:4rem;border-top:1px solid var(--border);background:rgba(5,12,14,.82)}
+.footer-navigation-inner{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:28px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-brand{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px;white-space:nowrap}
+.footer-brand svg{width:28px;height:28px;color:var(--text)}
+.footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px}
+.footer-links a,.footer-cookie-button{color:var(--dim);font-size:13px;text-decoration:none;transition:color .2s ease}
+.footer-links a:hover,.footer-links a:focus-visible,.footer-cookie-button:hover,.footer-cookie-button:focus-visible{color:var(--text)}
+.footer-cookie-button{appearance:none;border:0;padding:0;background:none;font:inherit;cursor:pointer}
+@media(max-width:760px){.footer-navigation-inner{width:calc(100% - 32px);align-items:flex-start;flex-direction:column}.footer-links{justify-content:flex-start;gap:10px 16px}}
 
 /* ═══ READ PROGRESS — scroll-linked ═══ */
 .read-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:100;
@@ -46,6 +55,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:linear-gradient(180deg,#fff,#b8d8dd);-webkit-background-clip:text;background-clip:text;
   color:transparent;font-weight:800}
 .chapter p.lead{color:var(--dim);max-width:62ch;margin-bottom:3rem;font-size:1.05rem}
+.auth-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.65rem;margin:1rem 0 1.25rem}
+.auth-journey span{padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:rgba(8,20,24,.55);color:var(--dim);font-size:.82rem}
 .kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--indigo);
   font-weight:800;margin-bottom:.6rem}
 .brand{font-weight:800;letter-spacing:-.02em;font-size:1.2rem}
@@ -1645,33 +1656,34 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </style>
 </head>
 <body>
-<a class="skip-link" href="#botoes">Pular para o conteúdo</a>
+<a class="skip-link" href="#visual">Pular para o conteúdo</a>
 <div aria-hidden="true" class="read-progress"></div>
 <div aria-hidden="true" class="top-bar" id="topBar"></div>
 <div aria-hidden="true" class="cursor-trail" id="cursorTrail"></div>
 <header class="smart-header" id="smartHeader">
-<div class="brand">Micro<span>Lab</span><span class="brand-version" aria-label="Versão 12">v12</span></div>
+<div class="brand">Micro<span>Lab</span><span class="brand-version" aria-label="Versão 14">v14</span></div>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação" class="nav-toggle" id="navToggle" type="button">
 <span></span><span></span><span></span>
 </button>
 <nav aria-label="Navegação principal" class="nav" id="mainNav">
-<a href="#indice-termos">Índice</a>
-<a href="#botoes">Botões</a>
+<a href="#visual">Primeira impressão</a>
+<a href="#forms">Acesso</a>
 <a href="#navegacao">Navegação</a>
+<a href="#botoes">Ações</a>
 <a href="#feedback">Feedback</a>
-<a href="#visual">Visual</a>
-<a href="#layout">Layout</a>
+<a href="#layout">Conteúdo</a>
 <a href="#scroll">Scroll</a>
-<a href="#forms">Forms</a>
 <a href="#dados">Dados</a>
 <a href="#ecommerce">E-comm</a>
+<a href="#indice-termos">Índice</a>
 <a href="login.html">Entrar</a>
 </nav>
 </header>
 <nav aria-label="Atalhos rápidos" class="dock quick-dock" id="quickDock">
 <button aria-label="Início" class="dock-item" data-target="#top" title="Início" type="button">⌂</button>
+<button aria-label="Acesso e autenticação" class="dock-item" data-target="#forms" title="Acesso" type="button">↪</button>
 <button aria-label="Navegação" class="dock-item" data-target="#navegacao" title="Navegação" type="button">☷</button>
-<button aria-label="Formulários" class="dock-item" data-target="#forms" title="Formulários" type="button">⌨</button>
+<button aria-label="Ações" class="dock-item" data-target="#botoes" title="Ações" type="button">⌨</button>
 <button aria-label="Dados" class="dock-item" data-target="#dados" title="Dados" type="button">▥</button>
 <button aria-label="E-commerce" class="dock-item" data-target="#ecommerce" title="E-commerce" type="button">▣</button>
 </nav>
@@ -1691,425 +1703,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </section>
 <main class="container">
 <!-- ═══════════════ ÍNDICE DE TERMOS ═══════════════ -->
-<section aria-labelledby="termIndexTitle" class="chapter term-index-chapter" id="indice-termos">
-<div class="kicker">Consulta rápida</div>
-<h2 id="termIndexTitle">Índice de termos técnicos</h2>
-<div class="term-index-toolbar">
-<div aria-label="Ordenar termos técnicos" class="term-index-sort" role="group">
-<button aria-pressed="true" class="term-filter-chip is-active" data-sort="number-asc" type="button">Número crescente ↑</button>
-<button aria-pressed="false" class="term-filter-chip" data-sort="number-desc" type="button">Número decrescente ↓</button>
-<button aria-pressed="false" class="term-filter-chip" data-sort="alphabetical" type="button">Alfabética A–Z</button>
-</div>
-<div class="term-search-shell" id="termSearchShell">
-<button aria-controls="termSearchInput" aria-expanded="false" aria-label="Abrir busca rápida" class="term-search-toggle" id="termSearchToggle" title="Buscar termo" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-</button>
-<input aria-label="Buscar número ou termo técnico" autocomplete="off" class="term-search-input" id="termSearchInput" placeholder="Buscar número ou termo técnico…" tabindex="-1" type="search"/>
-<button aria-label="Fechar busca" class="term-search-close" id="termSearchClose" tabindex="-1" type="button">×</button>
-</div>
-</div><p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">Total: 116 termos técnicos</p><ol aria-label="Lista selecionável de termos técnicos; clique para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
-</section>
-<!-- ═══════════════ BOTÕES ═══════════════ -->
-<section class="chapter" id="botoes">
-<div class="kicker">Capítulo 01</div>
-<h2>Botões e Ações</h2>
-<p class="lead">Feedback tátil, confirmação, celebração e morphing — cada interação reforça a intenção do usuário.</p>
-<div class="demo-grid">
-<div class="demo" data-card-number="1.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.1 · Elastic Toggle</div><p class="demo-description">Alterna um controle com deformação elástica no botão e no trilho.</p></div>
-<div class="demo-body">
-<button aria-checked="false" aria-label="Ativar" class="elastic-toggle" id="elasticToggle" role="switch" type="button"></button>
-</div>
-</div>
-<div class="demo" data-card-number="1.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.2 · Hold-to-Confirm</div><p class="demo-description">Exige manter o botão pressionado por um tempo antes de confirmar.</p></div>
-<div class="demo-body">
-<button class="btn hold-btn" id="holdBtn">Segure para excluir</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.3 · Magnetic Button</div><p class="demo-description">Move o botão suavemente em direção à posição do cursor.</p></div>
-<div class="demo-body">
-<button class="btn primary magnetic" id="magneticBtn">Passe o mouse</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.4 · Loading State &amp; Spinner</div><p class="demo-description">Bloqueia o envio, mostra um spinner e confirma a conclusão da ação.</p></div>
-<div class="demo-body">
-<button aria-label="Enviar" class="btn primary morph-btn" id="morphBtn" type="button">
-<span class="label">Enviar</span>
-<span class="spinner"></span>
-<span class="check"><svg viewbox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg></span>
-</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.5 · Active Press / Tactile Feedback</div><p class="demo-description">Reduz levemente o botão com transform: scale(0.98) ao pressionar.</p></div>
-<div class="demo-body">
-<button class="btn" id="rippleBtn">Clique em qualquer lugar</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.6 · Micro-Celebration</div><p class="demo-description">Exibe partículas e movimento breve para celebrar uma ação concluída.</p></div>
-<div class="demo-body">
-<button class="btn primary" id="confettiBtn">Concluir tarefa</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.7 · Morphing Copy</div><p class="demo-description">Troca o ícone de copiar por um sinal visual de sucesso.</p></div>
-<div class="demo-body">
-<button class="btn copy-btn" id="copyBtn">
-<span class="copy-badge">Copiado!</span>
-<svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-<svg class="icon-check" fill="none" height="16" stroke="#04241a" stroke-width="2.5" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>
-</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.8 · Card Flip</div><p class="demo-description">Vira o cartão em 3D para revelar o conteúdo do verso.</p></div>
-<div class="demo-body">
-<div class="flip-card" id="flipCard">
-<div class="flip-inner">
-<div class="flip-face flip-front">
-<div style="font-size:1.3rem;font-weight:800">Pro</div>
-<div style="font-size:.85rem;opacity:.85;margin-top:.25rem">Clique para ver mais</div>
-</div>
-<div class="flip-face flip-back">
-<div style="font-weight:800;margin-bottom:.5rem">Recursos</div>
-<div style="font-size:.85rem;color:var(--dim)">Analytics, colaboração, suporte 24/7 e armazenamento ilimitado.</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="1.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.9 · Icon Stroke Animation</div><p class="demo-description">Anima o traçado SVG como se o ícone estivesse sendo desenhado.</p></div>
-<div class="demo-body" style="align-items:center">
-<svg class="icon-stroke" viewbox="0 0 24 24">
-<path d="M12 2L15 9l7 1-5 5 1.5 7L12 18.5 5.5 22 7 15l-5-5 7-1z"></path>
-</svg>
-</div>
-</div>
-<div class="demo" data-card-number="1.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.10 · Arrow Nudge CTA</div><p class="demo-description">Desloca a seta para indicar direção e reforçar a chamada para ação.</p></div>
-<div class="demo-body">
-<button class="btn arrow-btn">Saiba mais
-            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.11">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.11 · Split Button</div><p class="demo-description">Combina uma ação principal com opções adicionais em um menu.</p></div>
-<div class="demo-body">
-<div class="split-wrap">
-<div class="split">
-<button class="main" type="button">Salvar</button>
-<button aria-controls="splitMenu" aria-expanded="false" aria-haspopup="menu" aria-label="Abrir opções de salvamento" class="caret" id="splitCaret" type="button">▼</button>
-</div>
-<div aria-label="Opções de salvamento" class="split-menu" id="splitMenu" role="menu">
-<button role="menuitem" type="button">Salvar como rascunho</button>
-<button role="menuitem" type="button">Salvar e publicar</button>
-<button role="menuitem" type="button">Salvar cópia</button>
-</div>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="1.12">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.12 · Shimmer Button</div><p class="demo-description">Percorre a superfície do botão com um reflexo animado.</p></div>
-<div class="demo-body">
-<button class="btn primary shimmer">Plano Premium</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.13">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.13 · Animated Gradient Border</div><p class="demo-description">Anima um gradiente ao redor da borda para destacar o elemento.</p></div>
-<div class="demo-body">
-<button class="btn gradient-border">Recurso de IA</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.14">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.14 · Text Roll Hover</div><p class="demo-description">Substitui o rótulo por outro texto com movimento vertical no hover.</p></div>
-<div class="demo-body">
-<button class="btn roll-btn">
-<span class="roll-wrap"><span>Ver projeto</span><span>Ver projeto</span></span>
-</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.15">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.15 · Directional Fill</div><p class="demo-description">Preenche o botão com cor a partir de uma direção definida.</p></div>
-<div class="demo-body">
-<button class="btn dir-fill">Explorar</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.16">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.16 · Cooldown Button</div><p class="demo-description">Bloqueia temporariamente a ação e mostra quando ela será liberada.</p></div>
-<div class="demo-body">
-<button class="btn cool-btn" id="coolBtn">Reenviar código</button>
-</div>
-</div>
-<div class="demo" data-card-number="1.17">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.17 · Keyboard Shortcut</div><p class="demo-description">Apresenta um atalho de teclado para executar uma ação rapidamente.</p></div>
-<div class="demo-body">
-<button class="btn primary">Salvar <span class="kbd">⌘S</span></button>
-</div>
-</div>
-<div class="demo" data-card-number="1.18">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.18 · Radial Menu (FAB)</div><p class="demo-description">Expande ações secundárias ao redor de um botão flutuante.</p></div>
-<div class="demo-body" style="align-items:center;justify-content:center">
-<div class="fab-wrap" id="fabWrap">
-<button class="fab-item" style="--tx:-90px;--ty:0px" title="Compartilhar">↗</button>
-<button class="fab-item" style="--tx:-64px;--ty:-64px" title="Favoritar">★</button>
-<button class="fab-item" style="--tx:0px;--ty:-90px" title="Adicionar">＋</button>
-<button class="fab-item" style="--tx:64px;--ty:-64px" title="Config">⚙</button>
-<button class="fab-item" style="--tx:90px;--ty:0px" title="Editar">✎</button>
-<button class="fab" id="fab">＋</button>
-</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="1.19">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.19 · Undo Countdown</div><p class="demo-description">Oferece um intervalo para desfazer uma ação antes de efetivá-la.</p></div>
-<div class="demo-body" style="width:100%;align-items:center">
-<button class="btn" id="deleteBtn">Excluir item</button>
-<div id="undoDemo" style="min-height:52px;display:flex;align-items:center;justify-content:center"></div>
-</div>
-</div>
-<div class="demo hover-lift-card" data-card-number="1.20">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.20 · State Transitions</div><p class="demo-description">Anima estados com transition, cubic-bezier, transform e opacity.</p></div>
-<div class="demo-body state-transition-demo">
-<button class="btn primary" type="button">Estado ativo</button>
-<button class="btn" type="button">Estado neutro</button>
-</div>
-</div>
-<div class="demo hover-lift-card" data-card-number="1.21">
-<div class="demo-meta"><div class="demo-location">Capítulo 01 · Botões e Ações</div><div class="demo-label">1.21 · Hover Lift / Elevation</div><p class="demo-description">Eleva o card no hover com transform: translateY(-1px).</p></div>
-<div class="demo-body"><button class="btn">Passe o mouse aqui</button></div>
-</div>
-</div>
-</section>
-<!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
-<section class="chapter" id="navegacao">
-<div class="kicker">Capítulo 02</div>
-<h2>Navegação e Menus</h2>
-<p class="lead">Transições fluidas entre estados, contextos e páginas.</p>
-<div class="demo-grid">
-<div class="demo demo-wide" data-card-number="2.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.1 · Sliding Tab Indicator</div><p class="demo-description">Desliza o indicador visual para acompanhar a aba selecionada.</p></div>
-<div class="demo-body">
-<div class="tabs" id="tabs">
-<div class="tab-pill" id="tabPill"></div>
-<button class="active">Visão geral</button>
-<button>Atividade</button>
-<button>Configurações</button>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="2.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.2 · Expanding Search Bar</div><p class="demo-description">Expande o campo de busca quando o usuário o ativa.</p></div>
-<div class="demo-body">
-<div class="search-expand" id="searchExpand">
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
-<input placeholder="Buscar..." type="text"/>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="2.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.3 · Breadcrumb Morphing</div><p class="demo-description">Mostra a hierarquia de navegação e destaca a página atual.</p></div>
-<div class="demo-body">
-<div class="breadcrumb" id="breadcrumb">
-<span class="crumb">Início</span>
-<span class="sep">/</span>
-<span class="crumb">Produtos</span>
-<span class="sep">/</span>
-<span class="crumb active">Detalhes</span>
-</div>
-<button class="btn sm" id="bcBtn">Navegar →</button>
-</div>
-</div>
-<div class="demo" data-card-number="2.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.4 · Smart Tooltip</div><p class="demo-description">Exibe uma dica contextual após um pequeno atraso.</p></div>
-<div class="demo-body">
-<div class="tooltip-wrap">
-<button class="btn">?</button>
-<div class="tooltip">Dica contextual aqui</div>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="2.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.5 · Command Palette</div><p class="demo-description">Abre uma busca de comandos com navegação por teclado.</p></div>
-<div class="demo-body">
-<button class="btn" id="cmdBtn">Abrir paleta <span class="kbd">⌘K</span></button>
-</div>
-</div>
-<div class="demo" data-card-number="2.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.6 · Fullscreen Menu</div><p class="demo-description">Apresenta os links de navegação em uma sobreposição de tela cheia.</p></div>
-<div class="demo-body">
-<button class="btn" id="openFsMenu">Abrir menu</button>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="2.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.7 · Circular Reveal</div><p class="demo-description">Revela o conteúdo por meio de uma máscara circular animada.</p></div>
-<div class="circular-reveal" id="circularReveal">
-<div class="layer-front">Clique em qualquer lugar</div>
-<div class="layer-back">Nova tela revelada</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="2.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.8 · Animated Sidebar Collapse</div><p class="demo-description">Recolhe ou expande a barra lateral com transição de largura e rótulos.</p></div>
-<div class="demo-body" style="width:100%;position:relative">
-<div class="sidebar-demo">
-<div class="side" id="sideDemo">
-<div class="item"><span class="ico">🏠</span><span class="lbl">Dashboard</span></div>
-<div class="item"><span class="ico">📊</span><span class="lbl">Relatórios</span></div>
-<div class="item"><span class="ico">👥</span><span class="lbl">Usuários</span></div>
-<div class="item"><span class="ico">⚙️</span><span class="lbl">Configurações</span></div>
-</div>
-<div class="content">O conteúdo se ajusta enquanto os textos desaparecem e os ícones ficam.</div>
-<button class="sidebar-toggle" id="sideToggle">≡</button>
-</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="2.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.9 · Closable Tabs</div><p class="demo-description">Permite alternar entre abas e fechar cada uma individualmente.</p></div>
-<div class="demo-body" style="width:100%">
-<div class="ctabs" id="ctabs">
-<button class="ctab active">index.html <span class="x" data-close="">×</span></button>
-<button class="ctab">styles.css <span class="x" data-close="">×</span></button>
-<button class="ctab">app.js <span class="x" data-close="">×</span></button>
-<button class="ctab">README.md <span class="x" data-close="">×</span></button>
-</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="2.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 02 · Navegação e Menus</div><div class="demo-label">2.10 · Animated Pagination</div><p class="demo-description">Navega entre páginas e anima o indicador da página ativa.</p></div>
-<div class="demo-body" style="align-items:center">
-<div class="pagination" id="pagination">
-<button data-page="prev">←</button>
-<button class="active" data-page="1">1</button>
-<button data-page="2">2</button>
-<button data-page="3">3</button>
-<button data-page="4">4</button>
-<button data-page="5">5</button>
-<button data-page="next">→</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══════════════ FEEDBACK ═══════════════ -->
-<section class="chapter" id="feedback">
-<div class="kicker">Capítulo 03</div>
-<h2>Feedback e Carregamento</h2>
-<p class="lead">Estados de carregamento, validação e notificação que comunicam sem interromper.</p>
-<div class="demo-grid">
-<div class="demo" data-card-number="3.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.1 · Skeleton Screen</div><p class="demo-description">Mostra placeholders animados enquanto o conteúdo está sendo carregado.</p></div>
-<div class="skeleton-card">
-<div class="skeleton skeleton-avatar"></div>
-<div class="skeleton-lines">
-<div class="skeleton" style="width:60%"></div>
-<div class="skeleton" style="width:90%"></div>
-<div class="skeleton" style="width:40%"></div>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="3.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.2 · Rolling Counter</div><p class="demo-description">Anima a entrada dos dígitos para destacar alterações numéricas.</p></div>
-<div class="demo-body" style="align-items:center">
-<div class="rolling" id="rollingCounter">0</div>
-<button class="btn sm" id="rollBtn">+1.284</button>
-</div>
-</div>
-<div class="demo" data-card-number="3.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.3 · Error Shake</div><p class="demo-description">Aplica uma vibração curta para indicar erro em um campo ou ação.</p></div>
-<div class="demo-body" style="width:100%">
-<input class="input" id="shakeInput" value="errado"/>
-<button class="btn sm" id="shakeBtn">Validar ("certo")</button>
-</div>
-</div>
-<div class="demo" data-card-number="3.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.4 · Floating Label</div><p class="demo-description">Move o rótulo para cima quando o campo recebe foco ou conteúdo.</p></div>
-<div class="demo-body" style="width:100%">
-<div class="field">
-<input id="floatInput" placeholder=" " type="email"/>
-<label for="floatInput">Seu e-mail</label>
-</div>
-</div>
-</div>
-<div class="demo" data-card-number="3.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.5 · Typing Indicator</div><p class="demo-description">Usa pontos animados para indicar que uma resposta está sendo preparada.</p></div>
-<div class="typing"><span></span><span></span><span></span></div>
-</div>
-<div class="demo" data-card-number="3.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.6 · Live Data Pulse</div><p class="demo-description">Usa um pulso visual para sinalizar dados ativos ou recém-atualizados.</p></div>
-<div style="display:flex;align-items:center;justify-content:center;gap:.75rem">
-<span class="pulse-dot"></span>
-<span style="font-size:.9rem;font-weight:600">Atualizando em tempo real</span>
-</div>
-</div>
-<div class="demo" data-card-number="3.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.7 · Animated Divider</div><p class="demo-description">Revela a linha divisória conforme ela entra na área visível.</p></div>
-<div class="adv-divider"></div>
-</div>
-<div class="demo" data-card-number="3.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.8 · Circular Progress Ring</div><p class="demo-description">Representa o percentual concluído por meio de um anel circular.</p></div>
-<div class="demo-body" style="align-items:center">
-<svg class="ring" viewbox="0 0 80 80">
-<defs>
-<lineargradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" stop-color="#1fa2ff"></stop>
-<stop offset="100%" stop-color="#2ee6a8"></stop>
-</lineargradient>
-</defs>
-<circle class="track" cx="40" cy="40" r="36"></circle>
-<circle class="fill" cx="40" cy="40" id="ringFill" r="36"></circle>
-</svg>
-<button class="btn sm" id="ringBtn">Animar 72%</button>
-</div>
-</div>
-<div class="demo" data-card-number="3.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.9 · Top Loading Bar</div><p class="demo-description">Exibe uma barra de progresso no topo durante o carregamento ou navegação.</p></div>
-<div class="demo-body">
-<button class="btn sm" id="topBarBtn">Simular carregamento</button>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="3.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.10 · Blur-Up Image</div><p class="demo-description">Carrega a imagem desfocada e remove o desfoque quando ela está pronta.</p></div>
-<div class="blur-img" id="blurImg">
-<img alt="Demo" src="https://picsum.photos/seed/blur/800/400"/>
-</div>
-<button class="btn sm" id="blurBtn" style="align-self:center">Recarregar</button>
-</div>
-<div class="demo" data-card-number="3.11">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.11 · Rotating Loading Messages</div><p class="demo-description">Alterna mensagens para comunicar o andamento de uma operação.</p></div>
-<div class="rotating-msg">
-<span class="spinner"></span>
-<span class="msg" id="rotatingMsg">Processando...</span>
-</div>
-</div>
-<div class="demo" data-card-number="3.12">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.12 · Empty State</div><p class="demo-description">Orienta o usuário quando ainda não há conteúdo para mostrar.</p></div>
-<div class="empty-state">
-<div class="empty-illustration">📭</div>
-<h4>Nenhum item ainda</h4>
-<p>Comece criando seu primeiro projeto.</p>
-<button class="btn primary sm">Criar projeto</button>
-</div>
-</div>
-<div class="demo" data-card-number="3.13">
-<div class="demo-meta"><div class="demo-location">Capítulo 03 · Feedback e Carregamento</div><div class="demo-label">3.13 · Shake Animation</div><p class="demo-description">Usa @keyframes shake para indicar um erro ou tentativa inválida.</p></div>
-<div class="demo-body">
-<button class="btn shake-demo" id="shakeDemoBtn" type="button">Simular erro</button>
-</div>
-</div>
-</div>
-</section>
 <!-- ═══════════════ VISUAL ═══════════════ -->
 <section class="chapter" id="visual">
-<div class="kicker">Capítulo 04</div>
-<h2>Interações Visuais e Gestos</h2>
-<p class="lead">Superfícies que respondem ao cursor, toque e intenção.</p>
+<div class="kicker">Capítulo 01</div>
+<h2>Primeira impressão e interações visuais</h2>
+<p class="lead">A capa do produto apresenta sua proposta e convida a explorar: movimento, gestos e detalhes responsivos criam uma primeira impressão memorável.</p>
 <div class="demo-grid">
-<div class="demo" data-card-number="4.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.1 · Liquid Fill Heart</div><p class="demo-description">Preenche o ícone de coração com uma animação líquida ao favoritar.</p></div>
+<div class="demo" data-card-number="1.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.1 · Liquid Fill Heart</div><p class="demo-description">Preenche o ícone de coração com uma animação líquida ao favoritar.</p></div>
 <div class="demo-body">
 <div class="liquid-heart" id="heart">
 <div class="fill-layer"></div>
@@ -2118,8 +1719,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <span class="demo-note">Clique para curtir.</span>
 </div>
 </div>
-<div class="demo" data-card-number="4.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.2 · 3D Tilt Card</div><p class="demo-description">Inclina o cartão em perspectiva conforme a posição do cursor.</p></div>
+<div class="demo" data-card-number="1.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.2 · 3D Tilt Card</div><p class="demo-description">Inclina o cartão em perspectiva conforme a posição do cursor.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="tilt" id="tiltCard">
 <div class="tilt-inner">
@@ -2130,8 +1731,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="4.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.3 · Swipe to Action</div><p class="demo-description">Revela ações adicionais quando o item é arrastado lateralmente.</p></div>
+<div class="demo" data-card-number="1.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.3 · Swipe to Action</div><p class="demo-description">Revela ações adicionais quando o item é arrastado lateralmente.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="swipe-item">
 <div class="swipe-actions">
@@ -2144,8 +1745,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="4.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.4 · Draggable Bottom Sheet</div><p class="demo-description">Painel inferior que abre ou fecha com gesto de arrastar.</p></div>
+<div class="demo" data-card-number="1.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.4 · Draggable Bottom Sheet</div><p class="demo-description">Painel inferior que abre ou fecha com gesto de arrastar.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="sheet-demo">
 <div class="sheet" id="sheet">
@@ -2157,8 +1758,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <button aria-controls="sheet" aria-expanded="false" class="btn sm" id="sheetBtn" type="button">Abrir filtros</button>
 </div>
 </div>
-<div class="demo" data-card-number="4.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.5 · Spotlight Border</div><p class="demo-description">Realça a borda com uma iluminação que acompanha o cursor.</p></div>
+<div class="demo" data-card-number="1.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.5 · Spotlight Border</div><p class="demo-description">Realça a borda com uma iluminação que acompanha o cursor.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="spotlight" id="spotlightCard">
 <div>
@@ -2168,8 +1769,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="4.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.6 · Blend Mode Cursor</div><p class="demo-description">Usa mesclagem de cores para inverter o conteúdo sob o cursor e criar contraste.</p></div>
+<div class="demo demo-wide" data-card-number="1.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.6 · Blend Mode Cursor</div><p class="demo-description">Usa mesclagem de cores para inverter o conteúdo sob o cursor e criar contraste.</p></div>
 <div class="demo-body" style="width:100%">
 <div aria-label="Demonstração de cursor com mix-blend-mode difference" class="blend-stage" id="blendStage">
 <div class="blend-content">
@@ -2185,8 +1786,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <span class="demo-note">Mova o mouse sobre a área colorida. Em telas touch, o conteúdo permanece visível sem cursor personalizado.</span>
 </div>
 </div>
-<div class="demo" data-card-number="4.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.7 · Layered Card Stack</div><p class="demo-description">Organiza cartões em camadas para criar profundidade e movimento 3D.</p></div>
+<div class="demo" data-card-number="1.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.7 · Layered Card Stack</div><p class="demo-description">Organiza cartões em camadas para criar profundidade e movimento 3D.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="stack" id="stack">
 <div class="stack-card">01</div>
@@ -2195,8 +1796,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="4.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.8 · Before &amp; After Slider</div><p class="demo-description">Compara duas versões de uma imagem movendo um divisor horizontal.</p></div>
+<div class="demo demo-wide" data-card-number="1.8">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.8 · Before &amp; After Slider</div><p class="demo-description">Compara duas versões de uma imagem movendo um divisor horizontal.</p></div>
 <div class="ba" id="beforeAfter">
 <img alt="Antes (sem cor e desfocado)" src="https://picsum.photos/seed/mountain-view/900/500?grayscale&amp;blur=3"/>
 <img alt="Depois (colorido e nítido)" class="after" src="https://picsum.photos/seed/mountain-view/900/500"/>
@@ -2206,8 +1807,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 <span class="demo-note">Arraste o divisor para comparar: a imagem cinza/desfocada dá lugar à versão colorida.</span>
 </div>
-<div class="demo demo-wide" data-card-number="4.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.9 · Snap Carousel</div><p class="demo-description">Organiza slides em uma faixa horizontal que encaixa cada item na rolagem.</p></div>
+<div class="demo demo-wide" data-card-number="1.9">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.9 · Snap Carousel</div><p class="demo-description">Organiza slides em uma faixa horizontal que encaixa cada item na rolagem.</p></div>
 <div class="carousel-shell" data-carousel-shell="">
 <button aria-label="Slide anterior" class="carousel-control" data-carousel-prev="" disabled="" type="button">‹</button>
 <div aria-label="Carrossel de cinco slides" class="carousel" id="snapCarousel" tabindex="0">
@@ -2221,14 +1822,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div aria-live="polite" class="carousel-status" id="carouselStatus">Slide 1 de 5 · Arraste ou use as setas</div>
 </div>
 </div>
-<div class="demo" data-card-number="4.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.10 · Grayscale to Color</div><p class="demo-description">Revela as cores da imagem gradualmente quando o usuário passa o cursor.</p></div>
+<div class="demo" data-card-number="1.10">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.10 · Grayscale to Color</div><p class="demo-description">Revela as cores da imagem gradualmente quando o usuário passa o cursor.</p></div>
 <div class="gray-hover">
 <img alt="Gray" src="https://picsum.photos/seed/gray/400/300"/>
 </div>
 </div>
-<div class="demo" data-card-number="4.11">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.11 · Focus Dim</div><p class="demo-description">Reduz o destaque dos itens secundários e enfatiza o item sob foco.</p></div>
+<div class="demo" data-card-number="1.11">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.11 · Focus Dim</div><p class="demo-description">Reduz o destaque dos itens secundários e enfatiza o item sob foco.</p></div>
 <div class="dim-list">
 <div class="dim-item">Projeto Alpha</div>
 <div class="dim-item">Projeto Beta</div>
@@ -2236,8 +1837,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div class="dim-item">Projeto Delta</div>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="4.12">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.12 · FLIP Layout Reorder</div><p class="demo-description">Anima a reordenação de elementos preservando a continuidade visual.</p></div>
+<div class="demo demo-wide" data-card-number="1.12">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.12 · FLIP Layout Reorder</div><p class="demo-description">Anima a reordenação de elementos preservando a continuidade visual.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="flip-list" id="flipList">
 <div class="flip-item" data-val="42"><span>Maçã</span><span class="val">42</span></div>
@@ -2249,8 +1850,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <button class="btn sm" id="flipBtn">Ordenar por valor</button>
 </div>
 </div>
-<div class="demo" data-card-number="4.13">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.13 · Smooth Accordion</div><p class="demo-description">Expande e recolhe painéis com transição suave de altura.</p></div>
+<div class="demo" data-card-number="1.13">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.13 · Smooth Accordion</div><p class="demo-description">Expande e recolhe painéis com transição suave de altura.</p></div>
 <div class="accordion" id="accordion">
 <div class="item">
 <button class="trigger">O que é microinteração? <span class="chev">▼</span></button>
@@ -2266,13 +1867,13 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="4.14">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.14 · Image Hover Zoom</div><p class="demo-description">Amplia a imagem suavemente quando o cursor passa sobre ela.</p></div>
+<div class="demo" data-card-number="1.14">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.14 · Image Hover Zoom</div><p class="demo-description">Amplia a imagem suavemente quando o cursor passa sobre ela.</p></div>
 <div class="zoom-card">
 <img alt="Zoom" src="https://picsum.photos/seed/zoom/500/400"/>
 </div>
 </div>
-<div class="demo" data-card-number="4.15"><div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.15 · Glassmorphism</div><p class="demo-description">Cria uma superfície translúcida com desfoque do fundo e borda sutil.</p></div>
+<div class="demo" data-card-number="1.15"><div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.15 · Glassmorphism</div><p class="demo-description">Cria uma superfície translúcida com desfoque do fundo e borda sutil.</p></div>
 <div class="glass-stage">
 <div class="glass">
 <div style="font-weight:800;margin-bottom:.35rem">Glassmorphism</div>
@@ -2280,8 +1881,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="4.16">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.16 · Infinite Marquee</div><p class="demo-description">Move uma sequência de conteúdo continuamente em uma faixa horizontal.</p></div>
+<div class="demo demo-wide" data-card-number="1.16">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.16 · Infinite Marquee</div><p class="demo-description">Move uma sequência de conteúdo continuamente em uma faixa horizontal.</p></div>
 <div class="marquee">
 <div class="marquee-track">
 <span class="marquee-item">★ Design</span><span class="marquee-item">✦ Motion</span><span class="marquee-item">◆ Scroll</span><span class="marquee-item">● UI</span><span class="marquee-item">▲ UX</span><span class="marquee-item">■ CSS</span>
@@ -2289,38 +1890,38 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="4.17">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.17 · Animated Underline</div><p class="demo-description">Desenha um sublinhado animado para destacar links e títulos.</p></div>
+<div class="demo" data-card-number="1.17">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.17 · Animated Underline</div><p class="demo-description">Desenha um sublinhado animado para destacar links e títulos.</p></div>
 <div style="font-size:1.2rem">
 <a class="underline" href="#scroll">Saiba mais sobre motion</a>
 </div>
 </div>
-<div class="demo" data-card-number="4.18">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.18 · Animated Gradient Text</div><p class="demo-description">Aplica um gradiente em movimento ao preenchimento do texto.</p></div>
+<div class="demo" data-card-number="1.18">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.18 · Animated Gradient Text</div><p class="demo-description">Aplica um gradiente em movimento ao preenchimento do texto.</p></div>
 <div class="gradient-text">Design que pulsa</div>
 </div>
-<div class="demo" data-card-number="4.19">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.19 · Typewriter</div><p class="demo-description">Revela o texto caractere por caractere, simulando uma digitação.</p></div>
+<div class="demo" data-card-number="1.19">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.19 · Typewriter</div><p class="demo-description">Revela o texto caractere por caractere, simulando uma digitação.</p></div>
 <div class="typewriter" style="font-size:1.05rem">Design que respira</div>
 </div>
-<div class="demo demo-wide" data-card-number="4.20">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.20 · Rotating Words</div><p class="demo-description">Alterna palavras em uma mesma área para variar a mensagem em destaque.</p></div>
+<div class="demo demo-wide" data-card-number="1.20">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.20 · Rotating Words</div><p class="demo-description">Alterna palavras em uma mesma área para variar a mensagem em destaque.</p></div>
 <div style="font-size:1.85rem;font-weight:800;line-height:1.2">
           Feito para <span class="rotating-word"><span>designers</span><span>devs</span><span>produtos</span><span>marcas</span></span>
 </div>
 </div>
-<div class="demo" data-card-number="4.21">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.21 · Text Scramble</div><p class="demo-description">Embaralha caracteres temporariamente até formar o texto correto.</p></div>
+<div class="demo" data-card-number="1.21">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.21 · Text Scramble</div><p class="demo-description">Embaralha caracteres temporariamente até formar o texto correto.</p></div>
 <div class="scramble" id="scramble">HOVER ME</div>
 </div>
-<div class="demo" data-card-number="4.22">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.22 · Text Highlighter</div><p class="demo-description">Expande uma faixa colorida atrás do texto para marcar uma informação.</p></div>
+<div class="demo" data-card-number="1.22">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.22 · Text Highlighter</div><p class="demo-description">Expande uma faixa colorida atrás do texto para marcar uma informação.</p></div>
 <div style="font-size:1rem;line-height:1.75">
           Um <span class="highlight" id="highlighter">marca-texto</span> que preenche no hover.
         </div>
 </div>
-<div class="demo demo-wide" data-card-number="4.23">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.23 · Avatar Stack</div><p class="demo-description">Sobrepõe avatares para representar um grupo de pessoas de forma compacta.</p></div>
+<div class="demo demo-wide" data-card-number="1.23">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.23 · Avatar Stack</div><p class="demo-description">Sobrepõe avatares para representar um grupo de pessoas de forma compacta.</p></div>
 <div class="avatars">
 <div class="av" style="background:linear-gradient(135deg,#1fa2ff,#2ee6a8)">JS</div>
 <div class="av" style="background:linear-gradient(135deg,#2ee6a8,#22d3ee)">MA</div>
@@ -2329,8 +1930,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div class="av more">+12</div>
 </div>
 </div>
-<div class="demo" data-card-number="4.24">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.24 · Tree View</div><p class="demo-description">Apresenta dados hierárquicos em nós que podem ser expandidos ou recolhidos.</p></div>
+<div class="demo" data-card-number="1.24">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.24 · Tree View</div><p class="demo-description">Apresenta dados hierárquicos em nós que podem ser expandidos ou recolhidos.</p></div>
 <div class="tree" id="tree">
 <div class="node open"><span class="arrow">▶</span>📁 src</div>
 <div class="children"><div class="children-inner">
@@ -2346,8 +1947,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div></div>
 </div>
 </div>
-<div class="demo" data-card-number="4.25">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.25 · Density Toggle</div><p class="demo-description">Alterna o espaçamento de uma lista entre os modos confortável e compacto.</p></div>
+<div class="demo" data-card-number="1.25">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.25 · Density Toggle</div><p class="demo-description">Alterna o espaçamento de uma lista entre os modos confortável e compacto.</p></div>
 <div class="density-table" id="densityTable">
 <div class="row"><span>Item A</span><span>R$ 120</span></div>
 <div class="row"><span>Item B</span><span>R$ 340</span></div>
@@ -2356,142 +1957,27 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 <button class="btn sm" id="densityBtn">Alternar densidade</button>
 </div>
-<div class="demo" data-card-number="4.26">
-<div class="demo-meta"><div class="demo-location">Capítulo 04 · Interações Visuais e Gestos</div><div class="demo-label">4.26 · Reduced Motion</div><p class="demo-description">Respeita prefers-reduced-motion e reduz animações e transições.</p></div>
+<div class="demo" data-card-number="1.26">
+<div class="demo-meta"><div class="demo-location">Capítulo 01 · Primeira impressão e interações visuais</div><div class="demo-label">1.26 · Reduced Motion</div><p class="demo-description">Respeita prefers-reduced-motion e reduz animações e transições.</p></div>
 <div class="demo-body"><div class="motion-status">Animação adaptável ao sistema</div></div>
 </div>
 </div>
 </section>
-<!-- ═══════════════ LAYOUT ═══════════════ -->
-<section class="chapter" id="layout">
-<div class="kicker">Capítulo 05</div>
-<h2>Layout, Listas e Tipografia</h2>
-<p class="lead">Estruturas que respiram, texto que se revela e grids que encantam.</p>
-<div class="demo-grid">
-<div class="demo demo-wide" data-card-number="5.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.1 · Masked Text Reveal (scroll-trigger)</div><p class="demo-description">Revela o texto por uma máscara conforme a seção entra na tela.</p></div>
-<h3 class="mask-reveal" style="font-size:2.5rem">
-<span>Design</span> <span>que</span> <span>acontece</span> <span>ao</span> <span>rolar</span>
-</h3>
-</div>
-<div class="demo demo-wide" data-card-number="5.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.2 · Staggered Reveal</div><p class="demo-description">Combina opacity, translateY e animation-delay para revelar elementos em sequência.</p></div>
-<div class="stagger-grid">
-<div class="stagger-item">01</div>
-<div class="stagger-item">02</div>
-<div class="stagger-item">03</div>
-<div class="stagger-item">04</div>
-<div class="stagger-item">05</div>
-<div class="stagger-item">06</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="5.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.3 · Bento Grid</div><p class="demo-description">Organiza conteúdo em blocos modulares com diferentes tamanhos e proporções.</p></div>
-<div class="bento">
-<div class="wide">Dashboard</div>
-<div>Analytics</div>
-<div class="tall">Equipe</div>
-<div>Alertas</div>
-<div>Relatórios</div>
-<div class="wide">Integrações</div>
-<div>Backup</div>
-</div>
-</div>
-<div class="demo" data-card-number="5.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.4 · Expandable Card</div><p class="demo-description">Expande um cartão para apresentar detalhes sem sair do contexto.</p></div>
-<div class="expand-card" id="expandCard">
-<div class="head">Detalhes do pedido <span class="chev">▼</span></div>
-<div class="body"><div class="body-inner"><div class="body-content">
-            Enviado em 12/03 · Transportadora Expressa · Rastreio #BR-92831.
-          </div></div></div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="5.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.5 · Animated Blobs</div><p class="demo-description">Anima formas orgânicas que mudam de contorno e posição ao longo do tempo.</p></div>
-<div class="blob-section">
-<div class="blob b1"></div>
-<div class="blob b2"></div>
-<div class="blob b3"></div>
-<div style="position:relative;z-index:1;font-weight:800;font-size:1.2rem;text-shadow:0 2px 18px rgba(0,0,0,.65)">Fundo vivo</div>
-</div>
-</div>
-<div class="demo" data-card-number="5.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.6 · Masonry Layout</div><p class="demo-description">Distribui cartões em colunas de alturas variadas, como um mosaico.</p></div>
-<div class="masonry">
-<div>A</div>
-<div>B</div>
-<div>C</div>
-<div>D</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="5.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 05 · Layout, Listas e Tipografia</div><div class="demo-label">5.7 · Timeline</div><p class="demo-description">Organiza eventos em uma sequência visual e cronológica.</p></div>
-<div class="timeline">
-<div class="tl-item"><div class="date">Março 2024</div><h4>Lançamento</h4><p>Primeira versão pública do produto.</p></div>
-<div class="tl-item"><div class="date">Junho 2024</div><h4>Expansão</h4><p>Novos mercados e integrações.</p></div>
-<div class="tl-item"><div class="date">Outubro 2024</div><h4>Escala</h4><p>Infraestrutura distribuída.</p></div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══════════════ SCROLL ═══════════════ -->
-<section class="chapter" id="scroll">
-<div class="kicker">Capítulo 06</div>
-<h2>Scroll &amp; Storytelling</h2>
-<p class="lead">Animações conduzidas pela rolagem — parallax, sticky, scroll horizontal e reveals.</p>
-<div class="storytelling" id="story">
-<div class="visual" id="storyVisual">01</div>
-<div class="steps">
-<div class="step" data-step="01"><div><h3>01 · Começo</h3><p>O conteúdo acompanha a rolagem e o painel fixo muda de cor conforme a narrativa avança.</p></div></div>
-<div class="step" data-step="02"><div><h3>02 · Meio</h3><p>Sticky dentro de grid funciona quando o elemento tem <code>align-self:start</code>.</p></div></div>
-<div class="step" data-step="03"><div><h3>03 · Fim</h3><p>A animação termina suave, com transição de cor e número.</p></div></div>
-</div>
-</div>
-<div class="hscroll-wrap" id="hscrollWrap">
-<div class="hscroll-sticky">
-<div class="hscroll-track">
-<div class="hscroll-card"><span>01</span></div>
-<div class="hscroll-card"><span>02</span></div>
-<div class="hscroll-card"><span>03</span></div>
-<div class="hscroll-card"><span>04</span></div>
-<div class="hscroll-card"><span>05</span></div>
-</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="6.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">6.1 · Scroll Snap</div><p class="demo-description">Faz a rolagem encaixar em seções ou pontos predefinidos.</p></div>
-<div class="snap-container">
-<div class="snap-section">Seção 01</div>
-<div class="snap-section">Seção 02</div>
-<div class="snap-section">Seção 03</div>
-<div class="snap-section">Seção 04</div>
-</div>
-</div>
-<div class="demo demo-wide" data-card-number="6.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">6.2 · Progress Steps</div><p class="demo-description">Mostra as etapas de um processo e destaca o avanço atual.</p></div>
-<div class="steps-ind" id="stepsInd">
-<div class="step-dot done"></div>
-<div class="step-dot current"></div>
-<div class="step-dot"></div>
-<div class="step-dot"></div>
-</div>
-<span class="demo-note">Clique nos indicadores para avançar.</span>
-</div>
-<div class="demo demo-wide" data-card-number="6.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 06 · Scroll &amp; Storytelling</div><div class="demo-label">6.3 · SVG Path Draw</div><p class="demo-description">Anima o traçado de um caminho vetorial SVG como se fosse desenhado.</p></div>
-<svg class="path-draw" viewbox="0 0 400 130">
-<path d="M10 110 C 70 20, 120 20, 180 70 S 300 120, 390 20"></path>
-</svg>
-</div>
-</section>
 <!-- ═══════════════ FORMS ═══════════════ -->
 <section class="chapter" id="forms">
-<div class="kicker">Capítulo 07</div>
-<h2>Formulários e Inputs</h2>
-<p class="lead">Campos que guiam, validam e recompensam quem preenche.</p>
+<div class="kicker">Capítulo 02</div>
+<h2>Acesso, cadastro e autenticação</h2>
+<p class="lead">Depois de conhecer o produto, a pessoa precisa entrar ou criar uma conta com clareza, segurança e feedback em cada etapa.</p>
 <div class="demo-grid">
-<div class="demo demo-wide" data-card-number="7.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.1 · Wizard</div><p class="demo-description">Divide um formulário ou processo longo em etapas sequenciais.</p></div>
+<article class="demo demo-wide">
+<div class="demo-meta"><div class="demo-location">Fluxo essencial · Acesso</div><div class="demo-label">Um login completo, sem surpresas</div><p class="demo-description">A demonstração de autenticação reúne entrada, criação de conta, validação, estados de carregamento e recuperação de acesso.</p></div>
+<div class="auth-journey" aria-label="Elementos do fluxo de autenticação">
+<span>E-mail e senha com validação</span><span>Mostrar ou ocultar senha</span><span>Manter sessão ativa</span><span>Criação de conta</span><span>Feedback de erro e sucesso</span><span>Privacidade e recuperação</span>
+</div>
+<a class="btn primary" href="login.html">Abrir login completo →</a>
+</article>
+<div class="demo demo-wide" data-card-number="2.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.1 · Wizard</div><p class="demo-description">Divide um formulário ou processo longo em etapas sequenciais.</p></div>
 <div class="wizard" id="wizard">
 <div class="w-steps"><div class="dot current"></div><div class="dot"></div><div class="dot"></div></div>
 <div class="w-content" id="wContent"><h4>Passo 1 · Conta</h4><p>Informe seus dados básicos.</p></div>
@@ -2501,8 +1987,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="7.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.2 · OTP Input</div><p class="demo-description">Distribui um código de uso único em campos com avanço automático.</p></div>
+<div class="demo" data-card-number="2.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.2 · OTP Input</div><p class="demo-description">Distribui um código de uso único em campos com avanço automático.</p></div>
 <div class="otp" id="otp">
 <input inputmode="numeric" maxlength="1"/>
 <input inputmode="numeric" maxlength="1"/>
@@ -2510,22 +1996,22 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <input inputmode="numeric" maxlength="1"/>
 </div>
 </div>
-<div class="demo" data-card-number="7.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.3 · Currency Input</div><p class="demo-description">Formata a digitação como valor monetário, mantendo a leitura consistente.</p></div>
+<div class="demo" data-card-number="2.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.3 · Currency Input</div><p class="demo-description">Formata a digitação como valor monetário, mantendo a leitura consistente.</p></div>
 <div class="currency-input">
 <span class="prefix">R$</span>
 <input class="input" id="currencyInput" inputmode="numeric" value="1.234,56"/>
 </div>
 </div>
-<div class="demo" data-card-number="7.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.4 · Inline Validation</div><p class="demo-description">Apresenta feedback em tempo real com eventos onBlur e onInput.</p></div>
+<div class="demo" data-card-number="2.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.4 · Inline Validation</div><p class="demo-description">Apresenta feedback em tempo real com eventos onBlur e onInput.</p></div>
 <div class="validate-field" id="validateField">
 <input class="input" id="validateInput" placeholder="email@exemplo.com"/>
 <span class="status">✓</span>
 </div>
 </div>
-<div class="demo" data-card-number="7.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.5 · Password Visibility Toggle</div><p class="demo-description">Alterna o type da senha entre password e text para mostrar ou ocultar o valor.</p></div>
+<div class="demo" data-card-number="2.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.5 · Password Visibility Toggle</div><p class="demo-description">Alterna o type da senha entre password e text para mostrar ou ocultar o valor.</p></div>
 <div class="demo-body" style="width:100%">
 <div class="password-field">
 <input aria-describedby="passwordFeedback" autocomplete="new-password" class="input" id="passwordDemo" placeholder="Crie uma senha" type="password"/>
@@ -2541,8 +2027,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo" data-card-number="7.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.6 · Autocomplete</div><p class="demo-description">Sugere opções conforme o usuário digita e permite selecionar uma delas.</p></div>
+<div class="demo" data-card-number="2.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.6 · Autocomplete</div><p class="demo-description">Sugere opções conforme o usuário digita e permite selecionar uma delas.</p></div>
 <div class="autocomplete" id="autocomplete">
 <input aria-autocomplete="list" aria-controls="autoList" aria-expanded="false" class="input" id="autoInput" placeholder="Digite 'des'" role="combobox"/>
 <div class="autocomplete-list" id="autoList" role="listbox">
@@ -2553,8 +2039,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="7.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.7 · Drag &amp; Drop</div><p class="demo-description">Permite selecionar arquivos ou arrastá-los para uma área de entrada.</p></div>
+<div class="demo demo-wide" data-card-number="2.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.7 · Drag &amp; Drop</div><p class="demo-description">Permite selecionar arquivos ou arrastá-los para uma área de entrada.</p></div>
 <div aria-label="Área de seleção de arquivos" class="dropzone" id="dropzone" role="region">
 <input class="sr-only" id="filePicker" multiple="" tabindex="-1" type="file"/>
 <div class="dz-icon">⬆</div>
@@ -2564,17 +2050,17 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <span class="demo-note">Seleção local para demonstração; nenhum arquivo é enviado.</span>
 </div>
 </div>
-<div class="demo" data-card-number="7.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.8 · Auto-resize Textarea</div><p class="demo-description">Aumenta a altura do campo de texto conforme o conteúdo cresce.</p></div>
+<div class="demo" data-card-number="2.8">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.8 · Auto-resize Textarea</div><p class="demo-description">Aumenta a altura do campo de texto conforme o conteúdo cresce.</p></div>
 <textarea class="input auto-textarea" id="autoTextarea" placeholder="Digite..." rows="2"></textarea>
 </div>
-<div class="demo" data-card-number="7.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.9 · Character Counter</div><p class="demo-description">Conta os caracteres digitados e mostra o limite disponível.</p></div>
+<div class="demo" data-card-number="2.9">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.9 · Character Counter</div><p class="demo-description">Conta os caracteres digitados e mostra o limite disponível.</p></div>
 <textarea class="input auto-textarea" id="charInput" maxlength="140" placeholder="Máx. 140" rows="2"></textarea>
 <span class="char-counter" id="charCounter">0/140</span>
 </div>
-<div class="demo" data-card-number="7.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.10 · Filter Chips</div><p class="demo-description">Apresenta filtros compactos que podem ser ativados ou removidos.</p></div>
+<div class="demo" data-card-number="2.10">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.10 · Filter Chips</div><p class="demo-description">Apresenta filtros compactos que podem ser ativados ou removidos.</p></div>
 <div class="chips" id="chipGroup">
 <button class="chip on">Design</button>
 <button class="chip">Motion</button>
@@ -2582,20 +2068,20 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <button class="chip">Acessível</button>
 </div>
 </div>
-<div class="demo" data-card-number="7.11">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.11 · Tag Input</div><p class="demo-description">Permite adicionar e remover etiquetas dentro de um único campo.</p></div>
+<div class="demo" data-card-number="2.11">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.11 · Tag Input</div><p class="demo-description">Permite adicionar e remover etiquetas dentro de um único campo.</p></div>
 <div class="tag-input" id="tagInput">
 <span class="tag">css <button>×</button></span>
 <input placeholder="Adicionar tag..."/>
 </div>
 </div>
-<div class="demo" data-card-number="7.12">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.12 · Range Slider</div><p class="demo-description">Ajusta um valor dentro de um intervalo por meio de um controle deslizante.</p></div>
+<div class="demo" data-card-number="2.12">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.12 · Range Slider</div><p class="demo-description">Ajusta um valor dentro de um intervalo por meio de um controle deslizante.</p></div>
 <input class="range" id="rangeInput" max="100" min="0" type="range" value="50"/>
 <span class="demo-note" id="rangeValue">50%</span>
 </div>
-<div class="demo" data-card-number="7.13">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.13 · Star Rating</div><p class="demo-description">Permite registrar uma avaliação selecionando estrelas.</p></div>
+<div class="demo" data-card-number="2.13">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.13 · Star Rating</div><p class="demo-description">Permite registrar uma avaliação selecionando estrelas.</p></div>
 <div class="stars" id="stars">
 <span class="star" data-v="1">★</span>
 <span class="star" data-v="2">★</span>
@@ -2604,8 +2090,8 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <span class="star" data-v="5">★</span>
 </div>
 </div>
-<div class="demo demo-wide" data-card-number="7.14">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.14 · Credit Card</div><p class="demo-description">Simula um cartão que gira em 3D para revelar frente e verso.</p></div>
+<div class="demo demo-wide" data-card-number="2.14">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.14 · Credit Card</div><p class="demo-description">Simula um cartão que gira em 3D para revelar frente e verso.</p></div>
 <div class="credit-card" id="creditCard">
 <div class="cc-inner">
 <div class="cc-face cc-front">
@@ -2626,48 +2112,563 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 <span class="demo-note">Clique para virar o cartão.</span>
 </div>
-<div class="demo" data-card-number="7.15">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.15 · Radio Cards</div><p class="demo-description">Apresenta opções exclusivas em cartões selecionáveis.</p></div>
+<div class="demo" data-card-number="2.15">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.15 · Radio Cards</div><p class="demo-description">Apresenta opções exclusivas em cartões selecionáveis.</p></div>
 <div class="radio-cards" id="radioCards">
 <div class="radio-card selected"><span>Plano Starter</span><span class="rcheck"></span></div>
 <div class="radio-card"><span>Plano Pro</span><span class="rcheck"></span></div>
 <div class="radio-card"><span>Plano Enterprise</span><span class="rcheck"></span></div>
 </div>
 </div>
-<div class="demo" data-card-number="7.16">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.16 · Stepper</div><p class="demo-description">Permite aumentar ou diminuir um valor em etapas usando controles dedicados.</p></div>
+<div class="demo" data-card-number="2.16">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.16 · Stepper</div><p class="demo-description">Permite aumentar ou diminuir um valor em etapas usando controles dedicados.</p></div>
 <div class="stepper" id="stepper">
 <button data-step="-1">−</button>
 <span class="val" id="stepperVal">1</span>
 <button data-step="1">+</button>
 </div>
 </div>
-<div class="demo" data-card-number="7.17">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.17 · Dialog</div><p class="demo-description">Abre uma janela modal para apresentar conteúdo ou solicitar confirmação.</p></div>
+<div class="demo" data-card-number="2.17">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.17 · Dialog</div><p class="demo-description">Abre uma janela modal para apresentar conteúdo ou solicitar confirmação.</p></div>
 <button class="btn" id="openDialog">Abrir dialog</button>
 </div>
-<div class="demo" data-card-number="7.18">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.18 · Drawer</div><p class="demo-description">Desliza um painel lateral para exibir detalhes e ações complementares.</p></div>
+<div class="demo" data-card-number="2.18">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.18 · Drawer</div><p class="demo-description">Desliza um painel lateral para exibir detalhes e ações complementares.</p></div>
 <button class="btn" id="openDrawer">Abrir drawer</button>
 </div>
-<div class="demo" data-card-number="7.19">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.19 · Focus Ring / Focus-Visible</div><p class="demo-description">Mostra um anel de foco acessível com :focus-visible e box-shadow glow.</p></div>
+<div class="demo" data-card-number="2.19">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.19 · Focus Ring / Focus-Visible</div><p class="demo-description">Mostra um anel de foco acessível com :focus-visible e box-shadow glow.</p></div>
 <div class="demo-body"><div class="focus-ring-demo"><input aria-label="Campo com foco visível" placeholder="Clique ou use Tab"/></div></div>
 </div>
-<div class="demo" data-card-number="7.20">
-<div class="demo-meta"><div class="demo-location">Capítulo 07 · Formulários e Inputs</div><div class="demo-label">7.20 · Floating Labels</div><p class="demo-description">Eleva o rótulo com transform: translateY() scale() ao focar ou preencher.</p></div>
+<div class="demo" data-card-number="2.20">
+<div class="demo-meta"><div class="demo-location">Capítulo 02 · Acesso, cadastro e autenticação</div><div class="demo-label">2.20 · Floating Labels</div><p class="demo-description">Eleva o rótulo com transform: translateY() scale() ao focar ou preencher.</p></div>
 <div class="demo-body"><div class="floating-label-demo"><input id="floatingInput" placeholder=" "/><label for="floatingInput">Nome completo</label></div></div>
 </div>
+</div>
+</section>
+<!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
+<section class="chapter" id="navegacao">
+<div class="kicker">Capítulo 03</div>
+<h2>Navegação e menus</h2>
+<p class="lead">Transições fluidas entre estados, contextos e páginas.</p>
+<div class="demo-grid">
+<div class="demo demo-wide" data-card-number="3.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.1 · Sliding Tab Indicator</div><p class="demo-description">Desliza o indicador visual para acompanhar a aba selecionada.</p></div>
+<div class="demo-body">
+<div class="tabs" id="tabs">
+<div class="tab-pill" id="tabPill"></div>
+<button class="active">Visão geral</button>
+<button>Atividade</button>
+<button>Configurações</button>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="3.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.2 · Expanding Search Bar</div><p class="demo-description">Expande o campo de busca quando o usuário o ativa.</p></div>
+<div class="demo-body">
+<div class="search-expand" id="searchExpand">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+<input placeholder="Buscar..." type="text"/>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="3.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.3 · Breadcrumb Morphing</div><p class="demo-description">Mostra a hierarquia de navegação e destaca a página atual.</p></div>
+<div class="demo-body">
+<div class="breadcrumb" id="breadcrumb">
+<span class="crumb">Início</span>
+<span class="sep">/</span>
+<span class="crumb">Produtos</span>
+<span class="sep">/</span>
+<span class="crumb active">Detalhes</span>
+</div>
+<button class="btn sm" id="bcBtn">Navegar →</button>
+</div>
+</div>
+<div class="demo" data-card-number="3.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.4 · Smart Tooltip</div><p class="demo-description">Exibe uma dica contextual após um pequeno atraso.</p></div>
+<div class="demo-body">
+<div class="tooltip-wrap">
+<button class="btn">?</button>
+<div class="tooltip">Dica contextual aqui</div>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="3.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.5 · Command Palette</div><p class="demo-description">Abre uma busca de comandos com navegação por teclado.</p></div>
+<div class="demo-body">
+<button class="btn" id="cmdBtn">Abrir paleta <span class="kbd">⌘K</span></button>
+</div>
+</div>
+<div class="demo" data-card-number="3.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.6 · Fullscreen Menu</div><p class="demo-description">Apresenta os links de navegação em uma sobreposição de tela cheia.</p></div>
+<div class="demo-body">
+<button class="btn" id="openFsMenu">Abrir menu</button>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="3.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.7 · Circular Reveal</div><p class="demo-description">Revela o conteúdo por meio de uma máscara circular animada.</p></div>
+<div class="circular-reveal" id="circularReveal">
+<div class="layer-front">Clique em qualquer lugar</div>
+<div class="layer-back">Nova tela revelada</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="3.8">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.8 · Animated Sidebar Collapse</div><p class="demo-description">Recolhe ou expande a barra lateral com transição de largura e rótulos.</p></div>
+<div class="demo-body" style="width:100%;position:relative">
+<div class="sidebar-demo">
+<div class="side" id="sideDemo">
+<div class="item"><span class="ico">🏠</span><span class="lbl">Dashboard</span></div>
+<div class="item"><span class="ico">📊</span><span class="lbl">Relatórios</span></div>
+<div class="item"><span class="ico">👥</span><span class="lbl">Usuários</span></div>
+<div class="item"><span class="ico">⚙️</span><span class="lbl">Configurações</span></div>
+</div>
+<div class="content">O conteúdo se ajusta enquanto os textos desaparecem e os ícones ficam.</div>
+<button class="sidebar-toggle" id="sideToggle">≡</button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="3.9">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.9 · Closable Tabs</div><p class="demo-description">Permite alternar entre abas e fechar cada uma individualmente.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="ctabs" id="ctabs">
+<button class="ctab active">index.html <span class="x" data-close="">×</span></button>
+<button class="ctab">styles.css <span class="x" data-close="">×</span></button>
+<button class="ctab">app.js <span class="x" data-close="">×</span></button>
+<button class="ctab">README.md <span class="x" data-close="">×</span></button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="3.10">
+<div class="demo-meta"><div class="demo-location">Capítulo 03 · Navegação e menus</div><div class="demo-label">3.10 · Animated Pagination</div><p class="demo-description">Navega entre páginas e anima o indicador da página ativa.</p></div>
+<div class="demo-body" style="align-items:center">
+<div class="pagination" id="pagination">
+<button data-page="prev">←</button>
+<button class="active" data-page="1">1</button>
+<button data-page="2">2</button>
+<button data-page="3">3</button>
+<button data-page="4">4</button>
+<button data-page="5">5</button>
+<button data-page="next">→</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ BOTÕES ═══════════════ -->
+<section class="chapter" id="botoes">
+<div class="kicker">Capítulo 04</div>
+<h2>Botões e ações</h2>
+<p class="lead">Feedback tátil, confirmação, celebração e morphing — cada interação reforça a intenção do usuário.</p>
+<div class="demo-grid">
+<div class="demo" data-card-number="4.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.1 · Elastic Toggle</div><p class="demo-description">Alterna um controle com deformação elástica no botão e no trilho.</p></div>
+<div class="demo-body">
+<button aria-checked="false" aria-label="Ativar" class="elastic-toggle" id="elasticToggle" role="switch" type="button"></button>
+</div>
+</div>
+<div class="demo" data-card-number="4.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.2 · Hold-to-Confirm</div><p class="demo-description">Exige manter o botão pressionado por um tempo antes de confirmar.</p></div>
+<div class="demo-body">
+<button class="btn hold-btn" id="holdBtn">Segure para excluir</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.3 · Magnetic Button</div><p class="demo-description">Move o botão suavemente em direção à posição do cursor.</p></div>
+<div class="demo-body">
+<button class="btn primary magnetic" id="magneticBtn">Passe o mouse</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.4 · Loading State &amp; Spinner</div><p class="demo-description">Bloqueia o envio, mostra um spinner e confirma a conclusão da ação.</p></div>
+<div class="demo-body">
+<button aria-label="Enviar" class="btn primary morph-btn" id="morphBtn" type="button">
+<span class="label">Enviar</span>
+<span class="spinner"></span>
+<span class="check"><svg viewbox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg></span>
+</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.5 · Active Press / Tactile Feedback</div><p class="demo-description">Reduz levemente o botão com transform: scale(0.98) ao pressionar.</p></div>
+<div class="demo-body">
+<button class="btn" id="rippleBtn">Clique em qualquer lugar</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.6 · Micro-Celebration</div><p class="demo-description">Exibe partículas e movimento breve para celebrar uma ação concluída.</p></div>
+<div class="demo-body">
+<button class="btn primary" id="confettiBtn">Concluir tarefa</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.7 · Morphing Copy</div><p class="demo-description">Troca o ícone de copiar por um sinal visual de sucesso.</p></div>
+<div class="demo-body">
+<button class="btn copy-btn" id="copyBtn">
+<span class="copy-badge">Copiado!</span>
+<svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<svg class="icon-check" fill="none" height="16" stroke="#04241a" stroke-width="2.5" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>
+</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.8">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.8 · Card Flip</div><p class="demo-description">Vira o cartão em 3D para revelar o conteúdo do verso.</p></div>
+<div class="demo-body">
+<div class="flip-card" id="flipCard">
+<div class="flip-inner">
+<div class="flip-face flip-front">
+<div style="font-size:1.3rem;font-weight:800">Pro</div>
+<div style="font-size:.85rem;opacity:.85;margin-top:.25rem">Clique para ver mais</div>
+</div>
+<div class="flip-face flip-back">
+<div style="font-weight:800;margin-bottom:.5rem">Recursos</div>
+<div style="font-size:.85rem;color:var(--dim)">Analytics, colaboração, suporte 24/7 e armazenamento ilimitado.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="4.9">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.9 · Icon Stroke Animation</div><p class="demo-description">Anima o traçado SVG como se o ícone estivesse sendo desenhado.</p></div>
+<div class="demo-body" style="align-items:center">
+<svg class="icon-stroke" viewbox="0 0 24 24">
+<path d="M12 2L15 9l7 1-5 5 1.5 7L12 18.5 5.5 22 7 15l-5-5 7-1z"></path>
+</svg>
+</div>
+</div>
+<div class="demo" data-card-number="4.10">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.10 · Arrow Nudge CTA</div><p class="demo-description">Desloca a seta para indicar direção e reforçar a chamada para ação.</p></div>
+<div class="demo-body">
+<button class="btn arrow-btn">Saiba mais
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.11">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.11 · Split Button</div><p class="demo-description">Combina uma ação principal com opções adicionais em um menu.</p></div>
+<div class="demo-body">
+<div class="split-wrap">
+<div class="split">
+<button class="main" type="button">Salvar</button>
+<button aria-controls="splitMenu" aria-expanded="false" aria-haspopup="menu" aria-label="Abrir opções de salvamento" class="caret" id="splitCaret" type="button">▼</button>
+</div>
+<div aria-label="Opções de salvamento" class="split-menu" id="splitMenu" role="menu">
+<button role="menuitem" type="button">Salvar como rascunho</button>
+<button role="menuitem" type="button">Salvar e publicar</button>
+<button role="menuitem" type="button">Salvar cópia</button>
+</div>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="4.12">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.12 · Shimmer Button</div><p class="demo-description">Percorre a superfície do botão com um reflexo animado.</p></div>
+<div class="demo-body">
+<button class="btn primary shimmer">Plano Premium</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.13">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.13 · Animated Gradient Border</div><p class="demo-description">Anima um gradiente ao redor da borda para destacar o elemento.</p></div>
+<div class="demo-body">
+<button class="btn gradient-border">Recurso de IA</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.14">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.14 · Text Roll Hover</div><p class="demo-description">Substitui o rótulo por outro texto com movimento vertical no hover.</p></div>
+<div class="demo-body">
+<button class="btn roll-btn">
+<span class="roll-wrap"><span>Ver projeto</span><span>Ver projeto</span></span>
+</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.15">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.15 · Directional Fill</div><p class="demo-description">Preenche o botão com cor a partir de uma direção definida.</p></div>
+<div class="demo-body">
+<button class="btn dir-fill">Explorar</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.16">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.16 · Cooldown Button</div><p class="demo-description">Bloqueia temporariamente a ação e mostra quando ela será liberada.</p></div>
+<div class="demo-body">
+<button class="btn cool-btn" id="coolBtn">Reenviar código</button>
+</div>
+</div>
+<div class="demo" data-card-number="4.17">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.17 · Keyboard Shortcut</div><p class="demo-description">Apresenta um atalho de teclado para executar uma ação rapidamente.</p></div>
+<div class="demo-body">
+<button class="btn primary">Salvar <span class="kbd">⌘S</span></button>
+</div>
+</div>
+<div class="demo" data-card-number="4.18">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.18 · Radial Menu (FAB)</div><p class="demo-description">Expande ações secundárias ao redor de um botão flutuante.</p></div>
+<div class="demo-body" style="align-items:center;justify-content:center">
+<div class="fab-wrap" id="fabWrap">
+<button class="fab-item" style="--tx:-90px;--ty:0px" title="Compartilhar">↗</button>
+<button class="fab-item" style="--tx:-64px;--ty:-64px" title="Favoritar">★</button>
+<button class="fab-item" style="--tx:0px;--ty:-90px" title="Adicionar">＋</button>
+<button class="fab-item" style="--tx:64px;--ty:-64px" title="Config">⚙</button>
+<button class="fab-item" style="--tx:90px;--ty:0px" title="Editar">✎</button>
+<button class="fab" id="fab">＋</button>
+</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="4.19">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.19 · Undo Countdown</div><p class="demo-description">Oferece um intervalo para desfazer uma ação antes de efetivá-la.</p></div>
+<div class="demo-body" style="width:100%;align-items:center">
+<button class="btn" id="deleteBtn">Excluir item</button>
+<div id="undoDemo" style="min-height:52px;display:flex;align-items:center;justify-content:center"></div>
+</div>
+</div>
+<div class="demo hover-lift-card" data-card-number="4.20">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.20 · State Transitions</div><p class="demo-description">Anima estados com transition, cubic-bezier, transform e opacity.</p></div>
+<div class="demo-body state-transition-demo">
+<button class="btn primary" type="button">Estado ativo</button>
+<button class="btn" type="button">Estado neutro</button>
+</div>
+</div>
+<div class="demo hover-lift-card" data-card-number="4.21">
+<div class="demo-meta"><div class="demo-location">Capítulo 04 · Botões e ações</div><div class="demo-label">4.21 · Hover Lift / Elevation</div><p class="demo-description">Eleva o card no hover com transform: translateY(-1px).</p></div>
+<div class="demo-body"><button class="btn">Passe o mouse aqui</button></div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ FEEDBACK ═══════════════ -->
+<section class="chapter" id="feedback">
+<div class="kicker">Capítulo 05</div>
+<h2>Feedback e carregamento</h2>
+<p class="lead">Estados de carregamento, validação e notificação que comunicam sem interromper.</p>
+<div class="demo-grid">
+<div class="demo" data-card-number="5.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.1 · Skeleton Screen</div><p class="demo-description">Mostra placeholders animados enquanto o conteúdo está sendo carregado.</p></div>
+<div class="skeleton-card">
+<div class="skeleton skeleton-avatar"></div>
+<div class="skeleton-lines">
+<div class="skeleton" style="width:60%"></div>
+<div class="skeleton" style="width:90%"></div>
+<div class="skeleton" style="width:40%"></div>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="5.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.2 · Rolling Counter</div><p class="demo-description">Anima a entrada dos dígitos para destacar alterações numéricas.</p></div>
+<div class="demo-body" style="align-items:center">
+<div class="rolling" id="rollingCounter">0</div>
+<button class="btn sm" id="rollBtn">+1.284</button>
+</div>
+</div>
+<div class="demo" data-card-number="5.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.3 · Error Shake</div><p class="demo-description">Aplica uma vibração curta para indicar erro em um campo ou ação.</p></div>
+<div class="demo-body" style="width:100%">
+<input class="input" id="shakeInput" value="errado"/>
+<button class="btn sm" id="shakeBtn">Validar ("certo")</button>
+</div>
+</div>
+<div class="demo" data-card-number="5.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.4 · Floating Label</div><p class="demo-description">Move o rótulo para cima quando o campo recebe foco ou conteúdo.</p></div>
+<div class="demo-body" style="width:100%">
+<div class="field">
+<input id="floatInput" placeholder=" " type="email"/>
+<label for="floatInput">Seu e-mail</label>
+</div>
+</div>
+</div>
+<div class="demo" data-card-number="5.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.5 · Typing Indicator</div><p class="demo-description">Usa pontos animados para indicar que uma resposta está sendo preparada.</p></div>
+<div class="typing"><span></span><span></span><span></span></div>
+</div>
+<div class="demo" data-card-number="5.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.6 · Live Data Pulse</div><p class="demo-description">Usa um pulso visual para sinalizar dados ativos ou recém-atualizados.</p></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:.75rem">
+<span class="pulse-dot"></span>
+<span style="font-size:.9rem;font-weight:600">Atualizando em tempo real</span>
+</div>
+</div>
+<div class="demo" data-card-number="5.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.7 · Animated Divider</div><p class="demo-description">Revela a linha divisória conforme ela entra na área visível.</p></div>
+<div class="adv-divider"></div>
+</div>
+<div class="demo" data-card-number="5.8">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.8 · Circular Progress Ring</div><p class="demo-description">Representa o percentual concluído por meio de um anel circular.</p></div>
+<div class="demo-body" style="align-items:center">
+<svg class="ring" viewbox="0 0 80 80">
+<defs>
+<lineargradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1fa2ff"></stop>
+<stop offset="100%" stop-color="#2ee6a8"></stop>
+</lineargradient>
+</defs>
+<circle class="track" cx="40" cy="40" r="36"></circle>
+<circle class="fill" cx="40" cy="40" id="ringFill" r="36"></circle>
+</svg>
+<button class="btn sm" id="ringBtn">Animar 72%</button>
+</div>
+</div>
+<div class="demo" data-card-number="5.9">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.9 · Top Loading Bar</div><p class="demo-description">Exibe uma barra de progresso no topo durante o carregamento ou navegação.</p></div>
+<div class="demo-body">
+<button class="btn sm" id="topBarBtn">Simular carregamento</button>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="5.10">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.10 · Blur-Up Image</div><p class="demo-description">Carrega a imagem desfocada e remove o desfoque quando ela está pronta.</p></div>
+<div class="blur-img" id="blurImg">
+<img alt="Demo" src="https://picsum.photos/seed/blur/800/400"/>
+</div>
+<button class="btn sm" id="blurBtn" style="align-self:center">Recarregar</button>
+</div>
+<div class="demo" data-card-number="5.11">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.11 · Rotating Loading Messages</div><p class="demo-description">Alterna mensagens para comunicar o andamento de uma operação.</p></div>
+<div class="rotating-msg">
+<span class="spinner"></span>
+<span class="msg" id="rotatingMsg">Processando...</span>
+</div>
+</div>
+<div class="demo" data-card-number="5.12">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.12 · Empty State</div><p class="demo-description">Orienta o usuário quando ainda não há conteúdo para mostrar.</p></div>
+<div class="empty-state">
+<div class="empty-illustration">📭</div>
+<h4>Nenhum item ainda</h4>
+<p>Comece criando seu primeiro projeto.</p>
+<button class="btn primary sm">Criar projeto</button>
+</div>
+</div>
+<div class="demo" data-card-number="5.13">
+<div class="demo-meta"><div class="demo-location">Capítulo 05 · Feedback e carregamento</div><div class="demo-label">5.13 · Shake Animation</div><p class="demo-description">Usa @keyframes shake para indicar um erro ou tentativa inválida.</p></div>
+<div class="demo-body">
+<button class="btn shake-demo" id="shakeDemoBtn" type="button">Simular erro</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ LAYOUT ═══════════════ -->
+<section class="chapter" id="layout">
+<div class="kicker">Capítulo 06</div>
+<h2>Layout, listas e tipografia</h2>
+<p class="lead">Estruturas que respiram, texto que se revela e grids que encantam.</p>
+<div class="demo-grid">
+<div class="demo demo-wide" data-card-number="6.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.1 · Masked Text Reveal (scroll-trigger)</div><p class="demo-description">Revela o texto por uma máscara conforme a seção entra na tela.</p></div>
+<h3 class="mask-reveal" style="font-size:2.5rem">
+<span>Design</span> <span>que</span> <span>acontece</span> <span>ao</span> <span>rolar</span>
+</h3>
+</div>
+<div class="demo demo-wide" data-card-number="6.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.2 · Staggered Reveal</div><p class="demo-description">Combina opacity, translateY e animation-delay para revelar elementos em sequência.</p></div>
+<div class="stagger-grid">
+<div class="stagger-item">01</div>
+<div class="stagger-item">02</div>
+<div class="stagger-item">03</div>
+<div class="stagger-item">04</div>
+<div class="stagger-item">05</div>
+<div class="stagger-item">06</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="6.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.3 · Bento Grid</div><p class="demo-description">Organiza conteúdo em blocos modulares com diferentes tamanhos e proporções.</p></div>
+<div class="bento">
+<div class="wide">Dashboard</div>
+<div>Analytics</div>
+<div class="tall">Equipe</div>
+<div>Alertas</div>
+<div>Relatórios</div>
+<div class="wide">Integrações</div>
+<div>Backup</div>
+</div>
+</div>
+<div class="demo" data-card-number="6.4">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.4 · Expandable Card</div><p class="demo-description">Expande um cartão para apresentar detalhes sem sair do contexto.</p></div>
+<div class="expand-card" id="expandCard">
+<div class="head">Detalhes do pedido <span class="chev">▼</span></div>
+<div class="body"><div class="body-inner"><div class="body-content">
+            Enviado em 12/03 · Transportadora Expressa · Rastreio #BR-92831.
+          </div></div></div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="6.5">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.5 · Animated Blobs</div><p class="demo-description">Anima formas orgânicas que mudam de contorno e posição ao longo do tempo.</p></div>
+<div class="blob-section">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div style="position:relative;z-index:1;font-weight:800;font-size:1.2rem;text-shadow:0 2px 18px rgba(0,0,0,.65)">Fundo vivo</div>
+</div>
+</div>
+<div class="demo" data-card-number="6.6">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.6 · Masonry Layout</div><p class="demo-description">Distribui cartões em colunas de alturas variadas, como um mosaico.</p></div>
+<div class="masonry">
+<div>A</div>
+<div>B</div>
+<div>C</div>
+<div>D</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="6.7">
+<div class="demo-meta"><div class="demo-location">Capítulo 06 · Layout, listas e tipografia</div><div class="demo-label">6.7 · Timeline</div><p class="demo-description">Organiza eventos em uma sequência visual e cronológica.</p></div>
+<div class="timeline">
+<div class="tl-item"><div class="date">Março 2024</div><h4>Lançamento</h4><p>Primeira versão pública do produto.</p></div>
+<div class="tl-item"><div class="date">Junho 2024</div><h4>Expansão</h4><p>Novos mercados e integrações.</p></div>
+<div class="tl-item"><div class="date">Outubro 2024</div><h4>Escala</h4><p>Infraestrutura distribuída.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════ SCROLL ═══════════════ -->
+<section class="chapter" id="scroll">
+<div class="kicker">Capítulo 07</div>
+<h2>Scroll e storytelling</h2>
+<p class="lead">Animações conduzidas pela rolagem — parallax, sticky, scroll horizontal e reveals.</p>
+<div class="storytelling" id="story">
+<div class="visual" id="storyVisual">01</div>
+<div class="steps">
+<div class="step" data-step="01"><div><h3>01 · Começo</h3><p>O conteúdo acompanha a rolagem e o painel fixo muda de cor conforme a narrativa avança.</p></div></div>
+<div class="step" data-step="02"><div><h3>02 · Meio</h3><p>Sticky dentro de grid funciona quando o elemento tem <code>align-self:start</code>.</p></div></div>
+<div class="step" data-step="03"><div><h3>03 · Fim</h3><p>A animação termina suave, com transição de cor e número.</p></div></div>
+</div>
+</div>
+<div class="hscroll-wrap" id="hscrollWrap">
+<div class="hscroll-sticky">
+<div class="hscroll-track">
+<div class="hscroll-card"><span>01</span></div>
+<div class="hscroll-card"><span>02</span></div>
+<div class="hscroll-card"><span>03</span></div>
+<div class="hscroll-card"><span>04</span></div>
+<div class="hscroll-card"><span>05</span></div>
+</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="7.1">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Scroll e storytelling</div><div class="demo-label">7.1 · Scroll Snap</div><p class="demo-description">Faz a rolagem encaixar em seções ou pontos predefinidos.</p></div>
+<div class="snap-container">
+<div class="snap-section">Seção 01</div>
+<div class="snap-section">Seção 02</div>
+<div class="snap-section">Seção 03</div>
+<div class="snap-section">Seção 04</div>
+</div>
+</div>
+<div class="demo demo-wide" data-card-number="7.2">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Scroll e storytelling</div><div class="demo-label">7.2 · Progress Steps</div><p class="demo-description">Mostra as etapas de um processo e destaca o avanço atual.</p></div>
+<div class="steps-ind" id="stepsInd">
+<div class="step-dot done"></div>
+<div class="step-dot current"></div>
+<div class="step-dot"></div>
+<div class="step-dot"></div>
+</div>
+<span class="demo-note">Clique nos indicadores para avançar.</span>
+</div>
+<div class="demo demo-wide" data-card-number="7.3">
+<div class="demo-meta"><div class="demo-location">Capítulo 07 · Scroll e storytelling</div><div class="demo-label">7.3 · SVG Path Draw</div><p class="demo-description">Anima o traçado de um caminho vetorial SVG como se fosse desenhado.</p></div>
+<svg class="path-draw" viewbox="0 0 400 130">
+<path d="M10 110 C 70 20, 120 20, 180 70 S 300 120, 390 20"></path>
+</svg>
 </div>
 </section>
 <!-- ═══════════════ DADOS ═══════════════ -->
 <section class="chapter" id="dados">
 <div class="kicker">Capítulo 08</div>
-<h2>Dados e Gamificação</h2>
+<h2>Dados e gamificação</h2>
 <p class="lead">Gráficos, tabelas e recompensas que tornam o progresso visível.</p>
 <div class="demo-grid">
 <div class="demo demo-wide" data-card-number="8.1">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.1 · Bar Chart (scroll-trigger)</div><p class="demo-description">Apresenta valores em barras que são animadas ao entrar na tela.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.1 · Bar Chart (scroll-trigger)</div><p class="demo-description">Apresenta valores em barras que são animadas ao entrar na tela.</p></div>
 <svg class="chart" viewbox="0 0 320 200">
 <defs>
 <lineargradient id="barGrad" x1="0" x2="0" y1="0" y2="1">
@@ -2683,7 +2684,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </svg>
 </div>
 <div class="demo" data-card-number="8.2">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.2 · Sparkline</div><p class="demo-description">Resume a tendência de uma série de dados em um minigráfico de linha.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.2 · Sparkline</div><p class="demo-description">Resume a tendência de uma série de dados em um minigráfico de linha.</p></div>
 <svg class="sparkline" preserveaspectratio="none" viewbox="0 0 200 48">
 <defs>
 <lineargradient id="sparkGrad" x1="0" x2="0" y1="0" y2="1">
@@ -2696,7 +2697,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </svg>
 </div>
 <div class="demo demo-wide" data-card-number="8.3">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.3 · Sortable Table</div><p class="demo-description">Permite ordenar os registros de uma tabela por diferentes colunas.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.3 · Sortable Table</div><p class="demo-description">Permite ordenar os registros de uma tabela por diferentes colunas.</p></div>
 <div class="sortable-table" id="sortTable">
 <div class="s-head">
 <button data-key="0">Produto <span class="arr">▲</span></button>
@@ -2710,7 +2711,7 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="8.4">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.4 · Checklist</div><p class="demo-description">Exibe tarefas marcáveis e acompanha visualmente o progresso concluído.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.4 · Checklist</div><p class="demo-description">Exibe tarefas marcáveis e acompanha visualmente o progresso concluído.</p></div>
 <div class="checklist" id="checklist">
 <div aria-pressed="true" class="check-item done" role="button" tabindex="0"><span class="box"></span><span class="label">Criar conta</span></div>
 <div aria-pressed="false" class="check-item" role="button" tabindex="0"><span class="box"></span><span class="label">Confirmar e-mail</span></div>
@@ -2722,14 +2723,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="8.5">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.5 · Streak</div><p class="demo-description">Representa uma sequência de dias consecutivos de atividade.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.5 · Streak</div><p class="demo-description">Representa uma sequência de dias consecutivos de atividade.</p></div>
 <div class="streak" id="streak">
 <div class="day on"></div><div class="day on"></div><div class="day on"></div>
 <div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div>
 </div>
 </div>
 <div class="demo demo-wide" data-card-number="8.6">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.6 · Achievements</div><p class="demo-description">Mostra conquistas e marcos alcançados pelo usuário.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.6 · Achievements</div><p class="demo-description">Mostra conquistas e marcos alcançados pelo usuário.</p></div>
 <div class="achievements">
 <div class="ach unlocked">🏆<span class="tip">Primeiro login</span></div>
 <div class="ach unlocked">🔥<span class="tip">7 dias seguidos</span></div>
@@ -2739,14 +2740,14 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo demo-wide" data-card-number="8.7">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.7 · Privacy Mode</div><p class="demo-description">Oculta valores sensíveis até que o usuário desative a privacidade.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.7 · Privacy Mode</div><p class="demo-description">Oculta valores sensíveis até que o usuário desative a privacidade.</p></div>
 <div class="privacy-content" id="privacyContent">
           R$ 12.480,00 · Saldo disponível · Limite R$ 30.000,00
         </div>
 <button class="btn sm" id="privacyBtn">Alternar privacidade</button>
 </div>
 <div class="demo" data-card-number="8.8">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.8 · Mini Player</div><p class="demo-description">Oferece controles compactos de reprodução dentro da interface.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.8 · Mini Player</div><p class="demo-description">Oferece controles compactos de reprodução dentro da interface.</p></div>
 <div class="mini-player">
 <div class="thumb">♪</div>
 <div class="info">
@@ -2757,18 +2758,18 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 <div class="demo" data-card-number="8.9">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.9 · Waveform</div><p class="demo-description">Representa visualmente a intensidade do áudio ao longo do tempo.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.9 · Waveform</div><p class="demo-description">Representa visualmente a intensidade do áudio ao longo do tempo.</p></div>
 <div class="waveform" id="waveform"></div>
 </div>
 <div class="demo" data-card-number="8.10">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.10 · Badge Component</div><p class="demo-description">Usa um pequeno selo para destacar categoria, estado ou quantidade.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.10 · Badge Component</div><p class="demo-description">Usa um pequeno selo para destacar categoria, estado ou quantidade.</p></div>
 <div class="badge" id="badgeDemo">
 <button class="btn">Notificações</button>
 <span class="dot">3</span>
 </div>
 </div>
 <div class="demo" data-card-number="8.11">
-<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e Gamificação</div><div class="demo-label">8.11 · Status Pill</div><p class="demo-description">Comunica um estado atual por meio de uma etiqueta arredondada.</p></div>
+<div class="demo-meta"><div class="demo-location">Capítulo 08 · Dados e gamificação</div><div class="demo-label">8.11 · Status Pill</div><p class="demo-description">Comunica um estado atual por meio de uma etiqueta arredondada.</p></div>
 <span class="status-pill"><span class="pulse-dot"></span> Online</span>
 </div>
 </div>
@@ -2818,16 +2819,56 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </section>
+<section aria-labelledby="termIndexTitle" class="chapter term-index-chapter" id="indice-termos">
+<div class="kicker">Consulta rápida</div>
+<h2 id="termIndexTitle">Índice de termos técnicos</h2>
+<div class="term-index-toolbar">
+<div aria-label="Ordenar termos técnicos" class="term-index-sort" role="group">
+<button aria-pressed="true" class="term-filter-chip is-active" data-sort="number-asc" type="button">Número crescente ↑</button>
+<button aria-pressed="false" class="term-filter-chip" data-sort="number-desc" type="button">Número decrescente ↓</button>
+<button aria-pressed="false" class="term-filter-chip" data-sort="alphabetical" type="button">Alfabética A–Z</button>
+</div>
+<div class="term-search-shell" id="termSearchShell">
+<button aria-controls="termSearchInput" aria-expanded="false" aria-label="Abrir busca rápida" class="term-search-toggle" id="termSearchToggle" title="Buscar termo" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+</button>
+<input aria-label="Buscar número ou termo técnico" autocomplete="off" class="term-search-input" id="termSearchInput" placeholder="Buscar número ou termo técnico…" tabindex="-1" type="search"/>
+<button aria-label="Fechar busca" class="term-search-close" id="termSearchClose" tabindex="-1" type="button">×</button>
+</div>
+</div><p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">Total: 116 termos técnicos</p><ol aria-label="Lista selecionável de termos técnicos; clique para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
+</section>
 </main>
+<footer class="footer-navigation" aria-label="Navegação institucional e legal">
+  <div class="footer-navigation-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.8a10.2 10.2 0 0 0-3.22 19.87c.51.1.7-.22.7-.49l-.01-1.71c-2.84.62-3.44-1.19-3.44-1.19-.46-1.18-1.13-1.49-1.13-1.49-.92-.63.07-.62.07-.62 1.02.07 1.56 1.05 1.56 1.05.91 1.55 2.38 1.1 2.96.84.09-.66.35-1.1.64-1.36-2.27-.26-4.66-1.14-4.66-5.05 0-1.12.4-2.03 1.05-2.74-.1-.26-.46-1.3.1-2.71 0 0 .86-.27 2.78 1.05A9.6 9.6 0 0 1 12 7.25c.87 0 1.74.12 2.55.34 1.92-1.32 2.77-1.05 2.77-1.05.56 1.42.21 2.45.11 2.71.65.71 1.05 1.62 1.05 2.74 0 3.92-2.39 4.79-4.67 5.04.37.32.7.95.7 1.91l-.01 2.83c0 .27.18.6.7.49A10.2 10.2 0 0 0 12 1.8Z"/>
+      </svg>
+      <span>© 2026 GitHub, Inc.</span>
+    </div>
+    <nav class="footer-links" aria-label="Links institucionais">
+      <a href="https://docs.github.com/site-policy/github-terms/github-terms-of-service">Terms</a>
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Privacy</a>
+      <a href="https://github.com/security">Security</a>
+      <a href="https://www.githubstatus.com/">Status</a>
+      <a href="https://github.community/">Community</a>
+      <a href="https://docs.github.com/">Docs</a>
+      <a href="https://support.github.com/">Contact</a>
+      <button class="footer-cookie-button" type="button" data-cookie-settings>Cookies</button>
+    </nav>
+  </div>
+</footer>
 <!-- ═══════════════ OVERLAYS ═══════════════ -->
 <div aria-atomic="false" aria-live="polite" class="toast-stack" id="toastStack" role="status"></div>
 <button aria-label="Voltar ao topo" class="back-to-top" id="backToTop">↑</button>
 <div aria-hidden="true" class="fs-menu" id="fsMenu">
 <button class="fs-close" id="fsClose">×</button>
 <div class="links">
-<a href="#botoes">Botões</a>
-<a href="#visual">Visual</a>
-<a href="#scroll">Scroll</a>
+<a href="#visual">Primeira impressão</a>
+<a href="#forms">Acesso</a>
+<a href="#navegacao">Navegação</a>
+<a href="#botoes">Ações</a>
+<a href="#feedback">Feedback</a>
 <a href="#ecommerce">E-commerce</a>
 </div>
 </div>
@@ -2835,11 +2876,12 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 <div aria-label="Paleta de comandos" aria-modal="true" class="cmd" role="dialog">
 <input autocomplete="off" id="cmdInput" placeholder="Digite um comando..."/>
 <div aria-label="Comandos disponíveis" class="cmd-list" id="cmdList" role="listbox">
-<button aria-selected="false" data-target="#botoes" role="option" type="button">Ir para Botões <span class="kbd">G B</span></button>
+<button aria-selected="false" data-target="#visual" role="option" type="button">Ir para Primeira impressão <span class="kbd">G V</span></button>
+<button aria-selected="false" data-target="#forms" role="option" type="button">Ir para Acesso e autenticação <span class="kbd">G A</span></button>
 <button aria-selected="false" data-target="#navegacao" role="option" type="button">Ir para Navegação <span class="kbd">G N</span></button>
-<button aria-selected="false" data-target="#visual" role="option" type="button">Ir para Visual <span class="kbd">G V</span></button>
+<button aria-selected="false" data-target="#botoes" role="option" type="button">Ir para Ações <span class="kbd">G B</span></button>
+<button aria-selected="false" data-target="#feedback" role="option" type="button">Ir para Feedback <span class="kbd">G F</span></button>
 <button aria-selected="false" data-target="#scroll" role="option" type="button">Ir para Scroll <span class="kbd">G S</span></button>
-<button aria-selected="false" data-target="#forms" role="option" type="button">Ir para Forms <span class="kbd">G F</span></button>
 <button aria-selected="false" data-target="#ecommerce" role="option" type="button">Ir para E-commerce <span class="kbd">G E</span></button>
 </div>
 </div>
@@ -4593,6 +4635,10 @@ on($('#toastBtn'), 'click', () => showToast('Produto adicionado ao carrinho.', '
 /* ══════════ FECHAR NAVEGAÇÃO MÓVEL COM ESC ══════════ */
 on(document, 'keydown', e => {
   if (e.key === 'Escape' && mainNav.classList.contains('mobile-open')) closeMobileNav();
+});
+
+document.querySelectorAll('[data-cookie-settings]').forEach(button => {
+  button.addEventListener('click', () => showToast('Preferências de cookies podem ser gerenciadas nas configurações do navegador.', 'info'));
 });
 </script>
 </body>
