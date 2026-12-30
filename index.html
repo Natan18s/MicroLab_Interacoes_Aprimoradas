@@ -79,6 +79,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 
 /* ═══ ÍNDICE DE TERMOS TÉCNICOS ═══ */
 .term-index-chapter{scroll-margin-top:105px}
+.term-index-chapter p.lead{margin-bottom:1.25rem}
 .term-index-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1rem}
 .term-index-list li{min-width:0;margin:0}
@@ -1703,6 +1704,27 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </section>
 <main class="container">
 <!-- ═══════════════ ÍNDICE DE TERMOS ═══════════════ -->
+<section aria-labelledby="termIndexTitle" class="chapter term-index-chapter" id="indice-termos">
+<div class="kicker">Consulta rápida</div>
+<h2 id="termIndexTitle">Índice de termos técnicos</h2>
+<p class="lead">Encontre uma microinteração pelo nome ou número, escolha uma ordem e vá direto para a demonstração.</p>
+<div class="term-index-toolbar">
+<div aria-label="Ordenar termos técnicos" class="term-index-sort" role="group">
+<button aria-pressed="true" class="term-filter-chip is-active" data-sort="number-asc" type="button">Número crescente ↑</button>
+<button aria-pressed="false" class="term-filter-chip" data-sort="number-desc" type="button">Número decrescente ↓</button>
+<button aria-pressed="false" class="term-filter-chip" data-sort="alphabetical" type="button">Alfabética A–Z</button>
+</div>
+<div class="term-search-shell" id="termSearchShell">
+<button aria-controls="termSearchInput" aria-expanded="false" aria-label="Abrir busca rápida" class="term-search-toggle" id="termSearchToggle" title="Buscar termo" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+</button>
+<input aria-label="Buscar número ou termo técnico" autocomplete="off" class="term-search-input" id="termSearchInput" placeholder="Buscar número ou termo técnico…" tabindex="-1" type="search"/>
+<button aria-label="Fechar busca" class="term-search-close" id="termSearchClose" tabindex="-1" type="button">×</button>
+</div>
+</div>
+<p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">Preparando índice de termos técnicos…</p>
+<ol aria-busy="true" aria-label="Lista de termos técnicos; selecione um item para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
+</section>
 <!-- ═══════════════ VISUAL ═══════════════ -->
 <section class="chapter" id="visual">
 <div class="kicker">Capítulo 01</div>
@@ -2819,24 +2841,6 @@ body.modal-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden;o
 </div>
 </div>
 </section>
-<section aria-labelledby="termIndexTitle" class="chapter term-index-chapter" id="indice-termos">
-<div class="kicker">Consulta rápida</div>
-<h2 id="termIndexTitle">Índice de termos técnicos</h2>
-<div class="term-index-toolbar">
-<div aria-label="Ordenar termos técnicos" class="term-index-sort" role="group">
-<button aria-pressed="true" class="term-filter-chip is-active" data-sort="number-asc" type="button">Número crescente ↑</button>
-<button aria-pressed="false" class="term-filter-chip" data-sort="number-desc" type="button">Número decrescente ↓</button>
-<button aria-pressed="false" class="term-filter-chip" data-sort="alphabetical" type="button">Alfabética A–Z</button>
-</div>
-<div class="term-search-shell" id="termSearchShell">
-<button aria-controls="termSearchInput" aria-expanded="false" aria-label="Abrir busca rápida" class="term-search-toggle" id="termSearchToggle" title="Buscar termo" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-</button>
-<input aria-label="Buscar número ou termo técnico" autocomplete="off" class="term-search-input" id="termSearchInput" placeholder="Buscar número ou termo técnico…" tabindex="-1" type="search"/>
-<button aria-label="Fechar busca" class="term-search-close" id="termSearchClose" tabindex="-1" type="button">×</button>
-</div>
-</div><p aria-live="polite" class="term-index-count" id="termIndexCount" role="status">Total: 116 termos técnicos</p><ol aria-label="Lista selecionável de termos técnicos; clique para ir ao card correspondente" class="term-index-list" id="termIndexList"></ol>
-</section>
 </main>
 <footer class="footer-navigation" aria-label="Navegação institucional e legal">
   <div class="footer-navigation-inner">
@@ -3035,6 +3039,7 @@ const trapFocus = (container, event) => {
     const filtered = entries.filter(entry => !query || normalize(`${entry.number} ${entry.term}`).includes(query));
     const sorted = sortEntries(filtered);
     list.classList.add('is-updating');
+    list.setAttribute('aria-busy', 'true');
     requestAnimationFrame(() => {
       const fragment = document.createDocumentFragment();
       if (!sorted.length) {
@@ -3064,6 +3069,7 @@ const trapFocus = (container, event) => {
         });
       }
       list.replaceChildren(fragment);
+      list.setAttribute('aria-busy', 'false');
       if (count) count.textContent = query
         ? `Total: ${entries.length} · ${sorted.length} de ${entries.length} termos encontrados`
         : `Total: ${entries.length} termos técnicos · ${activeSort === 'alphabetical' ? 'ordem alfabética' : activeSort === 'number-desc' ? 'número decrescente' : 'número crescente'}`;
