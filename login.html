@@ -45,29 +45,37 @@
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
     button, input { font: inherit; }
     button, a, input { -webkit-tap-highlight-color: transparent; }
 
     .page {
-      width: min(1120px, 100%);
+      width: min(760px, 100%);
       margin: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(360px, .82fr);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: clamp(38px, 7vw, 92px);
+      gap: 28px;
       animation: page-in .7s cubic-bezier(.2,.8,.2,1) both;
       position: relative;
       z-index: 1;
     }
 
-    .intro { padding: 10px 0; }
+    .intro {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 0;
+      text-align: center;
+    }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      margin-bottom: clamp(36px, 6vw, 70px);
+      margin-bottom: clamp(24px, 4vw, 40px);
       color: var(--text);
       font-size: 15px;
       font-weight: 720;
@@ -100,7 +108,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      margin: 0 0 19px;
+      margin: 0 0 15px;
       color: var(--accent);
       font-size: 11px;
       font-weight: 750;
@@ -116,9 +124,9 @@
     }
 
     h1 {
-      max-width: 610px;
+      max-width: 700px;
       margin: 0;
-      font-size: clamp(42px, 6.1vw, 72px);
+      font-size: clamp(42px, 7vw, 76px);
       font-weight: 660;
       letter-spacing: -.065em;
       line-height: .99;
@@ -131,9 +139,38 @@
     .mask-reveal.is-visible .mask-word:nth-child(2) { transition-delay: .08s; }
     .mask-reveal.is-visible .mask-word:nth-child(3) { transition-delay: .16s; }
     .mask-reveal.is-visible .mask-word:nth-child(4) { transition-delay: .24s; }
+    .hero-art {
+      width: min(440px, 100%);
+      height: clamp(128px, 21vw, 176px);
+      margin: 8px 0 6px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(139,178,182,.12);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(46,230,168,.16), transparent 58%),
+        radial-gradient(ellipse at 12% 18%, rgba(31,162,255,.18), transparent 45%),
+        linear-gradient(145deg, rgba(13,28,32,.7), rgba(8,20,24,.28));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 24px 60px rgba(0,0,0,.12);
+    }
+    .hero-art::after {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px);
+      content: "";
+      opacity: .28;
+      pointer-events: none;
+    }
+    .hero-art svg { width: 100%; height: 100%; display: block; }
+    .hero-orbit, .hero-chart, .hero-coin { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .hero-orbit { transform: translate3d(var(--parallax-orbit-x, 0px), var(--parallax-orbit-y, 0px), 0); }
+    .hero-chart { transform: translate3d(var(--parallax-chart-x, 0px), var(--parallax-chart-y, 0px), 0); }
+    .hero-coin { transform: translate3d(var(--parallax-coin-x, 0px), var(--parallax-coin-y, 0px), 0); }
     .intro-copy {
-      max-width: 450px;
-      margin: 22px 0 29px;
+      max-width: 500px;
+      margin: 12px 0 22px;
       color: var(--muted);
       font-size: clamp(15px, 1.6vw, 17px);
       line-height: 1.7;
@@ -151,10 +188,12 @@
 
     .benefits {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, max-content));
       gap: 13px;
       margin: 0;
       padding: 0;
       list-style: none;
+      text-align: left;
     }
 
     .benefits li {
@@ -192,7 +231,7 @@
 
     .preview {
       width: min(420px, 100%);
-      margin: 38px 0 0 24px;
+      margin: 0 auto 24px;
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -266,6 +305,8 @@
     .dot-life { background: #8e9be0; }
 
     .auth-card {
+      width: min(480px, 100%);
+      margin: 0 auto;
       position: relative;
       isolation: isolate;
       overflow: hidden;
@@ -660,11 +701,11 @@
 
     @media (max-width: 820px) {
       body { padding: 28px 20px 0; }
-      .page { width: min(520px, 100%); grid-template-columns: 1fr; gap: 28px; }
+      .page { width: min(600px, 100%); gap: 24px; }
       .intro { padding: 0; }
-      .brand { margin-bottom: 30px; }
+      .brand { margin-bottom: 26px; }
       h1 { max-width: 520px; font-size: clamp(42px, 9vw, 60px); }
-      .intro-copy { margin: 16px 0 19px; }
+      .intro-copy { margin: 10px 0 19px; }
       .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .benefits li { align-items: flex-start; font-size: 11px; line-height: 1.45; }
       .preview { display: none; }
@@ -677,12 +718,12 @@
 
     @media (min-width: 821px) and (max-height: 850px) {
       body { padding: 24px 24px 0; }
-      .page { gap: clamp(34px, 5vw, 68px); }
-      .brand { margin-bottom: 30px; }
+      .page { gap: 20px; }
+      .brand { margin-bottom: 22px; }
       h1 { font-size: clamp(46px, 5.2vw, 62px); }
-      .intro-copy { margin: 16px 0 20px; }
+      .intro-copy { margin: 8px 0 16px; }
       .benefits { gap: 9px; }
-      .preview { margin-top: 24px; }
+      .preview { margin-top: 20px; }
       .auth-card { padding: 28px; }
       .card-heading { margin-bottom: 20px; }
       .group { margin-bottom: 13px; }
@@ -700,6 +741,7 @@
       .eyebrow { margin-bottom: 13px; font-size: 10px; }
       h1 { font-size: clamp(39px, 12vw, 51px); }
       .intro-copy { font-size: 13px; }
+      .hero-art { height: 126px; border-radius: 20px; }
       .benefits { gap: 9px; }
       .benefit-icon { width: 22px; height: 22px; flex-basis: 22px; border-radius: 7px; }
       .auth-card { padding: 23px 20px; border-radius: 18px; }
@@ -721,6 +763,7 @@
       }
       .typewriter-copy::after { animation: none; }
       .blob, .marquee-track { animation: none !important; }
+      .hero-orbit, .hero-chart, .hero-coin { transform: none !important; }
     }
   </style>
 </head>
@@ -741,6 +784,35 @@
         <span class="mask-line" aria-hidden="true"><span class="mask-word">Seu</span> <span class="mask-word">dinheiro</span> <span class="mask-word">com</span></span>
         <span class="mask-line" aria-hidden="true"><span class="mask-word">mais</span> <span class="mask-word">direção.</span></span>
       </h1>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 176" fill="none">
+          <g class="hero-orbit" opacity=".72">
+            <ellipse cx="220" cy="112" rx="151" ry="43" stroke="#22d3ee" stroke-opacity=".3" transform="rotate(-13 220 112)"/>
+            <ellipse cx="220" cy="112" rx="123" ry="61" stroke="#1fa2ff" stroke-opacity=".25" transform="rotate(16 220 112)"/>
+            <circle cx="220" cy="104" r="50" fill="url(#heroGlow)"/>
+            <circle cx="220" cy="104" r="34" stroke="#2ee6a8" stroke-opacity=".38"/>
+          </g>
+          <g class="hero-chart" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M111 132V83M136 132V68M161 132V91M186 132V51M211 132V74M236 132V43M261 132V62M286 132V34M311 132V54" stroke="#2ee6a8" stroke-opacity=".3" stroke-width="7"/>
+            <path d="m105 102 38-16 27 11 34-31 29 10 32-27 29 7 41-28" stroke="#2ee6a8" stroke-width="2.5"/>
+            <path d="m328 28 7-1-1 7" stroke="#2ee6a8" stroke-width="2.5"/>
+            <path d="M91 133h259" stroke="#8bb2b6" stroke-opacity=".25"/>
+          </g>
+          <g class="hero-coin">
+            <circle cx="350" cy="72" r="22" fill="#ffd166" fill-opacity=".16" stroke="#ffd166" stroke-opacity=".65"/>
+            <path d="M354 62c-2-2-8-2-9 2-2 6 9 4 8 10-1 4-7 5-11 2m7-17v22" stroke="#ffd166" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="88" cy="70" r="5" fill="#22d3ee"/>
+            <circle cx="328" cy="117" r="3" fill="#1fa2ff"/>
+          </g>
+          <defs>
+            <radialGradient id="heroGlow"><stop stop-color="#2ee6a8" stop-opacity=".2"/><stop offset="1" stop-color="#2ee6a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <text fill="#8bb2b6" fill-opacity=".7" font-size="9" letter-spacing="2">
+            <textPath href="#heroCurve" startOffset="50%" text-anchor="middle">UM PASSO DE CADA VEZ</textPath>
+          </text>
+          <path id="heroCurve" d="M120 151 Q220 176 320 151" fill="none"/>
+        </svg>
+      </div>
       <p class="intro-copy" id="intro-copy" aria-label="Organize suas contas, acompanhe seus gastos e faça escolhas com mais tranquilidade - tudo em um só lugar."><span class="typewriter-copy" id="typewriter-copy" aria-hidden="true"></span></p>
 
       <ul class="benefits" aria-label="Benefícios do Meu Controle">
@@ -770,22 +842,6 @@
         </li>
       </ul>
 
-      <div class="preview" aria-label="Prévia ilustrativa do resumo financeiro">
-        <div class="preview-head">
-          <span class="preview-title">Resumo do mês</span>
-          <span class="preview-period">visão de exemplo</span>
-        </div>
-        <div class="preview-label"><span>Despesas organizadas</span><span>do seu jeito</span></div>
-        <div class="preview-total">
-          <strong>Mais controle</strong>
-          <span class="trend">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5-5 5 5"></path><path d="M12 19V9"></path></svg>
-            passo a passo
-          </span>
-        </div>
-        <div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div>
-        <div class="preview-row"><span class="category"><i class="category-dot dot-home"></i>Casa</span><span class="category"><i class="category-dot dot-food"></i>Dia a dia</span><span class="category"><i class="category-dot dot-life"></i>Planos</span></div>
-      </div>
     </section>
 
     <section class="auth-card is-skeleton" aria-labelledby="login-title" aria-busy="true">
@@ -865,6 +921,22 @@
         <p>O login é processado pelo serviço de autenticação Supabase. A senha não é salva pelo Meu Controle; tokens de sessão e a preferência “Manter conectado” são armazenados neste navegador. Seus dados financeiros ficam no aparelho e, quando você usa a sincronização, são enviados ao projeto Supabase configurado para o aplicativo.</p>
       </details>
     </section>
+    <div class="preview" aria-label="Prévia ilustrativa do resumo financeiro">
+      <div class="preview-head">
+        <span class="preview-title">Resumo do mês</span>
+        <span class="preview-period">visão de exemplo</span>
+      </div>
+      <div class="preview-label"><span>Despesas organizadas</span><span>do seu jeito</span></div>
+      <div class="preview-total">
+        <strong>Mais controle</strong>
+        <span class="trend">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5-5 5 5"></path><path d="M12 19V9"></path></svg>
+          passo a passo
+        </span>
+      </div>
+      <div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div>
+      <div class="preview-row"><span class="category"><i class="category-dot dot-home"></i>Casa</span><span class="category"><i class="category-dot dot-food"></i>Dia a dia</span><span class="category"><i class="category-dot dot-life"></i>Planos</span></div>
+    </div>
   </main>
 
   <section class="story" aria-labelledby="story-title">
@@ -977,6 +1049,28 @@
         entries.forEach(entry => entry.target.classList.toggle("is-visible", entry.isIntersecting));
       }, { threshold: 0.16, rootMargin: "0px 0px -24px 0px" });
       document.querySelectorAll(".mask-reveal, .scroll-reveal, .sparkline").forEach(element => revealObserver.observe(element));
+    }
+
+    const heroArt = document.querySelector(".hero-art");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroArt.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        const bounds = heroArt.getBoundingClientRect();
+        const offsetX = (event.clientX - bounds.left - bounds.width / 2) * .035;
+        const offsetY = (event.clientY - bounds.top - bounds.height / 2) * .035;
+        heroArt.style.setProperty("--parallax-orbit-x", `${offsetX * -.45}px`);
+        heroArt.style.setProperty("--parallax-orbit-y", `${offsetY * -.45}px`);
+        heroArt.style.setProperty("--parallax-chart-x", `${offsetX * .3}px`);
+        heroArt.style.setProperty("--parallax-chart-y", `${offsetY * .3}px`);
+        heroArt.style.setProperty("--parallax-coin-x", `${offsetX * .7}px`);
+        heroArt.style.setProperty("--parallax-coin-y", `${offsetY * .7}px`);
+      });
+      heroArt.addEventListener("pointerleave", () => {
+        ["orbit", "chart", "coin"].forEach(layer => {
+          heroArt.style.setProperty(`--parallax-${layer}-x`, "0px");
+          heroArt.style.setProperty(`--parallax-${layer}-y`, "0px");
+        });
+      });
     }
 
     document.querySelectorAll(".auth-card, .benefit-icon").forEach(element => {
